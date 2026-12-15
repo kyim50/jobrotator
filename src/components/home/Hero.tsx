@@ -3,12 +3,24 @@ import Form from "next/form";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/SectionHeading";
 import { LOCATIONS } from "@/data/jobs";
+import { HeroBubbles } from "./HeroBubbles";
 import { HeroStage } from "./HeroStage";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-14 sm:pt-20">
-      <Container className="flex flex-col items-center text-center">
+    <section aria-labelledby="hero-title" className="relative pt-12 sm:pt-16">
+      {/* Faint dot grid behind the headline, fading out toward the edges. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(rgb(17_17_17/0.09)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_50%_35%,#000_10%,transparent_65%)]"
+      />
+      <HeroBubbles />
+      <Container className="relative flex flex-col items-center text-center">
+        <p className="orbit-ring mb-7 inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[12px] font-medium text-ink-soft">
+          <span aria-hidden className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
+          Recruitment <span aria-hidden className="text-line-strong">/</span> Placement{" "}
+          <span aria-hidden className="text-line-strong">/</span> Workforce rotation
+        </p>
         <h1
           id="hero-title"
           aria-label="Connecting Talent with Opportunity."
@@ -24,22 +36,10 @@ export function Hero() {
           ))}
           <span aria-hidden className="relative inline-block animate-word-rise whitespace-nowrap [animation-delay:330ms]">
             Opportunity.
-            <svg
-              viewBox="0 0 300 16"
-              preserveAspectRatio="none"
-              className="absolute -bottom-[0.12em] left-0 h-[0.14em] w-[94%] overflow-visible text-accent"
-            >
-              <path
-                d="M3 11C70 4 160 2 297 7"
-                pathLength={1}
-                stroke="currentColor"
-                strokeWidth="6"
-                strokeLinecap="round"
-                fill="none"
-                strokeDasharray="1"
-                className="animate-draw [animation-delay:900ms]"
-              />
-            </svg>
+            <span
+              aria-hidden
+              className="absolute -bottom-[0.2em] left-[1%] h-[0.08em] w-[93%] origin-left animate-underline rounded-full bg-accent [animation-delay:900ms]"
+            />
           </span>
         </h1>
         <p className="mt-6 max-w-md animate-rise text-[15px] leading-relaxed text-pretty text-ink-soft [animation-delay:80ms] sm:text-base">
