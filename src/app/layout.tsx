@@ -52,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main
           id="main"
           tabIndex={-1}
-          className="relative z-10 flex-1 rounded-b-[2rem] bg-paper pb-10 outline-none"
+          className="flex-1 pb-16 outline-none sm:pb-24"
         >
           {children}
         </main>

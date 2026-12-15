@@ -32,10 +32,10 @@ export function renderOg(headline: string, kicker: string) {
         />
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width="72" height="72" viewBox="0 0 32 32" fill="none">
-            <path d="M6.15 14.26A10 10 0 0 1 25.85 14.26" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
-            <path d="M22.9 13.4 26.3 17.2 29.1 12.9" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M25.85 17.74A10 10 0 0 1 6.15 17.74" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="4" strokeLinecap="round" />
-            <path d="M9.1 18.6 5.7 14.8 2.9 19.1" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <g transform="rotate(-30 16 16)" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round">
+              <path d="M6.6 12.58A10 10 0 0 1 25.4 12.58" />
+              <path d="M25.4 19.42A10 10 0 0 1 6.6 19.42" />
+            </g>
           </svg>
           <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: -1 }}>Job Rotator</div>
         </div>

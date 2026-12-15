@@ -1,4 +1,6 @@
 import { ArrowUpRight, Lightbulb, MessagesSquare, ShieldCheck, Target, type LucideIcon } from "lucide-react";
+import Image from "next/image";
+import team from "@/assets/team.jpg";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 
 const VALUES: { icon: LucideIcon; title: string; body: string }[] = [
@@ -28,7 +30,8 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-24 pb-24 sm:pb-32">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div className="flex flex-col justify-between gap-8">
           <SectionHeading id="about-title" eyebrow="About Job Rotator" title="Work that moves people forward." />
           <div className="space-y-4 text-lg leading-relaxed text-pretty text-ink-soft">
             <p>
@@ -39,6 +42,20 @@ export function About() {
               Careers rarely move in a straight line. We help people take the next step, and help
               businesses build teams that can flex as their work changes.
             </p>
+          </div>
+          </div>
+          <div className="reveal relative isolate min-h-[300px] overflow-hidden rounded-[1.5rem] bg-taupe sm:min-h-[440px]">
+            <Image
+              src={team}
+              alt="A group of smiling professionals standing together in a bright office"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 700px, 100vw"
+              className="-z-10 object-cover object-[60%_40%]"
+            />
+            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-medium backdrop-blur-md">
+              People first
+            </span>
           </div>
         </div>
 

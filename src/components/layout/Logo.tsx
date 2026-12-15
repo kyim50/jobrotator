@@ -2,23 +2,16 @@ import Link from "next/link";
 import { cn } from "@/lib/format";
 
 /**
- * The rotation mark: two arcs chasing each other around a loop. One arc is
- * solid and one is softened, so the mark reads as motion in a single colour.
+ * The rotation mark: two arcs chasing each other around a loop, one solid and
+ * one softened, tilted so the gaps read as motion.
  */
 export function LogoMark({ className, spin = false }: { className?: string; spin?: boolean }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" aria-hidden className={className}>
-      <g
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={cn(spin && "origin-center animate-spin-slow")}
-      >
-        <path d="M6.15 14.26A10 10 0 0 1 25.85 14.26" strokeWidth="4" />
-        <path d="M22.9 13.4 26.3 17.2 29.1 12.9" strokeWidth="3" />
-        <g opacity="0.42">
-          <path d="M25.85 17.74A10 10 0 0 1 6.15 17.74" strokeWidth="4" />
-          <path d="M9.1 18.6 5.7 14.8 2.9 19.1" strokeWidth="3" />
+      <g className={cn("origin-center", spin && "animate-spin-slow")}>
+        <g transform="rotate(-30 16 16)" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round">
+        <path d="M6.6 12.58A10 10 0 0 1 25.4 12.58" />
+        <path d="M25.4 19.42A10 10 0 0 1 6.6 19.42" />
         </g>
       </g>
     </svg>

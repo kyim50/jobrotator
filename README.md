@@ -33,7 +33,7 @@ Built as a web developer assessment. Page 1 is the company home page, and page 2
 ## Highlights
 - **Validation on both sides.** The client and the API route handlers share the same zod schemas, so the browser and server always agree on what is valid. Every form has a hidden honeypot field for spam.
 - **Accessibility.** Semantic landmarks, labelled fields, visible focus states, `aria-live` form results, native `<dialog>` modals and full keyboard support. Lighthouse accessibility scores 100.
-- **Performance.** The one photo is served through `next/image` (responsive sizes, modern formats, blur placeholder). The logo and Open Graph images are SVG and code-generated. Fonts load through `next/font`.
+- **Performance.** Photos are served through `next/image` (responsive sizes, modern formats, blur placeholder). The logo and Open Graph images are SVG and code-generated. Fonts load through `next/font`.
 - **Motion.** Role chips on the hero photo rotate through the job board (pause button included), the photo eases in, the tab highlight slides, featured roles morph into their job details with React view transitions, and results crossfade when filtering. All motion is off for anyone who prefers reduced motion.
 - **SEO.** Per-page metadata and Open Graph images, a sitemap, robots rules and Organization and WebSite structured data (with a site search action). The sample jobs are deliberately not marked up as job postings.
 - **Original brand mark.** The rotation logo appears in the header, the favicon (`src/app/icon.svg`) and the generated Open Graph images.

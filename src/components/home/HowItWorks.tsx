@@ -9,16 +9,33 @@ import {
   UserRoundSearch,
   type LucideIcon,
 } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
+import siteWork from "@/assets/site-work.jpg";
+import teamLaptops from "@/assets/team-laptops.jpg";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/format";
 
 type Step = { icon: LucideIcon; title: string; body: string };
 
-const TABS: { id: string; label: string; steps: Step[] }[] = [
+type Tab = {
+  id: string;
+  label: string;
+  caption: string;
+  photo: StaticImageData;
+  alt: string;
+  position: string;
+  steps: Step[];
+};
+
+const TABS: Tab[] = [
   {
     id: "candidates",
     label: "For Candidates",
+    caption: "Work that fits your skills, your hours and your life.",
+    photo: siteWork,
+    alt: "Two workers in hard hats and safety harnesses on an elevated work platform",
+    position: "object-[50%_55%]",
     steps: [
       {
         icon: UserRoundSearch,
@@ -40,6 +57,10 @@ const TABS: { id: string; label: string; steps: Step[] }[] = [
   {
     id: "employers",
     label: "For Employers",
+    caption: "People who are ready to make an impact from day one.",
+    photo: teamLaptops,
+    alt: "A team working together on laptops around a wooden table",
+    position: "object-center",
     steps: [
       {
         icon: ClipboardList,
@@ -125,34 +146,65 @@ export function HowItWorks() {
           </div>
         </div>
 
-        <div
-          key={tab.id}
-          id={`panel-${tab.id}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${tab.id}`}
-          tabIndex={0}
-          className="mt-12 rounded-[2rem]"
-        >
-          <ol className="grid gap-4 md:grid-cols-3">
-            {tab.steps.map((step, i) => (
-              <li
-                key={step.title}
-                style={{ animationDelay: `${i * 70}ms` }}
-                className="flex animate-rise flex-col rounded-[1.5rem] bg-surface p-6 sm:p-7"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-paper text-ink">
+        <div className="mt-12 grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          {/* Photo for each path; they crossfade when the tab changes. */}
+          <div className="relative isolate min-h-[320px] overflow-hidden rounded-[1.5rem] bg-taupe sm:min-h-[420px]">
+            {TABS.map((t, i) => (
+              <Image
+                key={t.id}
+                src={t.photo}
+                alt={t.alt}
+                aria-hidden={i !== active}
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className={cn(
+                  "-z-10 object-cover transition-[opacity,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  t.position,
+                  i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0",
+                )}
+              />
+            ))}
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(20_18_16/0.6)_0%,transparent_45%)]" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
+              <p key={tab.id} className="max-w-xs animate-rise font-display text-xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-2xl">
+                {tab.caption}
+              </p>
+              <span className="rounded-full border border-white/50 px-3 py-1 text-[12px] font-medium whitespace-nowrap">
+                {tab.label}
+              </span>
+            </div>
+          </div>
+
+          <div
+            key={tab.id}
+            id={`panel-${tab.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${tab.id}`}
+            tabIndex={0}
+            className="rounded-[1.5rem]"
+          >
+            <ol className="flex h-full flex-col gap-3">
+              {tab.steps.map((step, i) => (
+                <li
+                  key={step.title}
+                  style={{ animationDelay: `${i * 80}ms` }}
+                  className="flex flex-1 animate-rise gap-5 rounded-[1.5rem] bg-surface p-5 sm:p-6"
+                >
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-paper text-ink">
                     <step.icon aria-hidden className="size-5" />
                   </span>
-                  <span className="font-display text-sm font-medium text-mute">
-                    Step {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-10 font-display text-2xl font-medium tracking-[-0.03em]">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-ink-soft">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+                  <div className="min-w-0">
+                    <span className="font-display text-sm font-medium text-mute">
+                      Step {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-1 font-display text-xl font-medium tracking-[-0.03em] sm:text-2xl">{step.title}</h3>
+                    <p className="mt-2 leading-relaxed text-ink-soft">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Container>
     </section>
