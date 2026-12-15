@@ -1,0 +1,65 @@
+import { Info } from "lucide-react";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { JobBoard } from "@/components/jobs/JobBoard";
+import { Container, Eyebrow } from "@/components/ui/SectionHeading";
+
+export const metadata: Metadata = {
+  title: "Jobs",
+  description:
+    "Search open roles across Ontario in tech, finance, hospitality, healthcare, admin, construction and customer service.",
+  alternates: { canonical: "/jobs" },
+  openGraph: {
+    title: "Jobs | Job Rotator",
+    description: "Search open roles across Ontario and apply in minutes.",
+    url: "/jobs",
+  },
+};
+
+function BoardSkeleton() {
+  return (
+    <div aria-hidden className="flex flex-col gap-3">
+      <div className="h-14 animate-pulse rounded-2xl bg-line/60" />
+      <div className="h-12 animate-pulse rounded-xl bg-line/40" />
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.25fr]">
+        <div className="flex flex-col gap-3">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-32 animate-pulse rounded-[1.4rem] bg-line/40" />
+          ))}
+        </div>
+        <div className="hidden h-[32rem] animate-pulse rounded-[var(--radius-card)] bg-line/40 lg:block" />
+      </div>
+    </div>
+  );
+}
+
+export default function JobsPage() {
+  return (
+    <Container className="pt-12 pb-16 sm:pt-16">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <Eyebrow>Job board</Eyebrow>
+          <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.035em]">
+            Find your next role.
+          </h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+            Search roles across Ontario, save the ones you like and apply in a few minutes.
+          </p>
+        </div>
+        <p className="inline-flex items-start gap-2 self-start rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink-soft lg:max-w-xs lg:self-auto">
+          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-marigold-deep" />
+          <span>
+            <strong className="font-semibold text-ink">Sample listings.</strong> These roles and
+            companies are examples for demonstration.
+          </span>
+        </p>
+      </div>
+
+      <div className="mt-10">
+        <Suspense fallback={<BoardSkeleton />}>
+          <JobBoard />
+        </Suspense>
+      </div>
+    </Container>
+  );
+}
