@@ -56,7 +56,6 @@ function RoleChip({ job, faded, delay }: { job: Job; faded?: boolean; delay: num
   return (
     <Link
       href={`/jobs?id=${view.current.id}`}
-      aria-label={`${view.current.title} at ${view.current.company}`}
       style={{ animationDelay: `${delay}ms` }}
       className={cn(
         "grid w-full min-w-0 animate-chip-in grid-cols-[minmax(0,1fr)] overflow-hidden rounded-full py-1.5 pr-4 pl-1.5 text-left shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-white [&>*]:col-start-1 [&>*]:row-start-1",
@@ -73,7 +72,7 @@ function RoleChip({ job, faded, delay }: { job: Job; faded?: boolean; delay: num
           <ChipContent job={view.leaving} />
         </span>
       )}
-      <span key={view.current.id} aria-hidden className={cn(swapping && "animate-chip-swap-in")}>
+      <span key={view.current.id} className={cn(swapping && "animate-chip-swap-in")}>
         <ChipContent job={view.current} />
       </span>
     </Link>

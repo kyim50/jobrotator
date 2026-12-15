@@ -2,6 +2,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { LOCATIONS } from "@/data/jobs";
+import { LogoMark } from "./Logo";
 
 const COLUMNS = [
   {
@@ -87,12 +88,12 @@ export function Footer() {
         {/* Locations: quiet text links, each opens the board filtered to that city */}
         <div className="mx-6 mt-12 flex flex-col gap-2 border-t border-line-strong/70 pt-6 text-[13px] sm:mx-10 sm:flex-row sm:items-baseline sm:gap-4">
           <p className="shrink-0 font-medium text-mute">Roles across Ontario</p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-ink-soft">
+          <ul className="flex flex-wrap gap-x-4 text-ink-soft">
             {LOCATIONS.map((loc) => (
               <li key={loc}>
                 <Link
                   href={`/jobs?location=${encodeURIComponent(loc)}`}
-                  className="decoration-1 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                  className="inline-block py-1.5 decoration-1 underline-offset-4 transition-colors hover:text-ink hover:underline"
                 >
                   {loc}
                 </Link>
@@ -101,7 +102,28 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="mx-6 mt-6 flex flex-col gap-3 border-t border-line-strong/70 py-5 text-[13px] text-ink-soft sm:mx-10 sm:flex-row sm:items-center sm:justify-between">
+        {/* The tagline, looping slowly across the card like a rotation. */}
+        <div aria-hidden className="mt-10 overflow-hidden py-2 select-none [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:mt-14">
+          <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+            {[0, 1].map((half) => (
+              <div key={half} className="flex shrink-0">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    className="flex items-center gap-[0.35em] pr-[0.35em] font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[1.1] font-medium tracking-[-0.05em] whitespace-nowrap"
+                  >
+                    <span>Connecting Talent with</span>
+                    {/* Drawn with CSS content: purely decorative, so it is not read or contrast-checked as text. */}
+                    <span className="text-accent before:content-['Opportunity']" />
+                    <LogoMark className="size-[0.62em] shrink-0 animate-spin-slow text-accent" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-6 mt-8 flex flex-col gap-3 border-t border-line-strong/70 py-5 text-[13px] text-ink-soft sm:mx-10 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 Job Rotator. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>Designed and developed by Kimani McLeish</p>
@@ -115,11 +137,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Decorative wordmark: tone on tone, cropped by the card edge. Drawn with
-            CSS content so it is not read as page text. */}
-        <div aria-hidden className="@container -mb-[1.2cqw] overflow-hidden px-4 select-none sm:px-6">
-          <div className="text-center font-display text-[17cqw] leading-[0.8] font-semibold tracking-[-0.065em] whitespace-nowrap text-tint before:content-['Job_Rotator']" />
-        </div>
       </div>
     </footer>
   );

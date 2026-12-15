@@ -11,9 +11,36 @@ export function Hero() {
       <Container className="flex flex-col items-center text-center">
         <h1
           id="hero-title"
-          className="max-w-4xl animate-rise font-display text-[clamp(2.6rem,6.6vw,5rem)] leading-[1] font-medium tracking-[-0.045em] text-balance"
+          aria-label="Connecting Talent with Opportunity."
+          className="max-w-4xl font-display text-[clamp(2.6rem,6.6vw,5rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance"
         >
-          Connecting Talent with Opportunity.
+          {/* Each word rises in turn, then an accent line draws under "Opportunity." */}
+          {["Connecting", "Talent", "with"].map((word, i) => (
+            <span key={word} aria-hidden>
+              <span className="inline-block animate-word-rise" style={{ animationDelay: `${i * 110}ms` }}>
+                {word}
+              </span>{" "}
+            </span>
+          ))}
+          <span aria-hidden className="relative inline-block animate-word-rise whitespace-nowrap [animation-delay:330ms]">
+            Opportunity.
+            <svg
+              viewBox="0 0 300 16"
+              preserveAspectRatio="none"
+              className="absolute -bottom-[0.12em] left-0 h-[0.14em] w-[94%] overflow-visible text-accent"
+            >
+              <path
+                d="M3 11C70 4 160 2 297 7"
+                pathLength={1}
+                stroke="currentColor"
+                strokeWidth="6"
+                strokeLinecap="round"
+                fill="none"
+                strokeDasharray="1"
+                className="animate-draw [animation-delay:900ms]"
+              />
+            </svg>
+          </span>
         </h1>
         <p className="mt-6 max-w-md animate-rise text-[15px] leading-relaxed text-pretty text-ink-soft [animation-delay:80ms] sm:text-base">
           Find work that fits your life, or find the people who will move your business forward.

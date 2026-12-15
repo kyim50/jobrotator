@@ -11,8 +11,8 @@ import {
 } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
-import siteWork from "@/assets/site-work.jpg";
-import teamLaptops from "@/assets/team-laptops.jpg";
+import colleagues from "@/assets/colleagues.jpg";
+import workers from "@/assets/workers.jpg";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/format";
 
@@ -33,9 +33,9 @@ const TABS: Tab[] = [
     id: "candidates",
     label: "For Candidates",
     caption: "Work that fits your skills, your hours and your life.",
-    photo: siteWork,
-    alt: "Two workers in hard hats and safety harnesses on an elevated work platform",
-    position: "object-[50%_55%]",
+    photo: workers,
+    alt: "Two smiling workers in blue hi-vis coveralls standing on a work site",
+    position: "object-[50%_35%]",
     steps: [
       {
         icon: UserRoundSearch,
@@ -58,9 +58,9 @@ const TABS: Tab[] = [
     id: "employers",
     label: "For Employers",
     caption: "People who are ready to make an impact from day one.",
-    photo: teamLaptops,
-    alt: "A team working together on laptops around a wooden table",
-    position: "object-center",
+    photo: colleagues,
+    alt: "Three colleagues reviewing a tablet together outside an office building",
+    position: "object-[45%_35%]",
     steps: [
       {
         icon: ClipboardList,
@@ -195,7 +195,7 @@ export function HowItWorks() {
                     <step.icon aria-hidden className="size-5" />
                   </span>
                   <div className="min-w-0">
-                    <span className="font-display text-sm font-medium text-mute">
+                    <span className="font-display text-sm font-medium text-accent-deep">
                       Step {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-1 font-display text-xl font-medium tracking-[-0.03em] sm:text-2xl">{step.title}</h3>

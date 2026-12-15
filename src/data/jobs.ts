@@ -455,7 +455,7 @@ export function annualSalary(job: Job) {
 
 export const FEATURED_JOB_IDS = [
   "frontend-developer-northpoint",
-  "rpn-float-pool-riverbend",
+  "line-cook-rotational-lumen-pine",
   "site-supervisor-rotational-keystone",
   "front-desk-agent-lumen-pine",
 ];

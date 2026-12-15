@@ -1,11 +1,24 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
+import chef from "@/assets/chef.jpg";
+import hotelLobby from "@/assets/hotel-lobby.jpg";
+import siteWork from "@/assets/site-work.jpg";
+import teamLaptops from "@/assets/team-laptops.jpg";
 import { CategoryIcon } from "@/components/jobs/CategoryIcon";
 import { Button } from "@/components/ui/Button";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { FEATURED_JOB_IDS, jobs, type Job } from "@/data/jobs";
 import { formatSalary } from "@/lib/format";
+
+// One photo per featured role, keyed by job id.
+const PHOTOS: Record<string, { src: StaticImageData; position: string }> = {
+  "frontend-developer-northpoint": { src: teamLaptops, position: "object-[55%_40%]" },
+  "line-cook-rotational-lumen-pine": { src: chef, position: "object-[42%_40%]" },
+  "site-supervisor-rotational-keystone": { src: siteWork, position: "object-[50%_60%]" },
+  "front-desk-agent-lumen-pine": { src: hotelLobby, position: "object-[42%_60%]" },
+};
 
 const featured = FEATURED_JOB_IDS.map((id) => jobs.find((j) => j.id === id)).filter(
   (j): j is Job => Boolean(j),
@@ -28,21 +41,32 @@ export function FeaturedRoles() {
             <li key={job.id} className="reveal">
               <Link
                 href={`/jobs?id=${job.id}`}
-                className="group flex h-full min-h-72 flex-col rounded-[1.5rem] bg-surface p-5 transition-colors duration-300 hover:bg-tint"
+                className="group flex h-full flex-col rounded-[1.5rem] bg-surface p-2 transition-colors duration-300 hover:bg-tint"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-full border border-line-strong px-3 py-1 text-[12px] font-medium">{job.type}</span>
-                  <span className="grid size-9 place-items-center rounded-full bg-paper">
-                    <CategoryIcon category={job.category} className="size-4" />
-                  </span>
+                <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-taupe">
+                  <Image
+                    src={PHOTOS[job.id].src}
+                    alt=""
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                    className={`-z-10 object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${PHOTOS[job.id].position}`}
+                  />
+                  <div className="flex items-center justify-between gap-3 p-3">
+                    <span className="rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium backdrop-blur-md">{job.type}</span>
+                    <span className="grid size-9 place-items-center rounded-full bg-white/90 backdrop-blur-md">
+                      <CategoryIcon category={job.category} className="size-4" />
+                    </span>
+                  </div>
                 </div>
+                <div className="flex flex-1 flex-col px-3 pt-4 pb-3">
                 <ViewTransition name={`job-title-${job.id}`} share="morph" default="none">
-                  <h3 className="mt-auto pt-10 font-display text-[1.45rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
+                  <h3 className="font-display text-[1.45rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
                     {job.title}
                   </h3>
                 </ViewTransition>
-                <p className="mt-1 text-sm text-ink-soft">{job.company}</p>
-                <div className="mt-5 flex items-end justify-between gap-3 border-t border-line-strong/60 pt-4">
+                <p className="mt-1 mb-5 text-sm text-ink-soft">{job.company}</p>
+                <div className="mt-auto flex items-end justify-between gap-3 border-t border-line-strong/60 pt-4">
                   <p className="text-[13px] leading-relaxed text-ink-soft">
                     <span className="inline-flex items-center gap-1">
                       <MapPin aria-hidden className="size-3.5" />
@@ -56,6 +80,7 @@ export function FeaturedRoles() {
                   >
                     <ArrowUpRight className="size-4" />
                   </span>
+                </div>
                 </div>
               </Link>
             </li>

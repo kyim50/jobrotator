@@ -83,7 +83,7 @@ export function About() {
             {/* A monogram stands in for a portrait. */}
             <span
               aria-hidden
-              className="grid size-20 shrink-0 place-items-center rounded-full bg-ink font-display text-2xl font-medium tracking-[-0.04em] text-paper sm:size-24 sm:text-3xl"
+              className="grid size-20 shrink-0 place-items-center rounded-full bg-accent font-display text-2xl font-medium tracking-[-0.04em] text-ink sm:size-24 sm:text-3xl"
             >
               SM
             </span>
