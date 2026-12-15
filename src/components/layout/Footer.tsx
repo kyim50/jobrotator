@@ -1,8 +1,7 @@
-import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { LOCATIONS } from "@/data/jobs";
-import { LogoMark } from "./Logo";
 
 const COLUMNS = [
   {
@@ -85,17 +84,16 @@ export function Footer() {
           </nav>
         </div>
 
-        {/* Locations: each opens the board filtered to that city */}
-        <div className="mx-6 mt-12 flex flex-col gap-4 border-t border-line-strong/70 pt-6 sm:mx-10 sm:flex-row sm:items-center">
-          <p className="shrink-0 text-[13px] font-medium text-mute">Roles across Ontario</p>
-          <ul className="flex flex-wrap gap-2">
+        {/* Locations: quiet text links, each opens the board filtered to that city */}
+        <div className="mx-6 mt-12 flex flex-col gap-2 border-t border-line-strong/70 pt-6 text-[13px] sm:mx-10 sm:flex-row sm:items-baseline sm:gap-4">
+          <p className="shrink-0 font-medium text-mute">Roles across Ontario</p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-ink-soft">
             {LOCATIONS.map((loc) => (
               <li key={loc}>
                 <Link
                   href={`/jobs?location=${encodeURIComponent(loc)}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-paper px-3 py-1.5 text-[13px] font-medium transition-colors hover:border-ink"
+                  className="decoration-1 underline-offset-4 transition-colors hover:text-ink hover:underline"
                 >
-                  <MapPin aria-hidden className="size-3.5 text-ink-soft" />
                   {loc}
                 </Link>
               </li>
@@ -103,17 +101,7 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Wordmark */}
-        <div aria-hidden className="@container mt-10 overflow-hidden px-6 select-none sm:mt-14 sm:px-10">
-          <div className="flex items-end gap-[2.5cqw]">
-          <LogoMark className="mb-[2cqw] size-[12cqw] shrink-0 text-ink" />
-          <span className="block font-display text-[17.5cqw] leading-[0.78] font-medium tracking-[-0.06em] whitespace-nowrap text-ink">
-            Job Rotator
-          </span>
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3 border-t border-line-strong/70 px-6 py-5 text-[13px] text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <div className="mx-6 mt-6 flex flex-col gap-3 border-t border-line-strong/70 py-5 text-[13px] text-ink-soft sm:mx-10 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 Job Rotator. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>Designed and developed by Kimani McLeish</p>
@@ -125,6 +113,12 @@ export function Footer() {
               <ArrowUp aria-hidden className="size-3.5" />
             </a>
           </div>
+        </div>
+
+        {/* Decorative wordmark: tone on tone, cropped by the card edge. Drawn with
+            CSS content so it is not read as page text. */}
+        <div aria-hidden className="@container -mb-[1.2cqw] overflow-hidden px-4 select-none sm:px-6">
+          <div className="text-center font-display text-[17cqw] leading-[0.8] font-semibold tracking-[-0.065em] whitespace-nowrap text-tint before:content-['Job_Rotator']" />
         </div>
       </div>
     </footer>
