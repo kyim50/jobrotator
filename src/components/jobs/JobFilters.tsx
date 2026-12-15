@@ -33,10 +33,10 @@ function Toggle({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex h-12 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors",
+        "inline-flex h-12 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition-colors",
         pressed
-          ? "border-marigold-deep/40 bg-marigold-tint text-ink"
-          : "border-line bg-surface text-ink-soft hover:border-line-strong hover:text-ink",
+          ? "border-ink bg-ink text-paper"
+          : "border-line bg-paper text-ink-soft hover:border-line-strong hover:text-ink",
       )}
     >
       {children}
@@ -86,7 +86,7 @@ export function JobFilters({ query, update, savedCount }: Props) {
             }
           }}
           placeholder="Title, company or keyword"
-          className="h-14 w-full rounded-2xl border border-line bg-surface pr-14 pl-13 text-base font-medium text-ink placeholder:text-ink-soft transition-[border-color,box-shadow] hover:border-line-strong focus-visible:border-ink focus-visible:ring-4 focus-visible:ring-marigold/35 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-14 w-full rounded-full border border-line bg-paper pr-14 pl-13 text-base font-medium text-ink placeholder:text-ink-soft transition-[border-color,box-shadow] hover:border-line-strong focus-visible:border-ink focus-visible:ring-4 focus-visible:ring-ink/10 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {text && (
           <button
@@ -129,7 +129,7 @@ export function JobFilters({ query, update, savedCount }: Props) {
         <Toggle pressed={query.saved} onClick={() => update({ saved: !query.saved })}>
           <Bookmark aria-hidden className={cn("size-4", query.saved && "fill-current")} />
           Saved
-          <span className="rounded-full bg-ink/8 px-1.5 text-xs tabular-nums">{savedCount}</span>
+          <span className={cn("rounded-full px-1.5 text-xs tabular-nums", query.saved ? "bg-white/20" : "bg-surface")}>{savedCount}</span>
         </Toggle>
         <Select
           label="Sort by"

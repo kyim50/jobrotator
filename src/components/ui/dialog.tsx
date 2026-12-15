@@ -86,7 +86,7 @@ export function Modal({ open, onClose, title, description, children, className }
       onCancel={onCancel}
       onClick={onClick}
       className={cn(
-        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1.5rem] bg-surface p-0 text-ink shadow-[0_30px_80px_-20px_rgb(13_19_48/0.45)] open:animate-rise",
+        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1.5rem] bg-surface p-0 text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] open:animate-rise",
         className,
       )}
     >
@@ -94,7 +94,7 @@ export function Modal({ open, onClose, title, description, children, className }
         <div className="flex max-h-[inherit] flex-col">
           <header className="flex items-start justify-between gap-4 border-b border-line px-6 pt-6 pb-5 sm:px-8">
             <div className="min-w-0">
-              <h2 id={titleId} className="font-display text-2xl font-semibold tracking-tight">
+              <h2 id={titleId} className="font-display text-2xl font-medium tracking-[-0.03em]">
                 {title}
               </h2>
               {description && <p className="mt-1 text-sm text-ink-soft">{description}</p>}
@@ -138,7 +138,7 @@ export function Sheet({
           <header className="flex items-center justify-between gap-4 border-b border-line bg-paper/95 px-5 py-4">
             <h2
               id={titleId}
-              className={cn("font-display text-lg font-semibold tracking-tight", hideTitle && "sr-only")}
+              className={cn("font-display text-lg font-medium tracking-[-0.03em]", hideTitle && "sr-only")}
             >
               {title}
             </h2>

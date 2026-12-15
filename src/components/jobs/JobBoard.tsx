@@ -36,7 +36,7 @@ export function JobBoard() {
       <JobFilters query={query} update={update} savedCount={saved.size} />
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="text-sm font-semibold text-ink-soft">
+        <p aria-live="polite" className="text-sm font-medium text-ink-soft">
           {results.length} {results.length === 1 ? "role" : "roles"}
           {query.saved ? " saved" : " found"}
         </p>
@@ -44,7 +44,7 @@ export function JobBoard() {
           <button
             type="button"
             onClick={clearFilters}
-            className="text-sm font-semibold text-marigold-deep underline-offset-4 hover:underline"
+            className="text-sm font-medium text-ink underline underline-offset-4"
           >
             Clear filters
           </button>
@@ -65,7 +65,7 @@ export function JobBoard() {
           {isDesktop && selected && (
             <aside
               aria-label="Job details"
-              className="sticky top-24 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-[var(--radius-card)] border border-line bg-surface"
+              className="sticky top-24 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-[1.5rem] border border-line bg-paper"
             >
               {detail(selected)}
             </aside>

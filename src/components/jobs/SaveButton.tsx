@@ -23,11 +23,11 @@ export function SaveButton({
       aria-pressed={saved}
       aria-label={withLabel ? undefined : `Save ${title}`}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center gap-2 rounded-full border font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.94]",
+        "inline-flex shrink-0 items-center justify-center gap-2 rounded-full border font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.94]",
         withLabel ? "h-11 px-5 text-[15px]" : "size-10",
         saved
-          ? "border-marigold-deep/40 bg-marigold-tint text-ink"
-          : "border-line bg-surface text-ink-soft hover:border-ink hover:text-ink",
+          ? "border-ink bg-ink text-paper"
+          : "border-line bg-paper text-ink-soft hover:border-ink hover:text-ink",
         className,
       )}
     >

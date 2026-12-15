@@ -39,10 +39,10 @@ function ApplyForm({ job, onDone }: { job: Job; onDone: () => void }) {
   if (status === "success") {
     return (
       <div role="status" aria-live="polite" className="flex flex-col items-center py-6 text-center">
-        <span className="grid size-16 animate-rise place-items-center rounded-full bg-marigold-tint text-ink">
+        <span className="grid size-16 animate-rise place-items-center rounded-full bg-surface text-ink">
           <CircleCheck aria-hidden className="size-8" />
         </span>
-        <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight">Application sent</h3>
+        <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.03em]">Application sent</h3>
         <p className="mt-2 max-w-sm leading-relaxed text-ink-soft">{message}</p>
         <Button onClick={onDone} className="mt-8" autoFocus>
           Back to jobs

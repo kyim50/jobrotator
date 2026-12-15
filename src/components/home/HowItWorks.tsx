@@ -93,7 +93,7 @@ export function HowItWorks() {
             role="tablist"
             aria-label="Choose a path"
             onKeyDown={onKeyDown}
-            className="inline-flex self-start rounded-full border border-line bg-surface p-1 lg:self-auto"
+            className="inline-flex self-start rounded-full bg-surface p-1 lg:self-auto"
           >
             {TABS.map((t, i) => (
               <button
@@ -109,7 +109,7 @@ export function HowItWorks() {
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 sm:px-6",
+                  "rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 sm:px-6",
                   i === active ? "bg-ink text-paper" : "text-ink-soft hover:text-ink",
                 )}
               >
@@ -132,17 +132,17 @@ export function HowItWorks() {
               <li
                 key={step.title}
                 style={{ animationDelay: `${i * 70}ms` }}
-                className="flex animate-rise flex-col rounded-[var(--radius-card)] border border-line bg-surface p-7 sm:p-8"
+                className="flex animate-rise flex-col rounded-[1.5rem] bg-surface p-6 sm:p-7"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-marigold-tint text-ink">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-paper text-ink">
                     <step.icon aria-hidden className="size-5" />
                   </span>
-                  <span className="font-display text-sm font-semibold text-marigold-deep">
+                  <span className="font-display text-sm font-medium text-mute">
                     Step {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-10 font-display text-2xl font-semibold tracking-tight">{step.title}</h3>
+                <h3 className="mt-10 font-display text-2xl font-medium tracking-[-0.03em]">{step.title}</h3>
                 <p className="mt-3 leading-relaxed text-ink-soft">{step.body}</p>
               </li>
             ))}

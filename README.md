@@ -27,12 +27,14 @@ Built as a web developer assessment. Page 1 is the company home page, and page 2
 ## Highlights
 - **Validation on both sides.** The client and the API route handlers share the same zod schemas, so the browser and server always agree on what is valid. Every form has a hidden honeypot field for spam.
 - **Accessibility.** Semantic landmarks, labelled fields, visible focus states, `aria-live` form results, native `<dialog>` modals and full keyboard support. Lighthouse accessibility scores 100.
-- **Performance.** No images to download: the logo, illustrations and Open Graph images are SVG and CSS. Fonts load through `next/font`.
+- **Performance.** The one photo is served through `next/image` (responsive sizes, modern formats, blur placeholder). The logo and Open Graph images are SVG and code-generated. Fonts load through `next/font`.
 - **Motion.** Subtle motion throughout, switched off for anyone who prefers reduced motion.
 - **Original brand mark.** The rotation logo appears in the header, the favicon (`src/app/icon.svg`) and the generated Open Graph images.
 
 ## Stack
-Next.js 16 (App Router, TypeScript), Tailwind CSS 4, `next/font` (Bricolage Grotesque and Manrope), lucide-react and zod.
+Next.js 16 (App Router, TypeScript), Tailwind CSS 4, `next/font` (Inter Tight and Inter), `next/image`, lucide-react and zod.
+
+The design is monochrome (white, near-black and warm greys), so the photography carries the colour.
 
 ## Run locally
 Requires Node.js 20 or newer.
@@ -65,6 +67,7 @@ src/
     layout/       Header, Footer, Logo
     home/         home page sections and forms
     jobs/         job board, filters, list, detail, apply modal
+  assets/         photography
   data/jobs.ts    typed sample listings
   lib/            schemas, form hook, URL state, hooks, formatting
 ```

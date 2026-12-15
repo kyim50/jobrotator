@@ -27,7 +27,7 @@ function BoardSkeleton() {
             <div key={i} className="h-32 animate-pulse rounded-[1.4rem] bg-line/40" />
           ))}
         </div>
-        <div className="hidden h-[32rem] animate-pulse rounded-[var(--radius-card)] bg-line/40 lg:block" />
+        <div className="hidden h-[32rem] animate-pulse rounded-[1.5rem] bg-line/40 lg:block" />
       </div>
     </div>
   );
@@ -39,15 +39,15 @@ export default function JobsPage() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <Eyebrow>Job board</Eyebrow>
-          <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.035em]">
+          <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.045em]">
             Find your next role.
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
             Search roles across Ontario, save the ones you like and apply in a few minutes.
           </p>
         </div>
-        <p className="inline-flex items-start gap-2 self-start rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink-soft lg:max-w-xs lg:self-auto">
-          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-marigold-deep" />
+        <p className="inline-flex items-start gap-2 self-start rounded-2xl bg-surface px-4 py-3 text-sm text-ink-soft lg:max-w-xs lg:self-auto">
+          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-ink" />
           <span>
             <strong className="font-semibold text-ink">Sample listings.</strong> These roles and
             companies are examples for demonstration.

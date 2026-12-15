@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f3ec;
-  --color-surface: #ffffff;
-  --color-ink: #0d1330;
-  --color-ink-2: #1a2246;
-  --color-ink-3: #2a3460;
-  --color-ink-soft: #4a5272;
-  --color-mute: #6b7190;
-  --color-line: #e4dfd4;
-  --color-line-strong: #cfc8b8;
-  --color-marigold: #f2a541;
-  --color-marigold-deep: #a3530f;
-  --color-marigold-tint: #fbebd3;
+  --color-paper: #ffffff;
+  --color-surface: #f4f3f1;
+  --color-tint: #e9e6e2;
+  --color-taupe: #d8d2cb;
+  --color-ink: #111111;
+  --color-ink-2: #1d1d1d;
+  --color-ink-3: #2e2e2e;
+  --color-ink-soft: #545454;
+  --color-mute: #6b6b6b;
+  --color-line: #e6e3df;
+  --color-line-strong: #cdc9c3;
   --color-danger: #b42318;
   --color-success: #1f7a4d;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.75rem;
 
   --animate-spin-slow: spin 28s linear infinite;
   --animate-drift: drift 7s ease-in-out infinite;
@@ -81,20 +79,20 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-marigold);
-    color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   :focus-visible {
-    outline: 2.5px solid var(--color-marigold-deep);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
     border-radius: 6px;
   }
   .on-ink :focus-visible,
   .on-ink:focus-visible {
-    outline-color: var(--color-marigold);
+    outline-color: var(--color-paper);
   }
   dialog::backdrop {
-    background: rgb(13 19 48 / 0.55);
+    background: rgb(17 17 17 / 0.5);
     backdrop-filter: blur(3px);
   }
 }

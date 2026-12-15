@@ -48,12 +48,12 @@ export function About() {
               key={v.title}
               className={
                 i === 0
-                  ? "reveal on-ink relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-paper"
-                  : "reveal rounded-[var(--radius-card)] border border-line bg-surface p-7"
+                  ? "reveal on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7"
+                  : "reveal rounded-[1.5rem] bg-surface p-6 sm:p-7"
               }
             >
-              <v.icon aria-hidden className={i === 0 ? "size-6 text-marigold" : "size-6 text-marigold-deep"} />
-              <h3 className="mt-12 font-display text-xl font-semibold tracking-tight">{v.title}</h3>
+              <v.icon aria-hidden className={i === 0 ? "size-6 text-paper" : "size-6 text-ink"} />
+              <h3 className="mt-12 font-display text-xl font-medium tracking-[-0.03em]">{v.title}</h3>
               <p className={i === 0 ? "mt-3 leading-relaxed text-white/75" : "mt-3 leading-relaxed text-ink-soft"}>
                 {v.body}
               </p>

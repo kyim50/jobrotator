@@ -1,114 +1,99 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { LogoMark } from "@/components/layout/Logo";
 import { CategoryIcon } from "@/components/jobs/CategoryIcon";
 import { jobs, type Job } from "@/data/jobs";
 import { cn } from "@/lib/format";
+import interview from "@/assets/interview.jpg";
 
-const ORBIT_IDS = [
-  "frontend-developer-northpoint",
-  "rpn-float-pool-riverbend",
-  "front-desk-agent-lumen-pine",
-  "site-supervisor-rotational-keystone",
-  "staff-accountant-cedarline",
-  "customer-support-specialist-brightdesk",
+const CHIP_ROWS = [
+  ["office-administrator-keystone", "frontend-developer-northpoint", "staff-accountant-cedarline"],
+  ["general-labourer-keystone", "front-desk-agent-lumen-pine", "executive-assistant-fernwood"],
 ];
 
-// Chip positions around the orbit, as percentages of the stage box.
-const POSITIONS = [
-  "left-[2%] top-[6%]",
-  "right-[0%] top-[16%]",
-  "left-[-4%] top-[42%]",
-  "right-[-2%] top-[56%]",
-  "left-[6%] bottom-[8%]",
-  "right-[14%] bottom-[0%]",
-];
+const byId = (id: string) => jobs.find((j) => j.id === id) as Job;
 
-const orbitJobs = ORBIT_IDS.map((id) => jobs.find((j) => j.id === id)).filter(
-  (j): j is Job => Boolean(j),
-);
-
-function RoleChip({ job, className, delay }: { job: Job; className?: string; delay?: number }) {
+function RoleChip({ job, faded }: { job: Job; faded?: boolean }) {
   return (
     <Link
       href={`/jobs?id=${job.id}`}
-      style={delay !== undefined ? { animationDelay: `${delay}s` } : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-full border border-white/12 bg-white/[0.07] py-2 pr-4 pl-2 text-left backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/[0.12]",
-        className,
+        "flex w-full min-w-0 items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-left shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-white",
+        faded ? "bg-white/60" : "bg-white/92",
       )}
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-marigold text-ink">
-        <CategoryIcon category={job.category} className="size-4" />
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-paper">
+        <CategoryIcon category={job.category} className="size-3.5" />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold text-paper">{job.title}</span>
-        <span className="block truncate text-xs text-white/65">
-          {job.location} · {job.type}
-        </span>
+        <span className="block truncate text-[13px] leading-tight font-semibold text-ink">{job.title}</span>
+        <span className="block truncate text-[11px] leading-tight text-ink-soft">{job.company}</span>
       </span>
     </Link>
   );
 }
 
+/** The large photo card under the hero, with role chips floating over it. */
 export function HeroStage() {
   return (
-    <div className="on-ink relative overflow-hidden rounded-[2rem] bg-ink text-paper sm:rounded-[2.5rem]">
+    <div className="relative isolate flex min-h-[560px] animate-rise flex-col overflow-hidden rounded-[1.75rem] bg-taupe text-paper [animation-delay:300ms] sm:min-h-[520px] sm:rounded-[2rem] lg:min-h-[600px]">
+      <Image
+        src={interview}
+        alt="A smiling recruiter in a yellow blouse sits at a table with a laptop, interviewing a candidate"
+        fill
+        priority
+        placeholder="blur"
+        sizes="(min-width: 1320px) 1256px, 100vw"
+        className="-z-10 object-cover object-[62%_30%]"
+      />
+      {/* Shade the left and bottom so the text and chips stay readable over the photo. */}
       <div
         aria-hidden
-        className="absolute -right-24 -bottom-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(242_165_65/0.35),transparent)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(28_25_22/0.8)_0%,rgb(28_25_22/0.35)_55%,transparent_75%)] lg:hidden"
       />
-      <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:p-12">
-        <div className="flex flex-col justify-between gap-10">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-white/85">
-              <span aria-hidden className="size-1.5 rounded-full bg-marigold" />
-              A look at the job board
-            </p>
-          </div>
-          <div>
-            <h2 className="max-w-md font-display text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[1.04] font-semibold tracking-[-0.025em] text-balance">
-              Every next step starts with the right conversation.
-            </h2>
-            <p className="mt-4 max-w-md leading-relaxed text-white/72">
-              Tell us what you are looking for. We match you with roles that fit your skills, your
-              schedule and where you want to go next.
-            </p>
-            <Link
-              href="/jobs"
-              className="group mt-7 inline-flex items-center gap-3 rounded-full bg-paper py-2 pr-2 pl-5 font-semibold text-ink transition-colors hover:bg-white"
-            >
-              Browse all roles
-              <span className="grid size-9 place-items-center rounded-full bg-ink text-paper transition-transform duration-300 group-hover:rotate-45">
-                <ArrowUpRight aria-hidden className="size-4" />
-              </span>
-            </Link>
-          </div>
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 max-lg:hidden bg-[linear-gradient(90deg,rgb(28_25_22/0.62)_0%,rgb(28_25_22/0.18)_42%,transparent_62%),linear-gradient(0deg,rgb(28_25_22/0.42)_0%,transparent_38%)]"
+      />
+
+      <div className="flex items-start justify-between gap-3 p-4 sm:p-6">
+        <Link
+          href="/jobs"
+          className="inline-flex items-center gap-2 rounded-full bg-white/90 py-1.5 pr-3 pl-1.5 text-[13px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white"
+        >
+          <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-[11px] text-ink-soft">
+            Now hiring
+          </span>
+          Browse roles
+          <ChevronRight aria-hidden className="size-4" />
+        </Link>
+        <Link
+          href="/jobs"
+          className="hidden items-center gap-1.5 rounded-full bg-black/25 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/40 sm:inline-flex"
+        >
+          Find yours
+          <ArrowDownRight aria-hidden className="size-4" />
+        </Link>
+      </div>
+
+      <div className="mt-auto grid gap-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:items-end lg:gap-8">
+        <div className="max-w-md">
+          <p className="inline-flex rounded-full border border-white/45 px-3 py-1 text-[11px] font-medium text-white">
+            Job opportunities
+          </p>
+          <h2 className="mt-4 font-display text-[clamp(1.75rem,3.2vw,2.6rem)] leading-[1.05] font-normal tracking-[-0.035em] text-balance text-white">
+            The right role starts with the right conversation.
+          </h2>
+          <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-white/85">
+            Job Rotator matches people with work that fits their skills and schedule, so you can
+            focus on what comes next.
+          </p>
         </div>
 
-        {/* Desktop: chips orbiting the rotation mark */}
-        <div className="relative hidden min-h-[440px] lg:block">
-          <div aria-hidden className="absolute inset-0 grid place-items-center">
-            <div className="absolute size-[400px] rounded-full border border-white/[0.07]" />
-            <div className="absolute size-[290px] rounded-full border border-dashed border-white/12" />
-            <div className="absolute size-[180px] rounded-full border border-white/10 bg-white/[0.03]" />
-            <LogoMark spin className="size-28 text-paper" />
-          </div>
-          {orbitJobs.map((job, i) => (
-            <RoleChip
-              key={job.id}
-              job={job}
-              delay={i * -1.2}
-              className={cn("absolute max-w-[19.5rem] animate-drift", POSITIONS[i])}
-            />
-          ))}
-        </div>
-
-        {/* Mobile and tablet: a simple stack */}
-        <ul className="flex flex-col gap-2.5 lg:hidden" aria-label="Sample roles">
-          {orbitJobs.slice(0, 3).map((job) => (
-            <li key={job.id}>
-              <RoleChip job={job} className="w-full rounded-2xl" />
+        <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-3" aria-label="Sample roles">
+          {CHIP_ROWS.flat().map((id, i) => (
+            <li key={id} className={cn("min-w-0", i > 1 && "max-sm:hidden")}>
+              <RoleChip job={byId(id)} faded={i === 0} />
             </li>
           ))}
         </ul>

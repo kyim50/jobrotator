@@ -20,17 +20,13 @@ export function Contact() {
           intro="Questions about a role, a partnership or our services? Send us a note and the right person will get back to you."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-          <div className="rounded-[2rem] border border-line bg-surface p-6 sm:p-10">
+          <div className="rounded-[1.75rem] bg-surface p-6 sm:p-10">
             <ContactForm />
           </div>
-          <div className="on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-ink p-6 text-paper sm:p-10">
-            <div
-              aria-hidden
-              className="absolute -right-28 -bottom-28 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(242_165_65/0.32),transparent)]"
-            />
+          <div className="on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[1.75rem] bg-ink p-6 text-paper sm:p-10">
             <div className="relative">
               <Eyebrow tone="dark">Job alerts</Eyebrow>
-              <h3 className="mt-5 font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-[1.05] font-semibold tracking-tight text-balance">
+              <h3 className="mt-5 font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-[1.05] font-medium tracking-[-0.03em] text-balance">
                 Get new roles in your inbox.
               </h3>
               <p className="mt-4 max-w-sm leading-relaxed text-white/72">
@@ -107,7 +103,7 @@ function SubscribeForm() {
         />
         <Button
           type="submit"
-          variant="accent"
+          variant="light"
           size="lg"
           disabled={busy}
           aria-busy={busy}
@@ -124,7 +120,7 @@ function SubscribeForm() {
       <FormMessage status={status} message={message} tone="dark" />
       <Link
         href="/jobs"
-        className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-white/80 underline-offset-4 hover:text-marigold hover:underline"
+        className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline"
       >
         Or browse open roles now
         <ArrowUpRight aria-hidden className="size-3.5" />
