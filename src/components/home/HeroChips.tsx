@@ -107,14 +107,16 @@ export function HeroChips() {
   }, [running]);
 
   return (
-    <div
-      className="flex flex-col gap-2.5"
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={() => setHovered(false)}
-    >
-      <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-3" aria-label="Sample roles">
+    <div className="flex flex-col gap-2.5">
+      {/* Only the chips pause on hover or focus, so the Play button can resume straight away. */}
+      <ul
+        className="grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+        aria-label="Sample roles"
+        onPointerEnter={() => setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+      >
         {state.shown.map((job, i) => (
           <li key={i} className={cn("min-w-0", i > 1 && "max-sm:hidden")}>
             <RoleChip job={job} faded={i === 0} delay={state.tick === 0 ? 500 + i * 90 : 0} />
