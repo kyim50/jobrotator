@@ -26,7 +26,7 @@ export function Hero() {
           aria-label="Connecting Talent with Opportunity."
           className="max-w-4xl font-display text-[clamp(2.6rem,6.6vw,5rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance"
         >
-          {/* Each word rises in turn, then an accent line draws under "Opportunity." */}
+          {/* Each word rises in turn. */}
           {["Connecting", "Talent", "with"].map((word, i) => (
             <span key={word} aria-hidden>
               <span className="inline-block animate-word-rise" style={{ animationDelay: `${i * 110}ms` }}>
@@ -34,12 +34,8 @@ export function Hero() {
               </span>{" "}
             </span>
           ))}
-          <span aria-hidden className="relative inline-block animate-word-rise whitespace-nowrap [animation-delay:330ms]">
+          <span aria-hidden className="inline-block animate-word-rise whitespace-nowrap [animation-delay:330ms]">
             Opportunity.
-            <span
-              aria-hidden
-              className="absolute -bottom-[0.2em] left-[1%] h-[0.08em] w-[93%] origin-left animate-underline rounded-full bg-accent [animation-delay:900ms]"
-            />
           </span>
         </h1>
         <p className="mt-6 max-w-md animate-rise text-[15px] leading-relaxed text-pretty text-ink-soft [animation-delay:80ms] sm:text-base">
