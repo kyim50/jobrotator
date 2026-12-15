@@ -1,0 +1,134 @@
+"use client";
+
+import { ArrowUpRight, LoaderCircle, Mail, Send } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { FormMessage } from "@/components/ui/FormMessage";
+import { Container, Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
+import { Honeypot, Input, Textarea } from "@/components/ui/fields";
+import { contactSchema, subscribeSchema } from "@/lib/schemas";
+import { useFormSubmit } from "@/lib/useFormSubmit";
+
+export function Contact() {
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 pb-16 sm:pb-24">
+      <Container>
+        <SectionHeading
+          id="contact-title"
+          eyebrow="Contact"
+          title="Let's talk."
+          intro="Questions about a role, a partnership or our services? Send us a note and the right person will get back to you."
+        />
+        <div className="mt-12 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+          <div className="rounded-[2rem] border border-line bg-surface p-6 sm:p-10">
+            <ContactForm />
+          </div>
+          <div className="grain on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-ink p-6 text-paper sm:p-10">
+            <div
+              aria-hidden
+              className="absolute -right-28 -bottom-28 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(242_165_65/0.32),transparent)]"
+            />
+            <div className="relative">
+              <Eyebrow tone="dark">Job alerts</Eyebrow>
+              <h3 className="mt-5 font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-[1.05] font-semibold tracking-tight text-balance">
+                Get new roles in your inbox.
+              </h3>
+              <p className="mt-4 max-w-sm leading-relaxed text-white/72">
+                Join the list for new openings and hiring news. No spam, and you can unsubscribe at
+                any time.
+              </p>
+            </div>
+            <SubscribeForm />
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function ContactForm() {
+  const { onSubmit, onChange, errors, status, message } = useFormSubmit({
+    schema: contactSchema,
+    endpoint: "/api/contact",
+  });
+  const busy = status === "submitting";
+  return (
+    <form noValidate onSubmit={onSubmit} onChange={onChange} aria-label="Contact us" className="relative grid gap-5 sm:grid-cols-2">
+      <Honeypot />
+      <Input label="Name" name="name" autoComplete="name" error={errors.name} />
+      <Input label="Email" name="email" type="email" autoComplete="email" error={errors.email} />
+      <Textarea
+        label="Message"
+        name="message"
+        rows={5}
+        placeholder="How can we help?"
+        error={errors.message}
+        fieldClassName="sm:col-span-2"
+      />
+      <div className="flex flex-col gap-4 sm:col-span-2">
+        <FormMessage status={status} message={message} />
+        <Button type="submit" size="lg" disabled={busy} aria-busy={busy} className="w-full sm:w-auto sm:self-start">
+          {busy ? (
+            <>
+              <LoaderCircle aria-hidden className="size-4 animate-spin" />
+              Sending
+            </>
+          ) : (
+            <>
+              Send message
+              <Send aria-hidden className="size-4" />
+            </>
+          )}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function SubscribeForm() {
+  const { onSubmit, onChange, errors, status, message } = useFormSubmit({
+    schema: subscribeSchema,
+    endpoint: "/api/subscribe",
+  });
+  const busy = status === "submitting";
+  return (
+    <form noValidate onSubmit={onSubmit} onChange={onChange} aria-label="Subscribe to job alerts" className="relative flex flex-col gap-4">
+      <Honeypot />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        <Input
+          label="Email address"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          tone="dark"
+          error={errors.email}
+          fieldClassName="flex-1"
+        />
+        <Button
+          type="submit"
+          variant="accent"
+          size="lg"
+          disabled={busy}
+          aria-busy={busy}
+          className="sm:mt-[1.85rem]"
+        >
+          {busy ? (
+            <LoaderCircle aria-hidden className="size-4 animate-spin" />
+          ) : (
+            <Mail aria-hidden className="size-4" />
+          )}
+          Subscribe
+        </Button>
+      </div>
+      <FormMessage status={status} message={message} tone="dark" />
+      <Link
+        href="/jobs"
+        className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-white/80 underline-offset-4 hover:text-marigold hover:underline"
+      >
+        Or browse open roles now
+        <ArrowUpRight aria-hidden className="size-3.5" />
+      </Link>
+    </form>
+  );
+}
