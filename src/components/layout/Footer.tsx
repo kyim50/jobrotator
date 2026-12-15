@@ -29,12 +29,11 @@ export function Footer() {
           </nav>
         </div>
 
-        <p
+        {/* Decorative wordmark, drawn with CSS content so it is not read as text. */}
+        <div
           aria-hidden
-          className="pointer-events-none overflow-hidden pt-8 font-display text-[clamp(3.5rem,15vw,13.5rem)] leading-[0.8] font-bold tracking-tighter whitespace-nowrap text-ink-2 select-none"
-        >
-          Job Rotator
-        </p>
+          className="pointer-events-none overflow-hidden pt-8 font-display text-[clamp(3.5rem,15vw,13.5rem)] leading-[0.8] font-bold tracking-tighter whitespace-nowrap text-ink-2 select-none before:content-['Job_Rotator']"
+        />
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/65 sm:flex-row sm:justify-between">
           <p>&copy; 2026 Job Rotator. All rights reserved.</p>

@@ -48,7 +48,7 @@ export function About() {
               key={v.title}
               className={
                 i === 0
-                  ? "reveal grain on-ink relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-paper"
+                  ? "reveal on-ink relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-paper"
                   : "reveal rounded-[var(--radius-card)] border border-line bg-surface p-7"
               }
             >

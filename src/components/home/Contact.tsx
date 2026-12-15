@@ -23,7 +23,7 @@ export function Contact() {
           <div className="rounded-[2rem] border border-line bg-surface p-6 sm:p-10">
             <ContactForm />
           </div>
-          <div className="grain on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-ink p-6 text-paper sm:p-10">
+          <div className="on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-ink p-6 text-paper sm:p-10">
             <div
               aria-hidden
               className="absolute -right-28 -bottom-28 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(242_165_65/0.32),transparent)]"

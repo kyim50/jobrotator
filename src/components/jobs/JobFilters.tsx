@@ -85,7 +85,7 @@ export function JobFilters({ query, update, savedCount }: Props) {
               update({ q: text.trim() });
             }
           }}
-          placeholder="Search by title, company or keyword"
+          placeholder="Title, company or keyword"
           className="h-14 w-full rounded-2xl border border-line bg-surface pr-14 pl-13 text-base font-medium text-ink placeholder:text-ink-soft transition-[border-color,box-shadow] hover:border-line-strong focus-visible:border-ink focus-visible:ring-4 focus-visible:ring-marigold/35 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {text && (

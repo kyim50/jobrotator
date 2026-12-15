@@ -48,10 +48,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href="/jobs" size="md" className="hidden sm:inline-flex">
-            Find a Job
-            <ArrowUpRight aria-hidden className="size-4" />
-          </Button>
+          <div className="hidden sm:block">
+            <Button href="/jobs" size="md">
+              Find a Job
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Button>
+          </div>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}

@@ -71,7 +71,7 @@ export function ForEmployers() {
           ))}
         </ul>
 
-        <div className="grain on-ink mt-4 grid overflow-hidden rounded-[2rem] bg-ink text-paper sm:rounded-[2.5rem] lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="on-ink mt-4 grid grid-cols-1 overflow-hidden rounded-[2rem] bg-ink text-paper sm:rounded-[2.5rem] lg:grid-cols-[0.85fr_1.15fr]">
           <div className="relative flex flex-col justify-between gap-10 p-7 sm:p-10 lg:p-12">
             <div
               aria-hidden

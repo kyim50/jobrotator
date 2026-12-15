@@ -16,12 +16,12 @@ const ORBIT_IDS = [
 
 // Chip positions around the orbit, as percentages of the stage box.
 const POSITIONS = [
-  "left-[4%] top-[10%]",
-  "right-[2%] top-[4%]",
-  "left-[0%] top-[44%]",
-  "right-[0%] top-[40%]",
-  "left-[8%] bottom-[6%]",
-  "right-[6%] bottom-[10%]",
+  "left-[2%] top-[6%]",
+  "right-[0%] top-[16%]",
+  "left-[-4%] top-[42%]",
+  "right-[-2%] top-[56%]",
+  "left-[6%] bottom-[8%]",
+  "right-[14%] bottom-[0%]",
 ];
 
 const orbitJobs = ORBIT_IDS.map((id) => jobs.find((j) => j.id === id)).filter(
@@ -53,12 +53,12 @@ function RoleChip({ job, className, delay }: { job: Job; className?: string; del
 
 export function HeroStage() {
   return (
-    <div className="grain on-ink relative overflow-hidden rounded-[2rem] bg-ink text-paper sm:rounded-[2.5rem]">
+    <div className="on-ink relative overflow-hidden rounded-[2rem] bg-ink text-paper sm:rounded-[2.5rem]">
       <div
         aria-hidden
         className="absolute -right-24 -bottom-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(242_165_65/0.35),transparent)]"
       />
-      <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:p-12">
+      <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:p-12">
         <div className="flex flex-col justify-between gap-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold text-white/85">
@@ -99,7 +99,7 @@ export function HeroStage() {
               key={job.id}
               job={job}
               delay={i * -1.2}
-              className={cn("absolute max-w-[15.5rem] animate-drift", POSITIONS[i])}
+              className={cn("absolute max-w-[19.5rem] animate-drift", POSITIONS[i])}
             />
           ))}
         </div>
