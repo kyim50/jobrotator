@@ -23,7 +23,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="mx-auto grid h-[72px] w-full max-w-[1320px] grid-cols-[1fr_auto] items-center gap-6 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
-        <Logo />
+        <Logo intro />
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           <ul className="flex items-center gap-1">

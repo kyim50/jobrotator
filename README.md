@@ -24,11 +24,18 @@ Built as a web developer assessment. Page 1 is the company home page, and page 2
 - Apply modal with CV upload (PDF or DOCX, up to 5 MB), inline errors, loading and success states
 - A friendly empty state
 
+### Payments (demo, test mode)
+- "Advertise a role" opens a checkout modal with two sample packages (CAD)
+- **Stripe Checkout**: the server creates the session, the visitor pays on Stripe's hosted page, and on return the site confirms the session server-side before showing a confirmation
+- **PayPal**: the server creates and captures the order through the PayPal REST API, so the browser cannot change the price
+- Packages and prices are sample values for demonstration only
+
 ## Highlights
 - **Validation on both sides.** The client and the API route handlers share the same zod schemas, so the browser and server always agree on what is valid. Every form has a hidden honeypot field for spam.
 - **Accessibility.** Semantic landmarks, labelled fields, visible focus states, `aria-live` form results, native `<dialog>` modals and full keyboard support. Lighthouse accessibility scores 100.
 - **Performance.** The one photo is served through `next/image` (responsive sizes, modern formats, blur placeholder). The logo and Open Graph images are SVG and code-generated. Fonts load through `next/font`.
-- **Motion.** Subtle motion throughout, switched off for anyone who prefers reduced motion.
+- **Motion.** Role chips on the hero photo rotate through the job board (pause button included), the photo eases in, the tab highlight slides, featured roles morph into their job details with React view transitions, and results crossfade when filtering. All motion is off for anyone who prefers reduced motion.
+- **SEO.** Per-page metadata and Open Graph images, a sitemap, robots rules and Organization and WebSite structured data (with a site search action). The sample jobs are deliberately not marked up as job postings.
 - **Original brand mark.** The rotation logo appears in the header, the favicon (`src/app/icon.svg`) and the generated Open Graph images.
 
 ## Stack
@@ -48,6 +55,17 @@ npm run build && npm start
 
 The form endpoints (`/api/contact`, `/api/talent-request`, `/api/apply`, `/api/subscribe`) validate input and log submissions to the server console. They do not send email.
 
+### Payment keys (optional)
+Copy `.env.example` to `.env.local` and add test keys. Without them the site still works, and the checkout explains that payments are not configured.
+
+| Variable | Where to get it |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe dashboard, test mode, API keys (`sk_test_...`) |
+| `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | PayPal developer dashboard, sandbox app |
+| `PAYPAL_CLIENT_SECRET` | Same sandbox app |
+
+Test card: `4242 4242 4242 4242`, any future date, any CVC.
+
 ## Deploy to Vercel
 ```bash
 npm i -g vercel
@@ -56,7 +74,7 @@ vercel            # preview deployment
 vercel --prod     # production deployment
 ```
 
-You can also push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new). No environment variables are needed.
+You can also push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new). Add the payment keys under Project Settings, Environment Variables (or `vercel env add`) to enable the checkout demo.
 
 ## Project structure
 ```

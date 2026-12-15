@@ -1,4 +1,4 @@
-import { Lightbulb, MessagesSquare, ShieldCheck, Target, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Lightbulb, MessagesSquare, ShieldCheck, Target, type LucideIcon } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 
 const VALUES: { icon: LucideIcon; title: string; body: string }[] = [
@@ -60,6 +60,36 @@ export function About() {
             </li>
           ))}
         </ul>
+
+        <figure className="reveal mt-3 grid grid-cols-1 items-center gap-8 rounded-[1.5rem] bg-taupe p-6 sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12">
+          <div className="flex items-center gap-4 md:flex-col md:items-start">
+            {/* A monogram stands in for a portrait. */}
+            <span
+              aria-hidden
+              className="grid size-20 shrink-0 place-items-center rounded-full bg-ink font-display text-2xl font-medium tracking-[-0.04em] text-paper sm:size-24 sm:text-3xl"
+            >
+              SM
+            </span>
+            <figcaption>
+              <span className="block font-medium">Sandra Mittoo</span>
+              <span className="block text-sm text-ink-soft">Chief Executive Officer</span>
+            </figcaption>
+          </div>
+          <div>
+            <p className="text-[13px] font-medium text-ink-soft">Leadership</p>
+            <p className="mt-3 font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.15] font-normal tracking-[-0.035em] text-balance">
+              Job Rotator is led by Chief Executive Officer Sandra Mittoo, and every placement is
+              guided by the four values above.
+            </p>
+            <a
+              href="#contact"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+            >
+              Get in touch with the team
+              <ArrowUpRight aria-hidden className="size-3.5" />
+            </a>
+          </div>
+        </figure>
       </Container>
     </section>
   );

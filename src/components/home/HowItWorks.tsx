@@ -93,8 +93,14 @@ export function HowItWorks() {
             role="tablist"
             aria-label="Choose a path"
             onKeyDown={onKeyDown}
-            className="inline-flex self-start rounded-full bg-surface p-1 lg:self-auto"
+            className="relative grid grid-cols-2 self-start rounded-full bg-surface p-1 lg:self-auto"
           >
+            {/* The highlight slides between tabs; both tabs share one width so it can. */}
+            <span
+              aria-hidden
+              className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: `translateX(${active * 100}%)` }}
+            />
             {TABS.map((t, i) => (
               <button
                 key={t.id}
@@ -109,8 +115,8 @@ export function HowItWorks() {
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 sm:px-6",
-                  i === active ? "bg-ink text-paper" : "text-ink-soft hover:text-ink",
+                  "relative rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 sm:px-6",
+                  i === active ? "text-paper" : "text-ink-soft hover:text-ink",
                 )}
               >
                 {t.label}

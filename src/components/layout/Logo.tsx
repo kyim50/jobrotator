@@ -25,7 +25,16 @@ export function LogoMark({ className, spin = false }: { className?: string; spin
   );
 }
 
-export function Logo({ tone = "ink", className }: { tone?: "ink" | "paper"; className?: string }) {
+export function Logo({
+  tone = "ink",
+  className,
+  intro = false,
+}: {
+  tone?: "ink" | "paper";
+  className?: string;
+  /** Turn the mark once when the page loads. */
+  intro?: boolean;
+}) {
   return (
     <Link
       href="/"
@@ -36,7 +45,9 @@ export function Logo({ tone = "ink", className }: { tone?: "ink" | "paper"; clas
         className,
       )}
     >
-      <LogoMark className="size-7 transition-transform duration-500 ease-out group-hover:rotate-180" />
+      <span className={cn("inline-flex", intro && "animate-spin-once")}>
+        <LogoMark className="size-7 transition-transform duration-500 ease-out group-hover:rotate-180" />
+      </span>
       <span className="font-display text-[1.2rem] leading-none font-medium tracking-[-0.03em]">
         Job Rotator
       </span>

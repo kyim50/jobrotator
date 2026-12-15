@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import interview from "@/assets/interview.jpg";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
+import { AdvertiseButton } from "@/components/payments/AdvertiseButton";
 import { TalentRequestForm } from "./TalentRequestForm";
 
 const SERVICES: { icon: LucideIcon; tag: string; title: string; body: string }[] = [
@@ -94,7 +95,7 @@ export function ForEmployers() {
                 </h3>
                 <p className="mt-1 text-sm text-ink-soft">Tell us who you need. We will take it from there.</p>
               </div>
-              <span className="rounded-full bg-paper/60 px-3 py-1.5 text-[12px] font-medium">Employers</span>
+              <AdvertiseButton size="sm" label="Or advertise a role" />
             </div>
             <ol className="flex flex-wrap gap-2 px-4 pb-4 sm:px-6">
               {STEPS.map((step, i) => (

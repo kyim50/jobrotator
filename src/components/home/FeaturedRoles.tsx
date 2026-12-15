@@ -1,5 +1,6 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { CategoryIcon } from "@/components/jobs/CategoryIcon";
 import { Button } from "@/components/ui/Button";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
@@ -35,9 +36,11 @@ export function FeaturedRoles() {
                     <CategoryIcon category={job.category} className="size-4" />
                   </span>
                 </div>
-                <h3 className="mt-auto pt-10 font-display text-[1.45rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
-                  {job.title}
-                </h3>
+                <ViewTransition name={`job-title-${job.id}`} share="morph" default="none">
+                  <h3 className="mt-auto pt-10 font-display text-[1.45rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
+                    {job.title}
+                  </h3>
+                </ViewTransition>
                 <p className="mt-1 text-sm text-ink-soft">{job.company}</p>
                 <div className="mt-5 flex items-end justify-between gap-3 border-t border-line-strong/60 pt-4">
                   <p className="text-[13px] leading-relaxed text-ink-soft">

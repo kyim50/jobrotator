@@ -86,7 +86,7 @@ export function Modal({ open, onClose, title, description, children, className }
       onCancel={onCancel}
       onClick={onClick}
       className={cn(
-        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1.5rem] bg-surface p-0 text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] open:animate-rise",
+        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1.5rem] bg-paper p-0 text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] open:animate-rise",
         className,
       )}
     >
@@ -116,7 +116,13 @@ export function Sheet({
   side = "bottom",
   children,
   className,
-}: DialogProps & { side?: "bottom" | "right"; hideTitle?: boolean }) {
+  contentKey,
+}: DialogProps & {
+  side?: "bottom" | "right";
+  hideTitle?: boolean;
+  /** Changing this remounts the scroll area, so new content starts at the top. */
+  contentKey?: string;
+}) {
   const { ref, onCancel, onClick } = useDialog(open, onClose);
   const titleId = useId();
   return (
@@ -144,7 +150,9 @@ export function Sheet({
             </h2>
             <CloseButton onClose={onClose} />
           </header>
-          <div className="flex-1 overflow-y-auto overscroll-contain">{children}</div>
+          <div key={contentKey} className="flex-1 overflow-y-auto overscroll-contain">
+            {children}
+          </div>
         </div>
       )}
     </dialog>

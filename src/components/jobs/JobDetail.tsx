@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowUpRight, Check, Link2 } from "lucide-react";
-import { useState } from "react";
+import Link from "next/link";
+import { useState, ViewTransition } from "react";
 import { Button } from "@/components/ui/Button";
-import type { Job } from "@/data/jobs";
+import { jobs, type Job } from "@/data/jobs";
 import { formatDate, formatSalary } from "@/lib/format";
 import { CategoryIcon } from "./CategoryIcon";
 import { SaveButton } from "./SaveButton";
@@ -13,9 +14,19 @@ type Props = {
   saved: boolean;
   onToggleSave: () => void;
   onApply: () => void;
+  hrefFor: (id: string) => string;
 };
 
-export function JobDetail({ job, saved, onToggleSave, onApply }: Props) {
+/** Up to three other roles: same category first, then same job type. */
+function similarRoles(job: Job) {
+  const others = jobs.filter((j) => j.id !== job.id);
+  const sameCategory = others.filter((j) => j.category === job.category);
+  const sameType = others.filter((j) => j.type === job.type && j.category !== job.category);
+  return [...sameCategory, ...sameType].slice(0, 3);
+}
+
+export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props) {
+  const similar = similarRoles(job);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const copied = copiedId === job.id;
 
@@ -48,12 +59,14 @@ export function JobDetail({ job, saved, onToggleSave, onApply }: Props) {
         </span>
       </div>
 
-      <h2
-        id={`job-title-${job.id}`}
-        className="mt-5 font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.08] font-medium tracking-[-0.02em] text-balance"
-      >
-        {job.title}
-      </h2>
+      <ViewTransition name={`job-title-${job.id}`} share="morph" default="none">
+        <h2
+          id={`job-title-${job.id}`}
+          className="mt-5 font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.08] font-medium tracking-[-0.03em] text-balance"
+        >
+          {job.title}
+        </h2>
+      </ViewTransition>
       <p className="mt-1.5 text-ink-soft">{job.company}</p>
 
       <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
@@ -89,6 +102,37 @@ export function JobDetail({ job, saved, onToggleSave, onApply }: Props) {
         <DetailList title="What you will do" items={job.responsibilities} />
         <DetailList title="What you will bring" items={job.requirements} />
       </div>
+
+      {similar.length > 0 && (
+        <section className="mt-10 border-t border-line pt-8" aria-labelledby={`similar-${job.id}`}>
+          <h3 id={`similar-${job.id}`} className="font-display text-lg font-medium tracking-[-0.03em]">
+            Similar roles
+          </h3>
+          <ul className="mt-3 flex flex-col gap-2">
+            {similar.map((s) => (
+              <li key={s.id}>
+                <Link
+                  href={hrefFor(s.id)}
+                  replace
+                  scroll={false}
+                  className="group flex items-center gap-3 rounded-2xl bg-surface p-3 pr-4 transition-colors hover:bg-tint"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-paper">
+                    <CategoryIcon category={s.category} className="size-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium">{s.title}</span>
+                    <span className="block truncate text-xs text-ink-soft">
+                      {s.company} · {s.location}
+                    </span>
+                  </span>
+                  <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }

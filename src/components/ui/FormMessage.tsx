@@ -30,7 +30,7 @@ export function FormMessage({
           )}
         >
           {success ? (
-            <CircleCheck aria-hidden className="mt-px size-4 shrink-0" />
+            <CircleCheck aria-hidden className="mt-px size-4 shrink-0 animate-pop" />
           ) : (
             <CircleAlert aria-hidden className="mt-px size-4 shrink-0" />
           )}

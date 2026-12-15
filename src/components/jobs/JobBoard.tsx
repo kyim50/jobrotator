@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, ViewTransition } from "react";
 import { Sheet } from "@/components/ui/dialog";
 import { jobs, type Job } from "@/data/jobs";
 import { useMediaQuery, useSavedJobs } from "@/lib/hooks";
@@ -21,6 +21,15 @@ export function JobBoard() {
   const linked = query.id ? (jobs.find((j) => j.id === query.id) ?? null) : null;
   // On desktop the detail pane always shows something: the linked job, else the first result.
   const selected = linked ?? (isDesktop ? (results[0] ?? null) : null);
+  // Filters crossfade the list; picking a job (id) does not.
+  const resultsKey = [query.q, query.category, query.location, query.type, query.remote, query.saved, query.sort].join("|");
+
+  // Start each newly opened job at the top of the detail panel.
+  const asideRef = useRef<HTMLElement>(null);
+  const selectedId = selected?.id;
+  useEffect(() => {
+    asideRef.current?.scrollTo({ top: 0 });
+  }, [selectedId]);
 
   const detail = (job: Job) => (
     <JobDetail
@@ -28,6 +37,7 @@ export function JobBoard() {
       saved={saved.has(job.id)}
       onToggleSave={() => toggle(job.id)}
       onApply={() => setApplyJob(job)}
+      hrefFor={(id) => href({ id })}
     />
   );
 
@@ -55,6 +65,7 @@ export function JobBoard() {
         <EmptyState savedView={query.saved} onClear={clearFilters} />
       ) : (
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start">
+          <ViewTransition key={resultsKey} name="job-results" share="auto" enter="auto" default="none">
           <JobList
             jobs={results}
             selectedId={isDesktop ? (selected?.id ?? null) : null}
@@ -62,8 +73,10 @@ export function JobBoard() {
             onToggleSave={toggle}
             hrefFor={(id) => href({ id })}
           />
+          </ViewTransition>
           {isDesktop && selected && (
             <aside
+              ref={asideRef}
               aria-label="Job details"
               className="sticky top-24 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-[1.5rem] border border-line bg-paper"
             >
@@ -79,6 +92,7 @@ export function JobBoard() {
           onClose={() => update({ id: null })}
           title={linked ? linked.title : "Job details"}
           hideTitle
+          contentKey={linked?.id}
         >
           {linked && detail(linked)}
         </Sheet>

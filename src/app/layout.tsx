@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { StructuredData } from "@/components/layout/StructuredData";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -16,12 +18,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Job Rotator | Connecting Talent with Opportunity",
     template: "%s | Job Rotator",
@@ -48,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${interTight.variable} ${inter.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
+        <StructuredData />
         <Header />
         <main
           id="main"

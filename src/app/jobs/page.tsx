@@ -2,6 +2,7 @@ import { Info } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JobBoard } from "@/components/jobs/JobBoard";
+import { AdvertiseButton } from "@/components/payments/AdvertiseButton";
 import { Container, Eyebrow } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = {
@@ -46,6 +47,8 @@ export default function JobsPage() {
             Search roles across Ontario, save the ones you like and apply in a few minutes.
           </p>
         </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
+          <AdvertiseButton />
         <p className="inline-flex items-start gap-2 self-start rounded-2xl bg-surface px-4 py-3 text-sm text-ink-soft lg:max-w-xs lg:self-auto">
           <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-ink" />
           <span>
@@ -53,6 +56,7 @@ export default function JobsPage() {
             companies are examples for demonstration.
           </span>
         </p>
+        </div>
       </div>
 
       <div className="mt-10">
