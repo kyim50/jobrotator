@@ -9,7 +9,7 @@ import { cn } from "@/lib/format";
 import { useMediaQuery } from "@/lib/hooks";
 
 const SLOTS = 6;
-const INTERVAL_MS = 2600;
+const INTERVAL_MS = 3200;
 // Swap slots in a scattered order so the motion feels organic, not like a ticker.
 const SLOT_ORDER = [4, 1, 5, 0, 3, 2];
 
@@ -24,22 +24,52 @@ const START = [
 const initial = START.map((id) => jobs.find((j) => j.id === id) as Job);
 const initialQueue = jobs.filter((j) => !START.includes(j.id));
 
-function RoleChip({ job, faded, delay }: { job: Job; faded?: boolean; delay: number }) {
+function ChipContent({ job }: { job: Job }) {
   return (
-    <Link
-      href={`/jobs?id=${job.id}`}
-      style={{ animationDelay: `${delay}ms` }}
-      className={cn(
-        "flex w-full min-w-0 animate-chip-in items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-left shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-white",
-        faded ? "bg-white/65" : "bg-white/92",
-      )}
-    >
+    <span className="flex min-w-0 items-center gap-2.5">
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-paper">
         <CategoryIcon category={job.category} className="size-3.5" />
       </span>
       <span className="min-w-0">
         <span className="block truncate text-[13px] leading-tight font-semibold text-ink">{job.title}</span>
         <span className="block truncate text-[11px] leading-tight text-ink-soft">{job.company}</span>
+      </span>
+    </span>
+  );
+}
+
+/**
+ * One pill that stays put while its contents crossfade: the outgoing role
+ * drifts up and fades as the incoming one rises in, both stacked in one cell.
+ */
+function RoleChip({ job, faded, delay }: { job: Job; faded?: boolean; delay: number }) {
+  const [view, setView] = useState<{ current: Job; leaving: Job | null }>({ current: job, leaving: null });
+  // When the slot gets a new role, keep the old one around just long enough to fade out.
+  if (job.id !== view.current.id) setView({ current: job, leaving: view.current });
+  const swapping = view.leaving !== null;
+
+  return (
+    <Link
+      href={`/jobs?id=${view.current.id}`}
+      aria-label={`${view.current.title} at ${view.current.company}`}
+      style={{ animationDelay: `${delay}ms` }}
+      className={cn(
+        "grid w-full min-w-0 animate-chip-in overflow-hidden rounded-full py-1.5 pr-4 pl-1.5 text-left shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-white [&>*]:col-start-1 [&>*]:row-start-1",
+        faded ? "bg-white/65" : "bg-white/92",
+      )}
+    >
+      {view.leaving && (
+        <span
+          key={`out-${view.leaving.id}`}
+          aria-hidden
+          className="pointer-events-none animate-chip-swap-out"
+          onAnimationEnd={() => setView((v) => ({ ...v, leaving: null }))}
+        >
+          <ChipContent job={view.leaving} />
+        </span>
+      )}
+      <span key={view.current.id} aria-hidden className={cn(swapping && "animate-chip-swap-in")}>
+        <ChipContent job={view.current} />
       </span>
     </Link>
   );
@@ -82,7 +112,7 @@ export function HeroChips() {
     >
       <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-3" aria-label="Sample roles">
         {state.shown.map((job, i) => (
-          <li key={`${i}-${job.id}`} className={cn("min-w-0", i > 1 && "max-sm:hidden")}>
+          <li key={i} className={cn("min-w-0", i > 1 && "max-sm:hidden")}>
             <RoleChip job={job} faded={i === 0} delay={state.tick === 0 ? 500 + i * 90 : 0} />
           </li>
         ))}
