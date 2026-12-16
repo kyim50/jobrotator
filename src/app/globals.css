@@ -275,6 +275,15 @@
   transition: opacity 0.5s ease;
 }
 
+/* Touch screens and reduced motion never use the lens, so do not render it
+   (a hidden backdrop blur still costs paint time). */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hero-field__lit,
+  .hero-field__lens {
+    display: none;
+  }
+}
+
 /* The same dot texture as a quiet backdrop elsewhere; each use sets its own fade. */
 .dot-field {
   position: absolute;
