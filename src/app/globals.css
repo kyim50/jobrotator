@@ -227,11 +227,12 @@
 .orbit-ring::before {
   content: "";
   position: absolute;
-  inset: -1.5px;
-  z-index: -1;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(from var(--orbit-angle), transparent 0deg 250deg, var(--color-accent) 320deg, transparent 360deg);
+  background: conic-gradient(from var(--orbit-angle), transparent 0deg 270deg, var(--color-accent) 345deg, transparent 360deg);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);

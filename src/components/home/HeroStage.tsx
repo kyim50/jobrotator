@@ -32,10 +32,9 @@ export function HeroStage() {
       <div className="flex items-start justify-between gap-3 p-4 sm:p-6">
         <Link
           href="/jobs"
-          className="orbit-ring inline-flex items-center gap-2 rounded-full bg-white/90 py-1.5 pr-3 pl-1.5 text-[13px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white"
+          className="inline-flex items-center gap-2.5 rounded-full bg-white/90 py-1.5 pr-3 pl-1.5 text-[13px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-medium text-ink">
-            <span aria-hidden className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
+          <span className="orbit-ring rounded-full border border-line-strong px-2.5 py-0.5 text-[11px] text-ink-soft">
             Now hiring
           </span>
           Browse roles

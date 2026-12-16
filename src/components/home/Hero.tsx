@@ -17,7 +17,6 @@ export function Hero() {
       <HeroBubbles />
       <Container className="relative flex flex-col items-center text-center">
         <p className="orbit-ring mb-7 inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[12px] font-medium text-ink-soft">
-          <span aria-hidden className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
           Recruitment <span aria-hidden className="text-line-strong">/</span> Placement{" "}
           <span aria-hidden className="text-line-strong">/</span> Workforce rotation
         </p>

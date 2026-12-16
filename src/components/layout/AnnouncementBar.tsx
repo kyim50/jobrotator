@@ -6,7 +6,6 @@ export function AnnouncementBar() {
   return (
     <div className="bg-ink text-paper">
       <div className="mx-auto flex h-10 w-full max-w-[1320px] items-center justify-center gap-3 px-5 text-[13px] sm:px-8">
-        <span aria-hidden className="hidden size-1.5 animate-pulse-dot rounded-full bg-accent sm:block" />
         <p className="truncate text-white/80">
           <span className="hidden sm:inline">Seasonal and rotational staffing for Ontario employers.</span>
           <span className="sm:hidden">Staffing for Ontario employers.</span>
