@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JobBoard } from "@/components/jobs/JobBoard";
 import { AdvertiseButton } from "@/components/payments/AdvertiseButton";
+import { CareerTools } from "@/components/tools/CareerTools";
 import { Container, Eyebrow } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = {
@@ -58,6 +59,10 @@ export default function JobsPage() {
         </p>
         </div>
       </div>
+
+      <Suspense fallback={<div className="mt-10 h-24 animate-pulse rounded-[1.5rem] bg-line/40" />}>
+        <CareerTools />
+      </Suspense>
 
       <div className="mt-10">
         <Suspense fallback={<BoardSkeleton />}>

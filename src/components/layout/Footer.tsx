@@ -19,7 +19,8 @@ const COLUMNS = [
     links: [
       { href: "/jobs", label: "Browse roles" },
       { href: "/jobs?remote=1", label: "Remote roles" },
-      { href: "/jobs?type=Rotational", label: "Rotational work" },
+      { href: "/jobs?tool=quiz", label: "Work style quiz" },
+      { href: "/jobs?tool=cv", label: "CV builder" },
       { href: "/jobs?saved=1", label: "Saved jobs" },
     ],
   },

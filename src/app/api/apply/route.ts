@@ -1,5 +1,6 @@
 import { fail, isSpam, ok } from "@/lib/api";
 import { jobs } from "@/data/jobs";
+import { cvSchema } from "@/lib/cv";
 import { applySchema, toFieldErrors, validateCv } from "@/lib/schemas";
 
 const SUCCESS = "Application sent. We will be in touch if your profile is a match.";
@@ -20,8 +21,24 @@ export async function POST(request: Request) {
 
   const parsed = applySchema.safeParse(fields);
   const errors = parsed.success ? {} : toFieldErrors(parsed.error);
-  const cv = form.get("cv");
-  const cvError = validateCv(cv instanceof File ? cv : null);
+  // The CV is either an uploaded file or one made in the CV builder.
+  let cvSummary: Record<string, unknown> = {};
+  let cvError: string | null = null;
+  if (form.get("cvSource") === "builder") {
+    let built: unknown = null;
+    try {
+      built = JSON.parse(String(form.get("builtCv") ?? ""));
+    } catch {
+      // handled below
+    }
+    const cv = cvSchema.safeParse(built);
+    if (cv.success) cvSummary = { builtWith: "cv-builder", name: cv.data.name, roles: cv.data.experience.length };
+    else cvError = "Your built CV could not be read. Please open the CV builder and check it.";
+  } else {
+    const cv = form.get("cv");
+    cvError = validateCv(cv instanceof File ? cv : null);
+    if (!cvError) cvSummary = { file: (cv as File).name, bytes: (cv as File).size };
+  }
   if (cvError) errors.cv = cvError;
 
   if (!parsed.success || cvError) {
@@ -40,7 +57,7 @@ export async function POST(request: Request) {
       phone,
       coverNote,
       job: `${job.title} (${job.id})`,
-      cv: { name: (cv as File).name, bytes: (cv as File).size },
+      cv: cvSummary,
     }),
   );
   return ok(SUCCESS);

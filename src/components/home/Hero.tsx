@@ -1,5 +1,6 @@
 import { ArrowUpRight, MapPin, Search } from "lucide-react";
 import Form from "next/form";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/SectionHeading";
 import { LOCATIONS } from "@/data/jobs";
@@ -51,6 +52,16 @@ export function Hero() {
           </Button>
         </div>
         <HeroSearch />
+        <p className="mt-4 animate-rise text-[13px] text-ink-soft [animation-delay:320ms]">
+          Not sure where to start?{" "}
+          <Link
+            href="/jobs?tool=quiz"
+            className="inline-flex items-center gap-1 font-medium text-ink underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            Take the 2-minute work style quiz
+            <ArrowUpRight aria-hidden className="size-3.5" />
+          </Link>
+        </p>
       </Container>
 
       <Container className="mt-10 sm:mt-12">

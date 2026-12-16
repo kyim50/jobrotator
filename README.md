@@ -24,6 +24,11 @@ Built as a web developer assessment. Page 1 is the company home page, and page 2
 - Apply modal with CV upload (PDF or DOCX, up to 5 MB), inline errors, loading and success states
 - A friendly empty state
 
+### Career tools (on the job board)
+- **Work style quiz**: six quick questions, scored against categories, job types and locations, ending in a result and the top three matching roles. Linked from the home page hero.
+- **CV builder**: a form with a live A4 preview that saves to the browser as you type and prints to PDF. When applying, candidates can send their built CV instead of uploading a file; the server validates it with the same zod schema.
+- The open tool lives in the URL (`/jobs?tool=quiz`, `/jobs?tool=cv`), so the site stays at two pages and every tool can be linked to.
+
 ### Payments (demo, test mode)
 - "Advertise a role" opens a checkout modal with two sample packages (CAD)
 - **Stripe Checkout**: the server creates the session, the visitor pays on Stripe's hosted page, and on return the site confirms the session server-side before showing a confirmation
