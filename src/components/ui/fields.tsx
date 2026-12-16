@@ -257,10 +257,21 @@ export function FileInput({
 /** Hidden from people and assistive tech; bots tend to fill it in. */
 export function Honeypot() {
   return (
-    <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-      <label>
+    // inert removes the trap from the accessibility tree and from tab order in
+    // every modern browser; aria-hidden and tabIndex cover older ones.
+    <div aria-hidden="true" inert className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <label aria-hidden="true">
         Leave this field empty
-        <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" defaultValue="" />
+        <input
+          type="text"
+          name={HONEYPOT_FIELD}
+          aria-hidden="true"
+          tabIndex={-1}
+          autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          defaultValue=""
+        />
       </label>
     </div>
   );

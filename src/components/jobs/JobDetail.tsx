@@ -59,7 +59,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
   const facts = [
     { label: "Location", value: `${job.location} · ${job.workplace}` },
     { label: "Job type", value: job.type },
-    { label: "Pay", value: formatSalary(job.salary, false) ?? "Discussed at interview" },
+    { label: "Pay", value: formatSalary(job.salary) ?? "Discussed at interview" },
     { label: "Posted", value: formatDate(job.posted) },
   ];
 

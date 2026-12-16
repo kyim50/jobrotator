@@ -64,14 +64,19 @@ export default function JobsPage() {
         </div>
       </div>
 
-      <Suspense fallback={<div className="mt-10 h-24 animate-pulse rounded-[1.5rem] bg-line/40" />}>
-        <CareerTools />
-      </Suspense>
+      {/* On phones and tablets the listings come first and the tools follow them. */}
+      <div className="flex flex-col">
+        <div className="max-lg:order-last max-lg:mt-6">
+          <Suspense fallback={<div className="mt-10 h-24 animate-pulse rounded-[1.5rem] bg-line/40" />}>
+            <CareerTools />
+          </Suspense>
+        </div>
 
-      <div className="mt-6 sm:mt-10">
-        <Suspense fallback={<BoardSkeleton />}>
-          <JobBoard />
-        </Suspense>
+        <div className="mt-6 sm:mt-10">
+          <Suspense fallback={<BoardSkeleton />}>
+            <JobBoard />
+          </Suspense>
+        </div>
       </div>
     </Container>
   );
