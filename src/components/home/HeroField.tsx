@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const GAP = 22; // grid spacing, matches the CSS dot grid
-const LENS = 180; // radius of influence around the cursor, px
-const PUSH = 0.42; // how far dots are pushed outward at the centre (fisheye)
-const GROW = 1.6; // extra dot radius at the centre, as a multiple of the base
+const LENS = 150; // radius of influence around the cursor, px
+const PUSH = 0.22; // how far dots are pushed outward at the centre (fisheye)
+const GROW = 0.8; // extra dot radius at the centre, as a multiple of the base
 
 /**
  * The hero background: a dot grid that fades out at its edges. With a mouse,
@@ -62,7 +62,7 @@ export function HeroField() {
             px = pos.x + dx * (1 + PUSH * e);
             py = pos.y + dy * (1 + PUSH * e);
             r = 1.1 * (1 + GROW * e);
-            alpha = 0.14 + 0.32 * e;
+            alpha = 0.14 + 0.18 * e;
           }
           ctx.fillStyle = `rgba(17,17,17,${alpha})`;
           ctx.beginPath();
