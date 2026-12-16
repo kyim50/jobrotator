@@ -218,41 +218,20 @@
 
 /* ---------- Hero dot field ---------- */
 .hero-field {
-  --mx: 50%;
-  --my: 30%;
-  --on: 0;
   /* Fade the whole field out toward every edge. */
   mask-image: radial-gradient(ellipse 75% 70% at 50% 38%, #000 25%, transparent 78%);
 }
-.hero-field__dots,
-.hero-field__lit {
+.hero-field__dots {
   position: absolute;
   inset: 0;
   background-size: 22px 22px;
 }
+/* With a mouse the canvas draws the grid instead (see HeroField). */
+.hero-field.is-live .hero-field__dots {
+  display: none;
+}
 .hero-field__dots {
   background-image: radial-gradient(rgb(17 17 17 / 0.14) 1.1px, transparent 1.4px);
-}
-/* Near the cursor the dots grow and darken, fading out gradually with distance. */
-.hero-field__lit {
-  background-image: radial-gradient(rgb(17 17 17 / 0.42) 1.7px, transparent 2.2px);
-  /* Several stops make the falloff gradual, so there is no visible circle. */
-  mask-image: radial-gradient(
-    circle 220px at var(--mx) var(--my),
-    rgb(0 0 0 / 1) 0%,
-    rgb(0 0 0 / 0.7) 25%,
-    rgb(0 0 0 / 0.35) 50%,
-    rgb(0 0 0 / 0.12) 75%,
-    transparent 100%
-  );
-  opacity: var(--on);
-  transition: opacity 0.5s ease;
-}
-/* Touch screens and reduced motion never see the cursor effect, so skip it. */
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .hero-field__lit {
-    display: none;
-  }
 }
 
 /* The same dot texture as a quiet backdrop elsewhere; each use sets its own fade. */
