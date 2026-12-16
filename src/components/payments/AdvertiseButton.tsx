@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 
-// The PayPal SDK is only needed once someone opens checkout.
+// The checkout modal only loads once someone opens it.
 const AdvertiseModal = dynamic(() => import("./AdvertiseModal").then((m) => m.AdvertiseModal), {
   ssr: false,
 });

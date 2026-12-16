@@ -1,20 +1,16 @@
 "use client";
 
-import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
-import { Check, CircleAlert, CircleCheck, CreditCard, FlaskConical, LoaderCircle, Lock } from "lucide-react";
+import { Check, CircleAlert, CreditCard, FlaskConical, LoaderCircle, Lock } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/dialog";
 import { cn } from "@/lib/format";
 import { CURRENCY, PLANS, type PlanId } from "@/lib/plans";
 
-const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
-
 type Status =
   | { kind: "idle" }
   | { kind: "redirecting" }
-  | { kind: "error"; message: string }
-  | { kind: "paid"; provider: "PayPal" };
+  | { kind: "error"; message: string };
 
 async function postJson<T>(url: string, body: unknown): Promise<T & { ok: boolean; message?: string }> {
   const res = await fetch(url, {
@@ -33,12 +29,12 @@ export function AdvertiseModal({ open, onClose }: { open: boolean; onClose: () =
       title="Advertise a role"
       description="Demo checkout in test mode. No real money is charged."
     >
-      {open && <Checkout onDone={onClose} />}
+      {open && <Checkout />}
     </Modal>
   );
 }
 
-function Checkout({ onDone }: { onDone: () => void }) {
+function Checkout() {
   const [planId, setPlanId] = useState<PlanId>("featured");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const plan = PLANS.find((p) => p.id === planId)!;
@@ -52,24 +48,6 @@ function Checkout({ onDone }: { onDone: () => void }) {
     } catch (error) {
       setStatus({ kind: "error", message: (error as Error).message || "Could not start checkout." });
     }
-  }
-
-  if (status.kind === "paid") {
-    return (
-      <div role="status" className="flex flex-col items-center py-6 text-center">
-        <span className="grid size-16 animate-pop place-items-center rounded-full bg-ink text-paper">
-          <CircleCheck aria-hidden className="size-8" />
-        </span>
-        <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.03em]">Payment complete</h3>
-        <p className="mt-2 max-w-sm leading-relaxed text-ink-soft">
-          {plan.name}, ${plan.price} {CURRENCY}, paid with {status.provider} in sandbox mode. In a live
-          system, your listing would go up now.
-        </p>
-        <Button onClick={onDone} className="mt-8" autoFocus>
-          Done
-        </Button>
-      </div>
-    );
   }
 
   return (
@@ -139,42 +117,9 @@ function Checkout({ onDone }: { onDone: () => void }) {
           ) : (
             <CreditCard aria-hidden className="size-4" />
           )}
-          {status.kind === "redirecting" ? "Opening Stripe Checkout" : `Pay $${plan.price} with card`}
+          {status.kind === "redirecting" ? "Opening Stripe Checkout" : `Pay $${plan.price} + tax with card`}
         </Button>
-
-        <div className="flex items-center gap-3 text-xs text-mute" aria-hidden>
-          <span className="h-px flex-1 bg-line" />
-          or
-          <span className="h-px flex-1 bg-line" />
-        </div>
-
-        {PAYPAL_CLIENT_ID ? (
-          <div className="min-h-[48px]">
-            <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, currency: CURRENCY, intent: "capture" }}>
-              <PayPalButtons
-                forceReRender={[planId]}
-                style={{ layout: "horizontal", shape: "pill", color: "black", label: "pay", height: 48, tagline: false }}
-                createOrder={async () => {
-                  const data = await postJson<{ id?: string }>("/api/checkout/paypal/order", {
-                    planId,
-                  });
-                  if (!data.ok || !data.id) throw new Error(data.message ?? "Could not start PayPal.");
-                  return data.id;
-                }}
-                onApprove={async ({ orderID }) => {
-                  const data = await postJson("/api/checkout/paypal/capture", { orderId: orderID });
-                  if (data.ok) setStatus({ kind: "paid", provider: "PayPal" });
-                  else setStatus({ kind: "error", message: data.message ?? "PayPal did not complete." });
-                }}
-                onError={() => setStatus({ kind: "error", message: "PayPal could not complete the payment." })}
-              />
-            </PayPalScriptProvider>
-          </div>
-        ) : (
-          <p className="rounded-full border border-dashed border-line-strong px-4 py-3 text-center text-sm text-ink-soft">
-            PayPal sandbox is not configured on this deployment.
-          </p>
-        )}
+        <p className="text-center text-[12px] text-mute">Sales tax is calculated by Stripe at checkout.</p>
       </div>
 
       <div aria-live="polite">
@@ -191,10 +136,9 @@ function Checkout({ onDone }: { onDone: () => void }) {
         <p>
           <strong className="font-medium text-ink">Test mode.</strong> For card, use{" "}
           <span className="font-mono text-ink">4242 4242 4242 4242</span> with any future date and any
-          CVC. For PayPal, sign in with a sandbox buyer account.
+          CVC.
           <span className="mt-1 flex items-center gap-1.5 text-mute">
-            <Lock aria-hidden className="size-3" /> Card details are handled by Stripe and PayPal, never by
-            this site.
+            <Lock aria-hidden className="size-3" /> Card details are handled by Stripe, never by this site.
           </span>
         </p>
       </div>

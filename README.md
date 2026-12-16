@@ -32,7 +32,6 @@ Built as a web developer assessment. Page 1 is the company home page, and page 2
 ### Payments (demo, test mode)
 - "Advertise a role" opens a checkout modal with two sample packages (CAD)
 - **Stripe Checkout**: the server creates the session, the visitor pays on Stripe's hosted page, and on return the site confirms the session server-side before showing a confirmation
-- **PayPal**: the server creates and captures the order through the PayPal REST API, so the browser cannot change the price
 - Packages and prices are sample values for demonstration only
 
 ## Highlights
@@ -61,13 +60,11 @@ npm run build && npm start
 The form endpoints (`/api/contact`, `/api/talent-request`, `/api/apply`, `/api/subscribe`) validate input and log submissions to the server console. They do not send email.
 
 ### Payment keys (optional)
-Copy `.env.example` to `.env.local` and add test keys. Without them the site still works, and the checkout explains that payments are not configured.
+Copy `.env.example` to `.env.local` and add a Stripe test key. Without them the site still works, and the checkout explains that payments are not configured.
 
 | Variable | Where to get it |
 |---|---|
 | `STRIPE_SECRET_KEY` | Stripe dashboard, test mode, API keys (`sk_test_...`) |
-| `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | PayPal developer dashboard, sandbox app |
-| `PAYPAL_CLIENT_SECRET` | Same sandbox app |
 
 Test card: `4242 4242 4242 4242`, any future date, any CVC.
 
@@ -79,7 +76,7 @@ vercel            # preview deployment
 vercel --prod     # production deployment
 ```
 
-You can also push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new). Add the payment keys under Project Settings, Environment Variables (or `vercel env add`) to enable the checkout demo.
+You can also push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new). Add the Stripe key under Project Settings, Environment Variables (or `vercel env add`) to enable the checkout demo.
 
 ## Project structure
 ```

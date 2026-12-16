@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Demo advertising packages for employers. Prices are sample values used to
- * show the Stripe and PayPal checkout flows in test mode only.
+ * show the Stripe checkout flow in test mode only.
  */
 export const PLANS = [
   {

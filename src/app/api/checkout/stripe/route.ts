@@ -22,7 +22,12 @@ export async function POST(request: Request) {
           price_data: {
             currency: CURRENCY.toLowerCase(),
             unit_amount: plan.price * 100,
-            product_data: { name: `Job Rotator: ${plan.name}`, description: plan.blurb },
+            product_data: {
+              name: `Job Rotator: ${plan.name}`,
+              description: plan.blurb,
+              // An online job advert is an electronically supplied service.
+              tax_code: "txcd_10000000",
+            },
           },
         },
       ],
