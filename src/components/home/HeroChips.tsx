@@ -92,7 +92,9 @@ export function HeroChips() {
   const [hovered, setHovered] = useState(false);
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const wide = useMediaQuery("(min-width: 640px)");
-  const running = !paused && !hovered && !reduceMotion;
+  // Desktop shows the rotation dial instead, so the chips rest there.
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const running = !paused && !hovered && !reduceMotion && !desktop;
 
   useEffect(() => {
     if (!running) return;

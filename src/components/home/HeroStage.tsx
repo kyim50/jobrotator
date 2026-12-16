@@ -77,10 +77,6 @@ export function HeroStage() {
 
     {/* Desktop: the rotation dial */}
     <div className="relative hidden overflow-hidden rounded-[2rem] bg-ink lg:block">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 -bottom-32 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(233_180_60/0.22),transparent)]"
-      />
       <RotationDial />
     </div>
     </div>

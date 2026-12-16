@@ -16,7 +16,7 @@ Built as a web developer assessment. Page 1 is the company home page, and page 2
 - Contact form and a job alerts signup
 
 ### The rotation dial
-The hero's signature piece (desktop): ten sample roles sit on a dial that turns one step at a time, bringing a new role to the top under a saffron marker, with its details and a link below. Drag it, click an icon, use the arrow buttons or arrow keys. It pauses on hover, focus or the Pause button, and stays still for anyone who prefers reduced motion. Phones get a simpler rotating set of role chips.
+The hero's signature piece (desktop): ten people sit on a ring shaped like the logo, which turns slowly and continuously. Whoever passes under the saffron pointer warms up into colour and their role is described in the still centre. Drag the ring, click a face, or use the buttons or arrow keys; hover, focus, Pause and reduced motion ease it to a stop on the nearest person. The animation loop only runs while the dial is on screen. Phones get a simpler rotating set of role chips.
 
 ### 2. Job board (`/jobs`)
 - 17 sample roles across Ontario (Toronto, Ottawa, Mississauga, Hamilton, Kitchener-Waterloo, London and Remote)
