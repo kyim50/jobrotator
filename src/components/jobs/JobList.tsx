@@ -27,6 +27,7 @@ export function JobList({ jobs, selectedId, saved, onToggleSave, hrefFor }: Prop
               replace
               scroll={false}
               aria-current={selected ? "true" : undefined}
+              data-spotlight
               className={cn(
                 "flex gap-4 rounded-[1.4rem] border bg-paper p-5 pr-16 transition-[border-color,box-shadow,background-color] duration-200",
                 selected

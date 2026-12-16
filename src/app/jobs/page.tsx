@@ -37,7 +37,11 @@ function BoardSkeleton() {
 
 export default function JobsPage() {
   return (
-    <Container className="pt-8 pb-16 sm:pt-16">
+    <Container className="relative pt-8 pb-16 sm:pt-16">
+      <div
+        aria-hidden
+        className="dot-field inset-x-0 top-0 -z-10 h-80 [mask-image:radial-gradient(ellipse_60%_80%_at_70%_0%,#000_10%,transparent_75%)]"
+      />
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <Eyebrow>Job board</Eyebrow>

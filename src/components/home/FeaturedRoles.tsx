@@ -41,6 +41,7 @@ export function FeaturedRoles() {
             <li key={job.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
               <Link
                 href={`/jobs?id=${job.id}`}
+                data-spotlight
                 className="group flex h-full flex-col rounded-[1.5rem] bg-surface p-2 transition-colors duration-300 hover:bg-tint"
               >
                 <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-taupe">

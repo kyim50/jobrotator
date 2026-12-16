@@ -3,6 +3,7 @@ import { Inter, Inter_Tight } from "next/font/google";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Spotlight } from "@/components/layout/Spotlight";
 import { StructuredData } from "@/components/layout/StructuredData";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body className="flex min-h-dvh flex-col">
         <StructuredData />
+        <Spotlight />
         <AnnouncementBar />
         <Header />
         <main

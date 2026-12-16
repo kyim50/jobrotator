@@ -59,6 +59,7 @@ export function CareerTools() {
                 type="button"
                 onClick={() => setTool(t.id)}
                 aria-haspopup="dialog"
+                data-spotlight
                 className="group flex h-full w-full flex-col items-start gap-3 rounded-[1.25rem] bg-surface p-3.5 text-left transition-colors hover:bg-tint sm:flex-row sm:items-center sm:gap-4 sm:rounded-[1.5rem] sm:p-5"
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-accent sm:size-14 sm:rounded-2xl">

@@ -5,16 +5,13 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/SectionHeading";
 import { LOCATIONS } from "@/data/jobs";
 import { HeroBubbles } from "./HeroBubbles";
+import { HeroField } from "./HeroField";
 import { HeroStage } from "./HeroStage";
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative pt-12 sm:pt-16">
-      {/* Faint dot grid behind the headline, fading out toward the edges. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(rgb(17_17_17/0.09)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_50%_35%,#000_10%,transparent_65%)]"
-      />
+      <HeroField />
       <HeroBubbles />
       <Container className="relative flex flex-col items-center text-center">
         <p className="orbit-ring mb-7 inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[12px] font-medium text-ink-soft">

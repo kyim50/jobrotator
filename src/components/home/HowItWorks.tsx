@@ -189,6 +189,7 @@ export function HowItWorks() {
               {tab.steps.map((step, i) => (
                 <li
                   key={step.title}
+                  data-spotlight
                   style={{ animationDelay: `${i * 80}ms` }}
                   className="flex flex-1 animate-rise gap-5 rounded-[1.5rem] bg-surface p-5 sm:p-6"
                 >

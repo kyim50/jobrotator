@@ -108,7 +108,7 @@ function ServiceCard({ service }: { service: Service }) {
   const { photo } = service;
   if (!photo) {
     return (
-      <article className="flex min-h-56 flex-col rounded-[1.5rem] bg-surface p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
+      <article data-spotlight className="flex min-h-56 flex-col rounded-[1.5rem] bg-surface p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-line-strong px-3 py-1 text-[12px] font-medium">{service.tag}</span>
           <span className="grid size-9 place-items-center rounded-full bg-paper">
@@ -123,6 +123,7 @@ function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={service.href}
+      data-spotlight="dark"
       className="group relative isolate flex min-h-56 flex-col overflow-hidden rounded-[1.5rem] bg-ink p-5 text-white sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto"
     >
       <Image

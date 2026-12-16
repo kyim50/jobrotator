@@ -63,6 +63,7 @@ export function About() {
           {VALUES.map((v, i) => (
             <li
               key={v.title}
+              data-spotlight={i === 0 ? "dark" : ""}
               className={
                 i === 0
                   ? "on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
