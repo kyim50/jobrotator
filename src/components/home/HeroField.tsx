@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * The hero background: a dot grid that fades out at its edges. With a mouse,
- * the dots near the cursor sharpen and a small frosted-glass lens trails the
- * pointer. Touch screens and reduced motion get the still grid only.
+ * the dots near the cursor grow and darken, easing after the pointer.
+ * Touch screens and reduced motion get the still grid only.
  */
 export function HeroField() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,7 +22,7 @@ export function HeroField() {
     let seen = false;
 
     const render = () => {
-      // Ease toward the pointer so the lens glides rather than sticks.
+      // Ease toward the pointer so the effect glides rather than sticks.
       pos = { x: pos.x + (target.x - pos.x) * 0.16, y: pos.y + (target.y - pos.y) * 0.16 };
       field.style.setProperty("--mx", `${pos.x}px`);
       field.style.setProperty("--my", `${pos.y}px`);
@@ -55,7 +55,6 @@ export function HeroField() {
     <div ref={ref} aria-hidden className="hero-field pointer-events-none absolute inset-x-0 top-0 h-[46rem] overflow-hidden">
       <div className="hero-field__dots" />
       <div className="hero-field__lit" />
-      <div className="hero-field__lens" />
     </div>
   );
 }
