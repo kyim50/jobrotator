@@ -1,7 +1,9 @@
 "use client";
 
-import { Bookmark, Search, Wifi, X } from "lucide-react";
+import { Bookmark, Search, SlidersHorizontal, Wifi, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Sheet } from "@/components/ui/dialog";
 import { Select } from "@/components/ui/fields";
 import { CATEGORIES, JOB_TYPES, LOCATIONS } from "@/data/jobs";
 import { cn } from "@/lib/format";
@@ -11,6 +13,7 @@ type Props = {
   query: JobQuery;
   update: ReturnType<typeof useJobQuery>["update"];
   savedCount: number;
+  resultCount: number;
 };
 
 const toOptions = (all: string, values: readonly string[]) => [
@@ -44,7 +47,9 @@ function Toggle({
   );
 }
 
-export function JobFilters({ query, update, savedCount }: Props) {
+export function JobFilters({ query, update, savedCount, resultCount }: Props) {
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const activeFilters = [query.category, query.location, query.type, query.remote, query.saved].filter(Boolean).length;
   const [text, setText] = useState(query.q);
   const [syncedQ, setSyncedQ] = useState(query.q);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -100,7 +105,8 @@ export function JobFilters({ query, update, savedCount }: Props) {
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto_auto_minmax(0,0.9fr)]">
+      {/* Desktop: every control in one row. */}
+      <div className="hidden gap-2 lg:grid lg:grid-cols-[repeat(3,minmax(0,1fr))_auto_auto_minmax(0,0.9fr)]">
         <Select
           label="Category"
           hideLabel
@@ -142,6 +148,75 @@ export function JobFilters({ query, update, savedCount }: Props) {
           ]}
         />
       </div>
+
+      {/* Phones and tablets: filters live in a sheet so listings start sooner. */}
+      <div className="grid grid-cols-2 gap-2 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setSheetOpen(true)}
+          aria-haspopup="dialog"
+          className={cn(
+            "inline-flex h-12 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition-colors",
+            activeFilters ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink hover:border-line-strong",
+          )}
+        >
+          <SlidersHorizontal aria-hidden className="size-4" />
+          Filters
+          {activeFilters > 0 && (
+            <span className="rounded-full bg-white/20 px-1.5 text-xs tabular-nums">{activeFilters}</span>
+          )}
+        </button>
+        <Select
+          label="Sort by"
+          hideLabel
+          value={query.sort}
+          onChange={(e) => update({ sort: e.target.value })}
+          options={[
+            { value: "newest", label: "Newest first" },
+            { value: "salary", label: "Highest pay" },
+          ]}
+        />
+      </div>
+
+      <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Filters" side="panel">
+        <div className="flex flex-col gap-5 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <div className="grid gap-3">
+        <Select
+          label="Category"
+          hideLabel
+          value={query.category}
+          onChange={(e) => update({ category: e.target.value })}
+          options={toOptions("All categories", CATEGORIES)}
+        />
+        <Select
+          label="Location"
+          hideLabel
+          value={query.location}
+          onChange={(e) => update({ location: e.target.value })}
+          options={toOptions("All locations", LOCATIONS)}
+        />
+        <Select
+          label="Job type"
+          hideLabel
+          value={query.type}
+          onChange={(e) => update({ type: e.target.value })}
+          options={toOptions("All job types", JOB_TYPES)}
+        />
+        <Toggle pressed={query.remote} onClick={() => update({ remote: !query.remote })}>
+          <Wifi aria-hidden className="size-4" />
+          Remote only
+        </Toggle>
+        <Toggle pressed={query.saved} onClick={() => update({ saved: !query.saved })}>
+          <Bookmark aria-hidden className={cn("size-4", query.saved && "fill-current")} />
+          Saved
+          <span className={cn("rounded-full px-1.5 text-xs tabular-nums", query.saved ? "bg-white/20" : "bg-surface")}>{savedCount}</span>
+        </Toggle>
+          </div>
+          <Button size="lg" onClick={() => setSheetOpen(false)} className="w-full">
+            Show {resultCount} {resultCount === 1 ? "role" : "roles"}
+          </Button>
+        </div>
+      </Sheet>
     </div>
   );
 }

@@ -68,7 +68,7 @@ export function ForEmployers() {
               intro="From a single key hire to a rotating seasonal crew, we handle the search so you can stay focused on running your business."
             />
 
-            <div className="mt-10 swipe-row -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden sm:grid-cols-2 lg:mt-auto lg:pt-10">
+            <div className="mt-10 -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden sm:grid-cols-2 lg:mt-auto lg:pt-10">
               {SERVICES.map((service) => (
                 <ServiceCard key={service.tag} service={service} />
               ))}
@@ -108,7 +108,7 @@ function ServiceCard({ service }: { service: Service }) {
   const { photo } = service;
   if (!photo) {
     return (
-      <article className="reveal flex min-h-56 flex-col rounded-[1.5rem] bg-surface p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
+      <article className="flex min-h-56 flex-col rounded-[1.5rem] bg-surface p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-line-strong px-3 py-1 text-[12px] font-medium">{service.tag}</span>
           <span className="grid size-9 place-items-center rounded-full bg-paper">
@@ -123,7 +123,7 @@ function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={service.href}
-      className="reveal group relative isolate flex min-h-56 flex-col overflow-hidden rounded-[1.5rem] bg-ink p-5 text-white sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto"
+      className="group relative isolate flex min-h-56 flex-col overflow-hidden rounded-[1.5rem] bg-ink p-5 text-white sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto"
     >
       <Image
         src={photo.src}

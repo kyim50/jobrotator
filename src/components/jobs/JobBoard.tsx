@@ -43,7 +43,7 @@ export function JobBoard() {
 
   return (
     <>
-      <JobFilters query={query} update={update} savedCount={saved.size} />
+      <JobFilters query={query} update={update} savedCount={saved.size} resultCount={results.length} />
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm font-medium text-ink-soft">

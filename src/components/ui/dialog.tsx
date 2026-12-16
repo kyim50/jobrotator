@@ -118,7 +118,8 @@ export function Sheet({
   className,
   contentKey,
 }: DialogProps & {
-  side?: "bottom" | "right";
+  /** bottom: full screen; panel: a bottom sheet sized to its content; right: side drawer */
+  side?: "bottom" | "panel" | "right";
   hideTitle?: boolean;
   /** Changing this remounts the scroll area, so new content starts at the top. */
   contentKey?: string;
@@ -132,15 +133,15 @@ export function Sheet({
       onCancel={onCancel}
       onClick={onClick}
       className={cn(
-        "m-0 h-dvh max-h-none max-w-none overflow-hidden bg-paper p-0 text-ink",
-        side === "bottom"
-          ? "w-full open:animate-sheet-up"
-          : "ml-auto w-[min(100%,22rem)] rounded-l-[1.5rem] open:animate-sheet-right",
+        "m-0 max-w-none overflow-hidden bg-paper p-0 text-ink",
+        side === "bottom" && "h-dvh max-h-none w-full open:animate-sheet-up",
+        side === "panel" && "top-auto bottom-0 h-auto max-h-[88dvh] w-full rounded-t-[1.5rem] open:animate-sheet-up",
+        side === "right" && "ml-auto h-dvh max-h-none w-[min(100%,22rem)] rounded-l-[1.5rem] open:animate-sheet-right",
         className,
       )}
     >
       {open && (
-        <div className="flex h-full flex-col">
+        <div className={cn("flex flex-col", side === "panel" ? "max-h-[88dvh]" : "h-full")}>
           <header className="flex items-center justify-between gap-4 border-b border-line bg-paper/95 px-5 py-4">
             <h2
               id={titleId}

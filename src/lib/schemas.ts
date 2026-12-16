@@ -7,8 +7,11 @@ const name = z
   .max(80, "Please keep this under 80 characters.");
 const email = z.email("Please enter a valid email address.").trim().max(120);
 
-/** Honeypot: real people never see or fill this field. */
-export const HONEYPOT_FIELD = "company_website";
+/**
+ * Honeypot: real people never see or fill this field. The name and label are
+ * deliberately meaningless so browser autofill leaves it alone.
+ */
+export const HONEYPOT_FIELD = "jr_hp";
 const honeypot = z.string().optional();
 
 export const contactSchema = z.object({

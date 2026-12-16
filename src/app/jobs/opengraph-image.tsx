@@ -17,7 +17,7 @@ export default function Image() {
     fonts,
     eyebrow: "Job board",
     headline: "Find your next role.",
-    subline: "Search roles across Ontario, save the ones you like and apply in a few minutes.",
+    subline: "Search roles, save the ones you like and apply in a few minutes.",
     cta: "Browse jobs",
     visual: (
       <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: 24, width: "100%" }}>

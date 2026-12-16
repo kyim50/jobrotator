@@ -48,32 +48,33 @@ export function CareerTools() {
 
   return (
     <>
-      <section aria-labelledby="tools-title" className="mt-10">
+      <section aria-labelledby="tools-title" className="mt-6 sm:mt-10">
         <h2 id="tools-title" className="sr-only">
           Career tools
         </h2>
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <ul className="grid grid-cols-2 gap-2 sm:gap-3">
           {TOOLS.map((t) => (
             <li key={t.id}>
               <button
                 type="button"
                 onClick={() => setTool(t.id)}
                 aria-haspopup="dialog"
-                className="group flex h-full w-full items-center gap-4 rounded-[1.5rem] bg-surface p-4 text-left transition-colors hover:bg-tint sm:p-5"
+                className="group flex h-full w-full flex-col items-start gap-3 rounded-[1.25rem] bg-surface p-3.5 text-left transition-colors hover:bg-tint sm:flex-row sm:items-center sm:gap-4 sm:rounded-[1.5rem] sm:p-5"
               >
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink text-accent">
-                  <t.icon aria-hidden className="size-6" />
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-accent sm:size-14 sm:rounded-2xl">
+                  <t.icon aria-hidden className="size-5 sm:size-6" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-display text-lg font-medium tracking-[-0.03em]">{t.title}</span>
-                    <span className="rounded-full border border-line-strong px-2 py-0.5 text-[11px] text-ink-soft">{t.meta}</span>
+                    <span className="font-display text-base font-medium tracking-[-0.03em] sm:text-lg">{t.title}</span>
+                    <span className="hidden rounded-full border border-line-strong px-2 py-0.5 text-[11px] text-ink-soft sm:inline">{t.meta}</span>
                   </span>
-                  <span className="mt-1 block text-[13px] leading-relaxed text-ink-soft">{t.body}</span>
+                  <span className="mt-0.5 block text-[12px] text-ink-soft sm:hidden">{t.meta}</span>
+                  <span className="mt-1 hidden text-[13px] leading-relaxed text-ink-soft sm:block">{t.body}</span>
                 </span>
                 <span
                   aria-hidden
-                  className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/25 transition-[background-color,color,transform] duration-300 group-hover:rotate-45 group-hover:bg-ink group-hover:text-paper"
+                  className="hidden size-9 shrink-0 place-items-center rounded-full border border-ink/25 transition-[background-color,color,transform] duration-300 group-hover:rotate-45 group-hover:bg-ink group-hover:text-paper sm:grid"
                 >
                   <ArrowUpRight className="size-4" />
                 </span>

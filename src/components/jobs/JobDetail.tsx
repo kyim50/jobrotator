@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Link2 } from "lucide-react";
 import Link from "next/link";
 import { useState, ViewTransition } from "react";
 import { Button } from "@/components/ui/Button";
-import { jobs, type Job } from "@/data/jobs";
+import { jobs, type Category, type Job } from "@/data/jobs";
 import { formatDate, formatSalary } from "@/lib/format";
 import { CategoryIcon } from "./CategoryIcon";
 import { SaveButton } from "./SaveButton";
@@ -17,12 +17,28 @@ type Props = {
   hrefFor: (id: string) => string;
 };
 
-/** Up to three other roles: same category first, then same job type. */
+// Categories close enough to suggest when a category has few roles of its own.
+const RELATED: Partial<Record<Category, Category[]>> = {
+  Finance: ["Admin"],
+  Admin: ["Finance", "Customer Service"],
+  "Customer Service": ["Hospitality", "Admin"],
+  Hospitality: ["Customer Service"],
+  Construction: [],
+};
+
+/**
+ * Up to three genuinely similar roles: same category first, then the same
+ * employer, then a closely related category. Never padded with unrelated
+ * roles just to fill a slot.
+ */
 function similarRoles(job: Job) {
   const others = jobs.filter((j) => j.id !== job.id);
-  const sameCategory = others.filter((j) => j.category === job.category);
-  const sameType = others.filter((j) => j.type === job.type && j.category !== job.category);
-  return [...sameCategory, ...sameType].slice(0, 3);
+  const picks: Job[] = [];
+  const add = (list: Job[]) => list.forEach((j) => picks.length < 3 && !picks.includes(j) && picks.push(j));
+  add(others.filter((j) => j.category === job.category));
+  add(others.filter((j) => j.company === job.company));
+  add(others.filter((j) => RELATED[job.category]?.includes(j.category)));
+  return picks;
 }
 
 export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props) {

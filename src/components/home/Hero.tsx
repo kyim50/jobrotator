@@ -100,7 +100,7 @@ function HeroSearch() {
             defaultValue=""
             className="w-full cursor-pointer appearance-none bg-transparent text-sm font-medium text-ink focus:outline-none"
           >
-            <option value="">Anywhere in Ontario</option>
+            <option value="">Any location</option>
             {LOCATIONS.map((l) => (
               <option key={l} value={l}>
                 {l}

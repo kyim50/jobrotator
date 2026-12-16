@@ -90,7 +90,7 @@ export function Header() {
           </button>
           <Link
             href="/#employers"
-            className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium text-ink transition-colors hover:border-ink lg:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:border-ink xl:inline-flex"
           >
             Hire talent
             <ArrowUpRight aria-hidden className="size-3.5" />

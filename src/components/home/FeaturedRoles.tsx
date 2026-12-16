@@ -36,9 +36,9 @@ export function FeaturedRoles() {
           </Button>
         </div>
 
-        <ul className="mt-10 swipe-row -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((job) => (
-            <li key={job.id} className="reveal w-[82%] shrink-0 snap-start sm:w-auto">
+            <li key={job.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
               <Link
                 href={`/jobs?id=${job.id}`}
                 className="group flex h-full flex-col rounded-[1.5rem] bg-surface p-2 transition-colors duration-300 hover:bg-tint"

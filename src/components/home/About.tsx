@@ -44,7 +44,7 @@ export function About() {
             </p>
           </div>
           </div>
-          <div className="reveal relative isolate min-h-[300px] overflow-hidden rounded-[1.5rem] bg-taupe sm:min-h-[440px]">
+          <div className="relative isolate min-h-[300px] overflow-hidden rounded-[1.5rem] bg-taupe sm:min-h-[440px]">
             <Image
               src={team}
               alt="A group of smiling professionals standing together in a bright office"
@@ -59,14 +59,14 @@ export function About() {
           </div>
         </div>
 
-        <ul className="mt-10 swipe-row -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden sm:mt-14 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden sm:mt-14 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v, i) => (
             <li
               key={v.title}
               className={
                 i === 0
-                  ? "reveal on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
-                  : "reveal rounded-[1.5rem] bg-surface p-6 sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
+                  ? "on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
+                  : "rounded-[1.5rem] bg-surface p-6 sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
               }
             >
               <v.icon aria-hidden className={i === 0 ? "size-6 text-paper" : "size-6 text-ink"} />
@@ -78,7 +78,7 @@ export function About() {
           ))}
         </ul>
 
-        <figure className="reveal mt-3 grid grid-cols-1 items-center gap-8 rounded-[1.5rem] bg-taupe p-6 sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12">
+        <figure className="mt-3 grid grid-cols-1 items-center gap-8 rounded-[1.5rem] bg-taupe p-6 sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12">
           <div className="flex items-center gap-4 md:flex-col md:items-start">
             {/* A monogram stands in for a portrait. */}
             <span

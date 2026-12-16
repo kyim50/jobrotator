@@ -7,8 +7,8 @@ export function AnnouncementBar() {
     <div className="bg-ink text-paper">
       <div className="mx-auto flex h-10 w-full max-w-[1320px] items-center justify-center gap-3 px-5 text-[13px] sm:px-8">
         <p className="truncate text-white/80">
-          <span className="hidden sm:inline">Seasonal and rotational staffing for Ontario employers.</span>
-          <span className="sm:hidden">Staffing for Ontario employers.</span>
+          <span className="hidden sm:inline">Permanent, temporary and rotational staffing for growing teams.</span>
+          <span className="sm:hidden">Staffing for growing teams.</span>
         </p>
         <Link
           href="/#employers-form"

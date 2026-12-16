@@ -88,7 +88,7 @@ export function Footer() {
 
         {/* Locations: quiet text links, each opens the board filtered to that city */}
         <div className="mx-6 mt-12 flex flex-col gap-2 border-t border-line-strong/70 pt-6 text-[13px] sm:mx-10 sm:flex-row sm:items-baseline sm:gap-4">
-          <p className="shrink-0 font-medium text-mute">Roles across Ontario</p>
+          <p className="shrink-0 font-medium text-mute">Browse by location</p>
           <ul className="flex flex-wrap gap-x-4 text-ink-soft">
             {LOCATIONS.map((loc) => (
               <li key={loc}>
