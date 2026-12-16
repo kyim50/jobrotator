@@ -254,6 +254,14 @@ a:hover > .lucide-chevron-right {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* On phones these rows scroll sideways, where a scroll-driven reveal would
+   leave the peeking card half faded. */
+@media (max-width: 639px) {
+  .swipe-row .reveal {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),

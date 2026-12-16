@@ -8,10 +8,11 @@ import { jobs, type Job } from "@/data/jobs";
 import { cn } from "@/lib/format";
 import { useMediaQuery } from "@/lib/hooks";
 
-const SLOTS = 6;
 const INTERVAL_MS = 3200;
-// Swap slots in a scattered order so the motion feels organic, not like a ticker.
-const SLOT_ORDER = [4, 1, 5, 0, 3, 2];
+// Wide screens show six chips: swap them in a scattered order so it feels organic.
+// Phones only show the first two, so rotate just those or nothing visibly changes.
+const WIDE_ORDER = [4, 1, 5, 0, 3, 2];
+const NARROW_ORDER = [1, 0];
 
 const START = [
   "office-administrator-keystone",
@@ -81,7 +82,8 @@ function RoleChip({ job, faded, delay }: { job: Job; faded?: boolean; delay: num
 
 /**
  * Role chips that rotate through the job board, one at a time. They pause on
- * hover or focus, with the pause button, and for anyone who prefers less motion.
+ * mouse hover or keyboard focus (not touch, which would pause them for good),
+ * with the pause button, and for anyone who prefers less motion.
  */
 export function HeroChips() {
   // `queue` holds every role not on screen; each tick swaps its head into one slot.
@@ -89,13 +91,15 @@ export function HeroChips() {
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const wide = useMediaQuery("(min-width: 640px)");
   const running = !paused && !hovered && !reduceMotion;
 
   useEffect(() => {
     if (!running) return;
     const timer = setInterval(() => {
       setState(({ shown, queue, tick }) => {
-        const slot = SLOT_ORDER[tick % SLOTS];
+        const order = wide ? WIDE_ORDER : NARROW_ORDER;
+        const slot = order[tick % order.length];
         const [next, ...rest] = queue;
         const updated = [...shown];
         const replaced = updated[slot];
@@ -104,7 +108,7 @@ export function HeroChips() {
       });
     }, INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [running]);
+  }, [running, wide]);
 
   return (
     <div className="flex flex-col gap-2.5">
@@ -112,7 +116,7 @@ export function HeroChips() {
       <ul
         className="grid grid-cols-1 gap-2.5 sm:grid-cols-3"
         aria-label="Sample roles"
-        onPointerEnter={() => setHovered(true)}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
         onPointerLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}

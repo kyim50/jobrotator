@@ -1,18 +1,20 @@
 "use client";
 
-import { ArrowUpRight, Menu, Search } from "lucide-react";
+import { ArrowUpRight, Bookmark, Menu, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/dialog";
 import { cn } from "@/lib/format";
+import { useSavedJobs } from "@/lib/hooks";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "./nav";
 
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { saved } = useSavedJobs();
 
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-md">
@@ -54,9 +56,25 @@ export function Header() {
 
         <div className="flex items-center justify-end gap-2">
           <Link
+            href="/jobs?saved=1"
+            aria-label={saved.size ? `Saved jobs (${saved.size})` : "Saved jobs"}
+            className="relative grid size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink"
+          >
+            <Bookmark aria-hidden className={cn("size-4", saved.size > 0 && "fill-current")} />
+            {saved.size > 0 && (
+              <span
+                key={saved.size}
+                aria-hidden
+                className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[11px] font-semibold text-ink tabular-nums"
+              >
+                {saved.size}
+              </span>
+            )}
+          </Link>
+          <Link
             href="/jobs"
             aria-label="Search jobs"
-            className="grid size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink"
+            className="hidden size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink sm:grid"
           >
             <Search aria-hidden className="size-4" />
           </Link>
@@ -96,6 +114,18 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li className="border-b border-line">
+              <Link
+                href="/jobs?saved=1"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
+              >
+                Saved jobs
+                <span className="rounded-full bg-surface px-2.5 py-0.5 font-sans text-sm text-ink-soft tabular-nums">
+                  {saved.size}
+                </span>
+              </Link>
+            </li>
           </ul>
           <Button href="/jobs" size="lg" onClick={() => setMenuOpen(false)} className="w-full">
             Find a Job

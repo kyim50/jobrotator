@@ -59,19 +59,19 @@ export function About() {
           </div>
         </div>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 swipe-row -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden sm:mt-14 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v, i) => (
             <li
               key={v.title}
               className={
                 i === 0
-                  ? "reveal on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7"
-                  : "reveal rounded-[1.5rem] bg-surface p-6 sm:p-7"
+                  ? "reveal on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
+                  : "reveal rounded-[1.5rem] bg-surface p-6 sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
               }
             >
               <v.icon aria-hidden className={i === 0 ? "size-6 text-paper" : "size-6 text-ink"} />
-              <h3 className="mt-12 font-display text-xl font-medium tracking-[-0.03em]">{v.title}</h3>
-              <p className={i === 0 ? "mt-3 leading-relaxed text-white/75" : "mt-3 leading-relaxed text-ink-soft"}>
+              <h3 className="mt-5 font-display text-xl font-medium tracking-[-0.03em] lg:mt-10">{v.title}</h3>
+              <p className={i === 0 ? "mt-2 leading-relaxed text-white/75" : "mt-2 leading-relaxed text-ink-soft"}>
                 {v.body}
               </p>
             </li>

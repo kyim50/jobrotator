@@ -7,7 +7,7 @@ import { HeroChips } from "./HeroChips";
 /** The large photo card under the hero, with role chips floating over it. */
 export function HeroStage() {
   return (
-    <div className="relative isolate flex min-h-[560px] animate-rise flex-col overflow-hidden rounded-[1.75rem] bg-taupe text-paper [animation-delay:300ms] sm:min-h-[520px] sm:rounded-[2rem] lg:min-h-[600px]">
+    <div className="relative isolate flex min-h-[430px] animate-rise flex-col overflow-hidden rounded-[1.75rem] bg-taupe text-paper [animation-delay:300ms] sm:min-h-[520px] sm:rounded-[2rem] lg:min-h-[600px]">
       <div className="absolute inset-0 -z-10 animate-hero-zoom [animation-delay:300ms]">
         <Image
           src={interview}
@@ -16,7 +16,7 @@ export function HeroStage() {
           priority
           placeholder="blur"
           sizes="(min-width: 1320px) 1256px, 100vw"
-          className="object-cover object-[62%_30%]"
+          className="object-cover object-[44%_30%] sm:object-[62%_30%]"
         />
       </div>
       {/* Shade the left and bottom so the text and chips stay readable over the photo. */}
@@ -50,7 +50,8 @@ export function HeroStage() {
       </div>
 
       <div className="mt-auto grid gap-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:items-end lg:gap-8">
-        <div className="max-w-md">
+        {/* On phones the page headline sits right above, so the card is photo and roles only. */}
+        <div className="hidden max-w-md sm:block">
           <p className="inline-flex rounded-full border border-white/45 px-3 py-1 text-[11px] font-medium text-white">
             Job opportunities
           </p>
