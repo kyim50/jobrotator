@@ -108,6 +108,7 @@ export function HowItWorks() {
           <SectionHeading
             id="how-title"
             eyebrow="How it works"
+            index="01"
             title="A smooth process from first hello to first day."
           />
           <div

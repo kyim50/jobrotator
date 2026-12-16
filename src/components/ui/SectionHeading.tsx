@@ -1,15 +1,37 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/format";
 
-/** Small outlined pill label, as used above headings and on photo cards. */
-export function Eyebrow({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
+/**
+ * Small outlined pill label. An optional index (01, 02...) sits in a dark
+ * inner pill, the same pattern as the "Now hiring" pill on the hero photo.
+ */
+export function Eyebrow({
+  children,
+  index,
+  tone = "light",
+}: {
+  children: ReactNode;
+  index?: string;
+  tone?: "light" | "dark";
+}) {
   return (
     <p
       className={cn(
-        "inline-flex items-center rounded-full border px-3 py-1 text-[12px] font-medium",
-        tone === "dark" ? "border-white/40 text-white" : "border-line-strong text-ink",
+        "inline-flex items-center gap-2 rounded-full border py-1 pr-3.5 text-[12px] font-medium",
+        index ? "pl-1" : "pl-3.5",
+        tone === "dark" ? "border-white/40 text-white" : "border-line-strong bg-paper text-ink",
       )}
     >
+      {index && (
+        <span
+          className={cn(
+            "rounded-full px-2 py-0.5 text-[11px] tabular-nums",
+            tone === "dark" ? "bg-white text-ink" : "bg-ink text-paper",
+          )}
+        >
+          {index}
+        </span>
+      )}
       {children}
     </p>
   );
@@ -18,12 +40,15 @@ export function Eyebrow({ children, tone = "light" }: { children: ReactNode; ton
 export function SectionHeading({
   id,
   eyebrow,
+  index,
   title,
   intro,
   className,
 }: {
   id?: string;
   eyebrow?: string;
+  /** Section number shown inside the eyebrow, such as "02". */
+  index?: string;
   title: ReactNode;
   intro?: ReactNode;
   className?: string;
@@ -32,7 +57,7 @@ export function SectionHeading({
     <div className={cn("max-w-2xl", className)}>
       {eyebrow && (
         <div className="mb-5">
-          <Eyebrow>{eyebrow}</Eyebrow>
+          <Eyebrow index={index}>{eyebrow}</Eyebrow>
         </div>
       )}
       <h2

@@ -29,7 +29,7 @@ export function FeaturedRoles() {
     <section aria-labelledby="featured-title" className="pb-24 sm:pb-32">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading id="featured-title" eyebrow="Featured roles" title="Roles worth a closer look." />
+          <SectionHeading id="featured-title" eyebrow="Featured roles" index="02" title="Roles worth a closer look." />
           <Button href="/jobs" variant="outline" className="self-start sm:self-auto">
             See all jobs
             <ArrowUpRight aria-hidden className="size-4" />
