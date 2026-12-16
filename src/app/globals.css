@@ -38,7 +38,6 @@
   --animate-marquee: marquee 38s linear infinite;
   --animate-word-rise: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-orbit: orbit 3.2s linear infinite;
-  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
   --animate-spin-once: spin-once 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
 
   @keyframes pop {
@@ -115,15 +114,6 @@
   @keyframes orbit {
     to {
       --orbit-angle: 360deg;
-    }
-  }
-  @keyframes pulse-dot {
-    0% {
-      box-shadow: 0 0 0 0 rgb(233 180 60 / 0.7);
-    }
-    70%,
-    100% {
-      box-shadow: 0 0 0 7px rgb(233 180 60 / 0);
     }
   }
   @keyframes spin-once {
