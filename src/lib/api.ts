@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { z } from "zod";
+import { notify, type Notification } from "./email";
 import { HONEYPOT_FIELD, toFieldErrors } from "./schemas";
 
 export type ApiResult =
@@ -29,6 +30,8 @@ export async function handleJsonForm<S extends z.ZodType>(
   schema: S,
   label: string,
   successMessage: string,
+  /** Turns the validated data into an email for the team's inbox. */
+  toEmail?: (data: z.infer<S>) => Notification,
 ) {
   let body: Record<string, unknown>;
   try {
@@ -45,5 +48,8 @@ export async function handleJsonForm<S extends z.ZodType>(
   const data = { ...(parsed.data as Record<string, unknown>) };
   delete data[HONEYPOT_FIELD];
   console.info(`[${label}]`, JSON.stringify(data));
+  if (toEmail && !(await notify(toEmail(parsed.data)))) {
+    return fail("We could not send that just now. Please try again in a moment.", 502);
+  }
   return ok(successMessage);
 }

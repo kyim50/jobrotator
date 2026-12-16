@@ -15,6 +15,9 @@ Built as a web developer assessment. Page 1 is the company home page, and page 2
 - About: mission and the four company values
 - Contact form and a job alerts signup
 
+### The rotation dial
+The hero's signature piece (desktop): ten sample roles sit on a dial that turns one step at a time, bringing a new role to the top under a saffron marker, with its details and a link below. Drag it, click an icon, use the arrow buttons or arrow keys. It pauses on hover, focus or the Pause button, and stays still for anyone who prefers reduced motion. Phones get a simpler rotating set of role chips.
+
 ### 2. Job board (`/jobs`)
 - 17 sample roles across Ontario (Toronto, Ottawa, Mississauga, Hamilton, Kitchener-Waterloo, London and Remote)
 - Debounced search plus category, location, type, remote-only and saved filters, and sorting by newest or highest pay
@@ -57,7 +60,7 @@ npm run lint
 npm run build && npm start
 ```
 
-The form endpoints (`/api/contact`, `/api/talent-request`, `/api/apply`, `/api/subscribe`) validate input and log submissions to the server console. They do not send email.
+The form endpoints (`/api/contact`, `/api/talent-request`, `/api/apply`, `/api/subscribe`) validate input on the server and log each submission. With `RESEND_API_KEY` and `CONTACT_INBOX` set, contact messages, talent requests and applications (with the CV attached) are also emailed to that inbox through Resend, with reply-to set to the sender. Without them the forms still work and only log.
 
 ### Payment keys (optional)
 Copy `.env.example` to `.env.local` and add a Stripe test key. Without them the site still works, and the checkout explains that payments are not configured.

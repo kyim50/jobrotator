@@ -3,11 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import interview from "@/assets/interview.jpg";
 import { HeroChips } from "./HeroChips";
+import { RotationDial } from "./RotationDial";
 
-/** The large photo card under the hero, with role chips floating over it. */
+/**
+ * The large card under the hero. Desktop: the photo beside the rotation dial.
+ * Phones and tablets: the photo with rotating role chips over it.
+ */
 export function HeroStage() {
   return (
-    <div className="relative isolate flex min-h-[430px] animate-rise flex-col overflow-hidden rounded-[1.75rem] bg-taupe text-paper [animation-delay:300ms] sm:min-h-[520px] sm:rounded-[2rem] lg:min-h-[600px]">
+    <div className="grid animate-rise grid-cols-1 gap-3 [animation-delay:300ms] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+    <div className="relative isolate flex min-h-[430px] flex-col overflow-hidden rounded-[1.75rem] bg-taupe text-paper sm:min-h-[520px] sm:rounded-[2rem] lg:min-h-[600px]">
       <div className="absolute inset-0 -z-10 animate-hero-zoom [animation-delay:300ms]">
         <Image
           src={interview}
@@ -15,8 +20,8 @@ export function HeroStage() {
           fill
           priority
           placeholder="blur"
-          sizes="(min-width: 1320px) 1256px, 100vw"
-          className="object-cover object-[44%_30%] sm:object-[62%_30%]"
+          sizes="(min-width: 1024px) 680px, 100vw"
+          className="object-cover object-[44%_30%] sm:object-[62%_30%] lg:object-[52%_30%]"
         />
       </div>
       {/* Shade the left and bottom so the text and chips stay readable over the photo. */}
@@ -42,14 +47,14 @@ export function HeroStage() {
         </Link>
         <Link
           href="/jobs"
-          className="hidden items-center gap-1.5 rounded-full bg-black/25 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/40 sm:inline-flex"
+          className="hidden items-center gap-1.5 rounded-full bg-black/25 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/40 sm:inline-flex lg:hidden"
         >
           Find yours
           <ArrowDownRight aria-hidden className="size-4" />
         </Link>
       </div>
 
-      <div className="mt-auto grid gap-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:items-end lg:gap-8">
+      <div className="mt-auto grid gap-6 p-5 sm:p-8">
         {/* On phones the page headline sits right above, so the card is photo and roles only. */}
         <div className="hidden max-w-md sm:block">
           <p className="inline-flex rounded-full border border-white/45 px-3 py-1 text-[11px] font-medium text-white">
@@ -64,8 +69,20 @@ export function HeroStage() {
           </p>
         </div>
 
-        <HeroChips />
+        <div className="lg:hidden">
+          <HeroChips />
+        </div>
       </div>
+    </div>
+
+    {/* Desktop: the rotation dial */}
+    <div className="relative hidden overflow-hidden rounded-[2rem] bg-ink lg:block">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 -bottom-32 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(233_180_60/0.22),transparent)]"
+      />
+      <RotationDial />
+    </div>
     </div>
   );
 }
