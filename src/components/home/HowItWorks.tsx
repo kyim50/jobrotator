@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import colleagues from "@/assets/colleagues.jpg";
 import workers from "@/assets/workers.jpg";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
@@ -84,6 +84,25 @@ const TABS: Tab[] = [
 export function HowItWorks() {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // The highlight takes the active tab's real position and width, measured
+  // after fonts load and again whenever the tabs resize.
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+
+  useEffect(() => {
+    const measure = () => {
+      const tab = tabRefs.current[active];
+      if (tab) setPill({ left: tab.offsetLeft, width: tab.offsetWidth });
+    };
+    measure();
+    let cancelled = false;
+    document.fonts?.ready.then(() => !cancelled && measure());
+    const ro = new ResizeObserver(measure);
+    tabRefs.current.forEach((t) => t && ro.observe(t));
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
+  }, [active]);
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const last = TABS.length - 1;
@@ -115,13 +134,17 @@ export function HowItWorks() {
             role="tablist"
             aria-label="Choose a path"
             onKeyDown={onKeyDown}
-            className="relative grid grid-cols-2 self-start rounded-full bg-surface p-1 lg:self-auto"
+            className="relative inline-flex self-start rounded-full bg-surface p-1 lg:self-auto"
           >
-            {/* The highlight slides between tabs; both tabs share one width so it can. */}
+            {/* The highlight slides to the active tab's measured position and width. */}
             <span
               aria-hidden
-              className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: `translateX(${active * 100}%)` }}
+              className={cn(
+                "absolute inset-y-1 left-0 rounded-full bg-ink",
+                // No slide on the first measurement, only between tabs.
+                pill && "transition-[translate,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              )}
+              style={pill ? { translate: `${pill.left}px 0`, width: pill.width } : { display: "none" }}
             />
             {TABS.map((t, i) => (
               <button
@@ -139,6 +162,8 @@ export function HowItWorks() {
                 className={cn(
                   "relative rounded-full px-6 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 sm:px-8",
                   i === active ? "text-paper" : "text-ink-soft hover:text-ink",
+                  // Until the highlight is measured, the active tab carries its own background.
+                  i === active && !pill && "bg-ink",
                 )}
               >
                 {t.label}
