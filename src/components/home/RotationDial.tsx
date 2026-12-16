@@ -33,8 +33,8 @@ const DIAL: { id: string; face: StaticImageData }[] = [
 const ROLES = DIAL.map((d) => ({ job: jobs.find((j) => j.id === d.id) as Job, face: d.face }));
 const N = ROLES.length;
 const STEP = 360 / N;
-const SIZE = 380; // dial diameter, px
-const RADIUS = 160; // centre of the dial to the centre of each portrait
+const SIZE = 420; // dial diameter, px
+const RADIUS = 172; // centre of the dial to the centre of each portrait
 const SPEED = -6; // degrees per second while turning on its own (one person every 6s)
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -52,10 +52,9 @@ function portraitStyle(i: number, angle: number) {
   return {
     slot: `translate(-50%, -50%) rotate(${base + angle}deg) translateY(-${RADIUS}px) rotate(${-(base + angle)}deg)`,
     face: {
-      transform: `scale(${1 + 0.32 * eased})`,
-      filter: `grayscale(${1 - eased})`,
-      opacity: String(0.55 + 0.45 * eased),
-      boxShadow: `0 0 0 3px #111111, 0 0 0 ${3 + 2 * eased}px rgba(233,180,60,${eased}), 0 0 0 1px rgba(255,255,255,${0.18 * (1 - eased)})`,
+      transform: `scale(${1 + 0.3 * eased})`,
+      filter: `grayscale(${1 - eased}) brightness(${0.62 + 0.38 * eased})`,
+      boxShadow: `0 0 0 3px #111111, 0 0 0 ${3 + 2 * eased}px rgba(233,180,60,${eased})`,
     },
   };
 }
@@ -78,7 +77,6 @@ export function RotationDial() {
   const [inView, setInView] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const ringRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const faceRefs = useRef<(HTMLSpanElement | null)[]>([]);
   // Motion state lives in a ref and is applied directly each frame, so React
@@ -130,7 +128,6 @@ export function RotationDial() {
           }
         }
       }
-      if (ringRef.current) ringRef.current.style.transform = `rotate(${m.angle}deg)`;
       for (let i = 0; i < N; i++) {
         const s = portraitStyle(i, m.angle);
         const slot = slotRefs.current[i];
@@ -233,20 +230,13 @@ export function RotationDial() {
         className="relative shrink-0 cursor-grab touch-none rounded-full select-none active:cursor-grabbing"
         style={{ width: SIZE, height: SIZE }}
       >
-        {/* Pointer at 12 o'clock */}
-        <svg aria-hidden width="18" height="12" viewBox="0 0 18 12" className="absolute -top-4 left-1/2 z-20 -translate-x-1/2 text-accent">
-          <path d="M2 2h14L9 10z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        </svg>
 
-        {/* The logo-shaped ring turns with the people */}
-        <div ref={ringRef} aria-hidden className="absolute inset-[10px]">
-          <svg viewBox="0 0 32 32" className="size-full text-white/[0.13]" fill="none">
-            <g transform="rotate(-30 16 16)" stroke="currentColor" strokeWidth="0.55" strokeLinecap="round">
-              <path d="M2.2 13.3A14 14 0 0 1 29.8 13.3" />
-              <path d="M29.8 18.7A14 14 0 0 1 2.2 18.7" />
-            </g>
-          </svg>
-        </div>
+        {/* A thin track through the centres of the portraits */}
+        <div
+          aria-hidden
+          className="absolute rounded-full border border-white/12"
+          style={{ inset: SIZE / 2 - RADIUS }}
+        />
 
         {ROLES.map(({ job: r, face }, i) => {
           const s = portraitStyle(i, 0);
@@ -277,22 +267,23 @@ export function RotationDial() {
           );
         })}
 
-        {/* Still centre: the person under the pointer */}
-        <div className="pointer-events-none absolute inset-[92px] grid place-items-center rounded-full border border-white/10 bg-white/[0.04] p-5 text-center">
-          <div key={job.id} className="animate-[fade-swap_0.6s_cubic-bezier(0.22,1,0.36,1)_both]" aria-live="polite">
+        {/* Still centre: the person under the pointer. Fixed width, clamped lines, so it always fits. */}
+        <div
+          className="pointer-events-none absolute grid place-items-center rounded-full bg-white/[0.035] text-center"
+          style={{ inset: SIZE / 2 - RADIUS + 50 }}
+        >
+          <div key={job.id} className="w-[190px] animate-[fade-swap_0.6s_cubic-bezier(0.22,1,0.36,1)_both]" aria-live="polite">
             <p className="text-[11px] font-medium tracking-[0.08em] text-accent uppercase">{job.category}</p>
-            <p className="mt-2 font-display text-[1.35rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
+            <p className="mt-2 line-clamp-2 font-display text-[1.3rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
               {shortTitle(job.title)}
             </p>
-            <p className="mt-1.5 text-[12px] text-white/65">
-              {job.company}
-              <br />
-              {job.location}
-            </p>
+            <p className="mt-2 truncate text-[12px] text-white/65">{job.company}</p>
             <p className="mt-2 text-[13px] font-medium">
               {job.salary ? formatSalary(job.salary) : "Pay discussed at interview"}
             </p>
-            <p className="mt-0.5 text-[11px] text-white/55">{job.type}</p>
+            <p className="mt-0.5 truncate text-[11px] text-white/50">
+              {job.location} · {job.type}
+            </p>
           </div>
         </div>
       </div>
