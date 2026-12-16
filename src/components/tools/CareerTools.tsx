@@ -48,7 +48,7 @@ export function CareerTools() {
 
   return (
     <>
-      <section aria-labelledby="tools-title" className="mt-6 sm:mt-10">
+      <section aria-labelledby="tools-title" className="mt-6 max-lg:hidden sm:mt-10">
         <h2 id="tools-title" className="sr-only">
           Career tools
         </h2>

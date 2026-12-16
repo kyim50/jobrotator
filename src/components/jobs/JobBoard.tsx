@@ -1,5 +1,7 @@
 "use client";
 
+import { FileText, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, ViewTransition } from "react";
 import { Sheet } from "@/components/ui/dialog";
 import { jobs, type Job } from "@/data/jobs";
@@ -44,6 +46,26 @@ export function JobBoard() {
   return (
     <>
       <JobFilters query={query} update={update} savedCount={saved.size} resultCount={results.length} />
+
+      {/* Phones and tablets: the career tools stay one tap away above the results. */}
+      <div className="mt-3 grid grid-cols-2 gap-2 lg:hidden">
+        <Link
+          href={href({ tool: "quiz" })}
+          scroll={false}
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[13px] font-medium transition-colors hover:bg-tint"
+        >
+          <Sparkles aria-hidden className="size-4 text-accent-deep" />
+          Work style quiz
+        </Link>
+        <Link
+          href={href({ tool: "cv" })}
+          scroll={false}
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[13px] font-medium transition-colors hover:bg-tint"
+        >
+          <FileText aria-hidden className="size-4 text-accent-deep" />
+          CV builder
+        </Link>
+      </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm font-medium text-ink-soft">

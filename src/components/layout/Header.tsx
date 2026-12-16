@@ -114,6 +114,23 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            {[
+              { href: "/jobs?tool=quiz", label: "Work style quiz" },
+              { href: "/jobs?tool=cv", label: "CV builder" },
+            ].map((tool) => (
+              <li key={tool.href} className="border-b border-line">
+                <Link
+                  href={tool.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
+                >
+                  {tool.label}
+                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-[11px] font-medium text-ink">
+                    Tool
+                  </span>
+                </Link>
+              </li>
+            ))}
             <li className="border-b border-line">
               <Link
                 href="/jobs?saved=1"

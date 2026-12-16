@@ -137,7 +137,7 @@ export function HowItWorks() {
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "relative rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 sm:px-6",
+                  "relative rounded-full px-6 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 sm:px-8",
                   i === active ? "text-paper" : "text-ink-soft hover:text-ink",
                 )}
               >

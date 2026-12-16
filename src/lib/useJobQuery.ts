@@ -16,7 +16,8 @@ export type JobQuery = {
   id: string | null;
 };
 
-type Patch = Partial<Record<keyof JobQuery, string | boolean | null>>;
+// "tool" opens a career tool on the board; it is not a filter, so it is not in JobQuery.
+type Patch = Partial<Record<keyof JobQuery | "tool", string | boolean | null>>;
 
 function oneOf(value: string | null, allowed: readonly string[]) {
   return value && allowed.includes(value) ? value : "";
