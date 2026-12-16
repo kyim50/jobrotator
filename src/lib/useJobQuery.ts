@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CATEGORIES, JOB_TYPES, LOCATIONS, annualSalary, type Job } from "@/data/jobs";
+import { matchesQuery, queryWords } from "@/lib/search";
 
 export type SortKey = "newest" | "salary";
 
@@ -69,19 +70,14 @@ export function useJobQuery() {
 }
 
 export function filterJobs(all: Job[], query: JobQuery, saved: Set<string>) {
-  const words = query.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = queryWords(query.q);
   const result = all.filter((job) => {
     if (query.category && job.category !== query.category) return false;
     if (query.location && job.location !== query.location) return false;
     if (query.type && job.type !== query.type) return false;
     if (query.remote && job.workplace !== "Remote") return false;
     if (query.saved && !saved.has(job.id)) return false;
-    if (words.length) {
-      const haystack = [job.title, job.company, job.category, job.summary, ...job.requirements]
-        .join(" ")
-        .toLowerCase();
-      if (!words.every((w) => haystack.includes(w))) return false;
-    }
+    if (!matchesQuery(job, words)) return false;
     return true;
   });
   return result.sort((a, b) =>
