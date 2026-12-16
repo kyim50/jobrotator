@@ -6,11 +6,10 @@ export function Eyebrow({ children, tone = "light" }: { children: ReactNode; ton
   return (
     <p
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-medium",
+        "inline-flex items-center rounded-full border px-3 py-1 text-[12px] font-medium",
         tone === "dark" ? "border-white/40 text-white" : "border-line-strong text-ink",
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-accent" />
       {children}
     </p>
   );
