@@ -116,6 +116,13 @@
       --orbit-angle: 360deg;
     }
   }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(-4px);
+    }
+  }
   @keyframes fade-swap {
     from {
       opacity: 0;

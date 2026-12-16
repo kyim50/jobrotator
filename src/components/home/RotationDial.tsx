@@ -47,14 +47,16 @@ function portraitStyle(i: number, angle: number) {
   const base = i * STEP;
   // How far this person is from 12 o'clock, in degrees (0 = right under the pointer).
   const off = Math.abs(((base + angle + 540) % 360) - 180);
-  const t = Math.max(0, 1 - off / (STEP * 0.85)); // 1 at the top, fading to 0 a slot away
-  const eased = t * t * (3 - 2 * t);
+  // 1 right under the pointer, easing to 0 a little over a slot away. A cosine
+  // curve has no corners, so the warm-up and cool-down feel continuous.
+  const t = Math.max(0, 1 - off / (STEP * 1.25));
+  const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
   return {
     slot: `translate(-50%, -50%) rotate(${base + angle}deg) translateY(-${RADIUS}px) rotate(${-(base + angle)}deg)`,
     face: {
       transform: `scale(${1 + 0.3 * eased})`,
       filter: `grayscale(${1 - eased}) brightness(${0.62 + 0.38 * eased})`,
-      boxShadow: `0 0 0 3px #111111, 0 0 0 ${3 + 2 * eased}px rgba(233,180,60,${eased})`,
+      boxShadow: `0 0 0 3px #111111, 0 0 0 5px rgba(233,180,60,${eased.toFixed(3)})`,
     },
   };
 }
@@ -272,19 +274,7 @@ export function RotationDial() {
           className="pointer-events-none absolute grid place-items-center rounded-full bg-white/[0.035] text-center"
           style={{ inset: SIZE / 2 - RADIUS + 50 }}
         >
-          <div key={job.id} className="w-[190px] animate-[fade-swap_0.6s_cubic-bezier(0.22,1,0.36,1)_both]" aria-live="polite">
-            <p className="text-[11px] font-medium tracking-[0.08em] text-accent uppercase">{job.category}</p>
-            <p className="mt-2 line-clamp-2 font-display text-[1.3rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
-              {shortTitle(job.title)}
-            </p>
-            <p className="mt-2 truncate text-[12px] text-white/65">{job.company}</p>
-            <p className="mt-2 text-[13px] font-medium">
-              {job.salary ? formatSalary(job.salary) : "Pay discussed at interview"}
-            </p>
-            <p className="mt-0.5 truncate text-[11px] text-white/50">
-              {job.location} · {job.type}
-            </p>
-          </div>
+          <CentreText job={job} />
         </div>
       </div>
 
@@ -318,6 +308,49 @@ export function RotationDial() {
           </Link>
         </div>
       </div>
+    </div>
+  );
+}
+
+function RoleText({ job, className }: { job: Job; className?: string }) {
+  return (
+    <div className={`w-[190px] ${className ?? ""}`}>
+      <p className="text-[11px] font-medium tracking-[0.08em] text-accent uppercase">{job.category}</p>
+      <p className="mt-2 line-clamp-2 font-display text-[1.3rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
+        {shortTitle(job.title)}
+      </p>
+      <p className="mt-2 truncate text-[12px] text-white/65">{job.company}</p>
+      <p className="mt-2 text-[13px] font-medium">
+        {job.salary ? formatSalary(job.salary) : "Pay discussed at interview"}
+      </p>
+      <p className="mt-0.5 truncate text-[11px] text-white/50">
+        {job.location} · {job.type}
+      </p>
+    </div>
+  );
+}
+
+/** Crossfades the centre: the outgoing role fades out while the new one fades in, stacked in one cell. */
+function CentreText({ job }: { job: Job }) {
+  const [view, setView] = useState<{ current: Job; leaving: Job | null }>({ current: job, leaving: null });
+  if (job.id !== view.current.id) setView({ current: job, leaving: view.current });
+  return (
+    <div className="grid place-items-center [&>*]:col-start-1 [&>*]:row-start-1" aria-live="polite">
+      {view.leaving && (
+        <div
+          key={`out-${view.leaving.id}`}
+          aria-hidden
+          className="animate-[fade-out_0.7s_ease-in-out_both]"
+          onAnimationEnd={(e) => e.target === e.currentTarget && setView((v) => ({ ...v, leaving: null }))}
+        >
+          <RoleText job={view.leaving} />
+        </div>
+      )}
+      <RoleText
+        key={view.current.id}
+        job={view.current}
+        className={view.leaving ? "animate-[fade-swap_0.9s_cubic-bezier(0.22,1,0.36,1)_0.15s_both]" : undefined}
+      />
     </div>
   );
 }
