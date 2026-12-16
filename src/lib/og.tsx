@@ -32,12 +32,6 @@ export async function loadOgFonts() {
   ];
 }
 
-/** A local photo as a data URL, so the renderer needs no network. */
-export async function photo(file: string) {
-  const data = await readFile(join(process.cwd(), "src/assets", file));
-  return `data:image/jpeg;base64,${data.toString("base64")}`;
-}
-
 function Mark({ size, color = INK }: { size: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
@@ -46,30 +40,6 @@ function Mark({ size, color = INK }: { size: number; color?: string }) {
         <path d="M25.4 19.42A10 10 0 0 1 6.6 19.42" />
       </g>
     </svg>
-  );
-}
-
-export function Chip({ title, company, faded }: { title: string; company: string; faded?: boolean }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        padding: "8px 20px 8px 8px",
-        borderRadius: 999,
-        background: faded ? "rgba(255,255,255,0.72)" : "rgba(255,255,255,0.95)",
-        boxShadow: "0 10px 30px -12px rgba(0,0,0,0.35)",
-      }}
-    >
-      <div style={{ display: "flex", width: 40, height: 40, borderRadius: 40, background: INK, alignItems: "center", justifyContent: "center" }}>
-        <Mark size={20} color="#ffffff" />
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 19, fontWeight: 600, color: INK, letterSpacing: -0.3 }}>{title}</div>
-        <div style={{ fontSize: 15, color: SOFT }}>{company}</div>
-      </div>
-    </div>
   );
 }
 
