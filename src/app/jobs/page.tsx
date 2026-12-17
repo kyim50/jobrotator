@@ -47,51 +47,35 @@ export default function JobsPage() {
           aria-hidden
           className="dot-field inset-x-0 top-0 -z-10 h-80 [mask-image:radial-gradient(ellipse_60%_80%_at_70%_0%,#000_10%,transparent_75%)]"
         />
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end lg:gap-12">
           <div>
             <Eyebrow>Job board</Eyebrow>
-            <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.045em]">
+            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.045em]">
               Find your next role.
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
               Search roles, save the ones you like and apply in a few minutes.
             </p>
-            <p className="mt-3 flex items-center gap-1.5 text-[14px] text-mute sm:hidden">
-              <Info aria-hidden className="size-3.5" />
-              Sample listings, for demonstration.
-            </p>
-          </div>
-          <div className="hidden flex-col gap-3 sm:flex sm:flex-row sm:items-center lg:flex-col lg:items-end">
-            <AdvertiseButton />
-            <p className="inline-flex items-start gap-2 self-start rounded-2xl bg-surface px-4 py-3 text-sm text-ink-soft lg:max-w-xs lg:self-auto">
-              <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-fg" />
-              <span>
-                <strong className="font-semibold text-fg">
-                  Sample listings.
-                </strong>{" "}
-                These roles and companies are examples for demonstration.
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-mute">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1">
+                <Info aria-hidden className="size-3.5" />
+                Sample listings for demonstration
+              </span>
+              <span className="hidden items-center gap-1 sm:inline-flex">
+                Hiring?
+                <AdvertiseButton variant="link" label="Advertise a role" />
               </span>
             </p>
           </div>
+          <Suspense fallback={null}>
+            <CareerTools />
+          </Suspense>
         </div>
 
-        {/* On phones and tablets the listings come first and the tools follow them. */}
-        <div className="flex flex-col">
-          <div className="max-lg:order-last max-lg:mt-6">
-            <Suspense
-              fallback={
-                <div className="mt-10 h-24 skeleton rounded-[1.5rem]" />
-              }
-            >
-              <CareerTools />
-            </Suspense>
-          </div>
-
-          <div className="mt-6 sm:mt-10">
-            <Suspense fallback={<BoardSkeleton />}>
-              <JobBoard />
-            </Suspense>
-          </div>
+        <div className="mt-8 sm:mt-10">
+          <Suspense fallback={<BoardSkeleton />}>
+            <JobBoard />
+          </Suspense>
         </div>
       </Container>
     </PageTransition>

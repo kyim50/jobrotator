@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { LOCATIONS } from "@/data/jobs";
@@ -54,6 +54,15 @@ export function Footer() {
               Whether you are looking for work or looking for people, we are here to make the
               connection.
             </p>
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              <Button href="/join">
+                Create your profile
+                <ArrowUpRight aria-hidden className="size-4" />
+              </Button>
+              <Button href="/register" variant="outline">
+                Post an opening
+              </Button>
+            </div>
           </div>
 
           {/* Link columns */}
@@ -95,38 +104,16 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Brand band: the mark, the promise and a way in for each audience. */}
-        <div className="on-ink relative mx-3 mt-10 overflow-hidden rounded-[1.5rem] bg-ink px-6 py-6 text-paper sm:mx-4 sm:mt-12 sm:px-8">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full border-[18px] border-white/[0.06]"
-          />
-          <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-4">
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10">
-                <LogoMark spin className="size-8 text-accent" />
-              </span>
-              <div>
-                <p className="font-display text-[clamp(1.35rem,2.4vw,1.85rem)] leading-tight font-medium tracking-[-0.035em]">
-                  Multiple talents. Multiple opportunities.
-                </p>
-                <p className="mt-0.5 text-[15px] text-white/75">Connecting talent with opportunity, one rotation at a time.</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button href="/join" variant="light" size="sm">
-                Create your profile
-              </Button>
-              <Button href="/hire" variant="outline-light" size="sm">
-                Post an opening
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        <div className="mx-6 mt-2 flex flex-col gap-3 py-5 text-[14px] text-ink-soft sm:mx-10 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; 2026 Job Rotator. All rights reserved.</p>
+        <div className="mx-6 mt-10 flex flex-col gap-4 border-t border-line-strong/70 py-6 text-[14px] text-ink-soft sm:mx-10 lg:flex-row lg:items-center lg:justify-between">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="inline-flex items-center gap-2 font-display text-[15px] font-medium tracking-[-0.02em] text-ink">
+              <LogoMark className="size-5" />
+              Job Rotator
+            </span>
+            <span className="text-mute">Multiple talents. Multiple opportunities.</span>
+          </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p>&copy; 2026 Job Rotator</p>
             <p>Designed and developed by Kimani McLeish</p>
             <a
               href="#main"
@@ -137,7 +124,6 @@ export function Footer() {
             </a>
           </div>
         </div>
-
       </div>
     </footer>
   );

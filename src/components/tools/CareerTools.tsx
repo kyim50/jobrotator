@@ -11,21 +11,23 @@ const CvBuilder = dynamic(() => import("./CvBuilder").then((m) => m.CvBuilder), 
 
 type ToolId = "quiz" | "cv";
 
-const TOOLS: { id: ToolId; icon: LucideIcon; title: string; body: string; meta: string; sheetTitle: string }[] = [
+const TOOLS: { id: ToolId; icon: LucideIcon; title: string; prompt: string; body: string; meta: string; sheetTitle: string }[] = [
   {
     id: "quiz",
     icon: Sparkles,
-    title: "Work style quiz",
+    title: "Take the work style quiz",
+    prompt: "Not sure what fits you?",
     body: "Six quick questions to find the kind of work, schedule and location that suit you.",
-    meta: "About 2 minutes",
+    meta: "2 min",
     sheetTitle: "Work style quiz",
   },
   {
     id: "cv",
     icon: FileText,
-    title: "CV builder",
+    title: "Build your CV",
+    prompt: "Need a CV to apply?",
     body: "Write a clean, one-page CV with a live preview, save it as a PDF, then use it to apply.",
-    meta: "Saves as you type",
+    meta: "Free",
     sheetTitle: "CV builder",
   },
 ];
@@ -48,42 +50,27 @@ export function CareerTools() {
 
   return (
     <>
-      <section aria-labelledby="tools-title" className="mt-6 max-lg:hidden sm:mt-10">
-        <h2 id="tools-title" className="sr-only">
-          Career tools
-        </h2>
-        <ul className="grid grid-cols-2 gap-2 sm:gap-3">
-          {TOOLS.map((t) => (
-            <li key={t.id}>
-              <button
-                type="button"
-                onClick={() => setTool(t.id)}
-                aria-haspopup="dialog"
-                data-spotlight
-                className="group flex h-full w-full flex-col items-start gap-3 rounded-[1.25rem] bg-surface p-3.5 text-left transition-colors hover:bg-tint sm:flex-row sm:items-center sm:gap-4 sm:rounded-[1.5rem] sm:p-5"
-              >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-accent sm:size-14 sm:rounded-2xl">
-                  <t.icon aria-hidden className="size-5 sm:size-6" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-display text-base font-medium tracking-[-0.03em] sm:text-lg">{t.title}</span>
-                    <span className="hidden rounded-full border border-line-strong px-2 py-0.5 text-[12px] text-ink-soft sm:inline">{t.meta}</span>
-                  </span>
-                  <span className="mt-0.5 block text-[13px] text-ink-soft sm:hidden">{t.meta}</span>
-                  <span className="mt-1 hidden text-[14px] leading-relaxed text-ink-soft sm:block">{t.body}</span>
-                </span>
-                <span
-                  aria-hidden
-                  className="hidden size-9 shrink-0 place-items-center rounded-full border border-ink/25 transition-[background-color,color,transform] duration-300 group-hover:rotate-45 group-hover:bg-ink group-hover:text-paper sm:grid"
-                >
-                  <ArrowUpRight className="size-4" />
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <nav aria-label="Career tools" className="hidden flex-col gap-2 lg:flex">
+        {TOOLS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTool(t.id)}
+            aria-haspopup="dialog"
+            className="group flex w-full items-center gap-3.5 rounded-2xl border border-line bg-paper p-3 pr-4 text-left transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_34px_-26px_rgb(27_58_154/0.6)]"
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-accent">
+              <t.icon aria-hidden className="size-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] text-mute">{t.prompt}</span>
+              <span className="block font-medium text-fg">{t.title}</span>
+            </span>
+            <span className="text-[13px] text-mute">{t.meta}</span>
+            <ArrowUpRight aria-hidden className="size-4 text-ink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+        ))}
+      </nav>
 
       <Sheet
         open={Boolean(active)}

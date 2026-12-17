@@ -10,37 +10,33 @@ const COUNTS = Object.fromEntries(
 ) as Record<Category, number>;
 
 /**
- * One tap into a field: a row of icon tiles, one per field, that filters the
- * board. Tapping the active field again shows every role.
+ * Field chips: one tap filters the board to a field, tapping it again shows
+ * every role. Replaces a separate category dropdown.
  */
 export function NicheStrip({
   active,
   onPick,
+  className,
 }: {
   active: string;
   onPick: (category: string | null) => void;
+  className?: string;
 }) {
   return (
-    <nav aria-label="Browse by field" className="-mx-5 mb-5 sm:mx-0">
-      <ul className="flex snap-x gap-2 overflow-x-auto px-5 pt-1 pb-2 [scrollbar-width:none] sm:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
-        <li className="snap-start">
-          <Niche label="All fields" count={jobs.length} pressed={!active} onClick={() => onPick(null)}>
-            <LayoutGrid aria-hidden className="size-5" />
-          </Niche>
-        </li>
-        {CATEGORIES.map((c) => (
-          <li key={c} className="snap-start">
-            <Niche label={c} count={COUNTS[c]} pressed={active === c} onClick={() => onPick(active === c ? null : c)}>
-              <CategoryIcon category={c} className="size-5" />
-            </Niche>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div role="group" aria-label="Filter by field" className={cn("flex gap-1.5", className)}>
+      <Chip label="All" count={jobs.length} pressed={!active} onClick={() => onPick(null)}>
+        <LayoutGrid aria-hidden className="size-4" />
+      </Chip>
+      {CATEGORIES.map((c) => (
+        <Chip key={c} label={c} count={COUNTS[c]} pressed={active === c} onClick={() => onPick(active === c ? null : c)}>
+          <CategoryIcon category={c} className="size-4" />
+        </Chip>
+      ))}
+    </div>
   );
 }
 
-function Niche({
+function Chip({
   label,
   count,
   pressed,
@@ -59,24 +55,13 @@ function Niche({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "group flex h-full w-[6.75rem] flex-col items-start gap-3 rounded-2xl border p-3.5 text-left transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 lg:w-full",
-        pressed ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-line-strong",
+        "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border pr-4 pl-3 text-[14px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200",
+        pressed ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-ink hover:text-ink",
       )}
     >
-      <span
-        className={cn(
-          "grid size-10 place-items-center rounded-xl transition-colors",
-          pressed ? "bg-white/15 text-paper" : "bg-surface text-ink group-hover:bg-tint",
-        )}
-      >
-        {children}
-      </span>
-      <span className="flex flex-col">
-        <span className="text-[14px] leading-tight font-medium">{label}</span>
-        <span className={cn("mt-0.5 text-[13px]", pressed ? "text-white/75" : "text-mute")}>
-          {count} {count === 1 ? "role" : "roles"}
-        </span>
-      </span>
+      <span className={pressed ? "text-accent" : "text-ink"}>{children}</span>
+      {label}
+      <span className="sr-only">, {count} {count === 1 ? "role" : "roles"}</span>
     </button>
   );
 }

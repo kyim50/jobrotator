@@ -59,54 +59,53 @@ export function AuthLayout({
           <p className="mt-3 max-w-sm text-white/75">{panelBody}</p>
         </div>
 
-        {/* The collage: three slowly drifting columns of the people the platform serves. */}
-        <div className="relative min-h-[24rem] flex-1">
-          <div className="absolute inset-x-6 top-0 grid grid-cols-3 gap-3 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]">
-            {COLUMNS.map((col, c) => (
-              <div
-                key={c}
-                className="flex flex-col gap-3 animate-drift"
-                style={{ marginTop: `${[2.5, 0, 4][c]}rem`, animationDelay: `${-c * 2.2}s` }}
+        {/* The collage: a tidy bento of the people the platform serves. */}
+        <div className="grid min-h-[20rem] flex-1 grid-cols-3 gap-3 px-6">
+          {COLUMNS.map((col, c) => (
+            <div key={c} className="flex min-h-0 flex-col gap-3">
+              {col.map((t, i) => (
+                <figure
+                  key={t.tag}
+                  className={`group relative min-h-0 overflow-hidden rounded-[1.25rem] ${
+                    (c === 1 ? i === 0 : i === 1) ? "flex-[1.35]" : "flex-1"
+                  }`}
+                >
+                  <Image
+                    src={t.src}
+                    alt={t.alt}
+                    placeholder="blur"
+                    sizes="220px"
+                    className="absolute inset-0 size-full object-cover object-[50%_30%] transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
+                  <figcaption className="absolute bottom-2.5 left-3 text-[13px] font-medium text-white">
+                    {t.tag}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div aria-hidden className="m-6 mt-4 flex items-center gap-4 rounded-[1.25rem] bg-white/10 p-4 ring-1 ring-white/15">
+          <div className="flex -space-x-2">
+            {[1, 2, 3, 4].map((n) => (
+              <span
+                key={n}
+                className={
+                  n === 1
+                    ? "z-10 grid size-9 place-items-center rounded-full bg-accent text-[14px] font-semibold text-fg ring-2 ring-ink"
+                    : "grid size-9 place-items-center rounded-full bg-white/15 text-[14px] text-white/80 ring-2 ring-ink"
+                }
               >
-                {col.map((t) => (
-                  <figure key={t.tag} className="relative overflow-hidden rounded-[1.25rem] ring-1 ring-white/15">
-                    <Image
-                      src={t.src}
-                      alt={t.alt}
-                      placeholder="blur"
-                      sizes="200px"
-                      className="aspect-[3/4] w-full object-cover"
-                    />
-                    <figcaption className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2.5 py-0.5 text-[12px] font-medium text-fg backdrop-blur">
-                      {t.tag}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+                {n}
+              </span>
             ))}
           </div>
-
-          <div aria-hidden className="absolute inset-x-8 bottom-8 rounded-[1.25rem] bg-white/95 p-4 text-fg shadow-[0_24px_60px_-20px_rgb(0_0_0/0.5)] backdrop-blur">
-            <div className="flex items-center justify-between gap-3 text-[14px]">
-              <span className="font-medium">Line Cook (vacation cover)</span>
-              <span className="rounded-full bg-accent px-2.5 py-0.5 font-medium">Your turn</span>
-            </div>
-            <div className="mt-3 flex items-center gap-2">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <span
-                  key={n}
-                  className={
-                    n === 1
-                      ? "grid size-8 place-items-center rounded-full bg-ink text-[13px] font-semibold text-paper"
-                      : "grid size-8 place-items-center rounded-full border border-line-strong text-[13px] text-ink-soft"
-                  }
-                >
-                  {n}
-                </span>
-              ))}
-              <span className="ml-1 text-[14px] text-ink-soft">in line, offered in order</span>
-            </div>
-          </div>
+          <p className="min-w-0 text-[15px] leading-snug">
+            <span className="block font-medium">Offered in order, never by favourites</span>
+            <span className="block text-white/70">Number 1 says yes or passes, then it moves to 2.</span>
+          </p>
         </div>
       </aside>
     </div>

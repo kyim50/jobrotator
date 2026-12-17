@@ -16,7 +16,7 @@ export function AdvertiseButton({
   label = "Advertise a role",
   size = "md",
 }: {
-  variant?: "primary" | "outline";
+  variant?: "primary" | "outline" | "link";
   size?: "sm" | "md";
   className?: string;
   label?: string;
@@ -24,10 +24,21 @@ export function AdvertiseButton({
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant={variant} size={size} onClick={() => setOpen(true)} aria-haspopup="dialog" className={className}>
-        <Megaphone aria-hidden className="size-4" />
-        {label}
-      </Button>
+      {variant === "link" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          className={`font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink ${className ?? ""}`}
+        >
+          {label}
+        </button>
+      ) : (
+        <Button variant={variant} size={size} onClick={() => setOpen(true)} aria-haspopup="dialog" className={className}>
+          <Megaphone aria-hidden className="size-4" />
+          {label}
+        </Button>
+      )}
       {open && <AdvertiseModal open={open} onClose={() => setOpen(false)} />}
     </>
   );

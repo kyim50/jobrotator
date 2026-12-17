@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Sparkles } from "lucide-react";
+import { Bookmark, FileText, Sparkles, Wifi } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, ViewTransition } from "react";
 import { Sheet } from "@/components/ui/dialog";
@@ -11,9 +11,9 @@ import { filterJobs, useJobQuery } from "@/lib/useJobQuery";
 import { ApplyModal } from "./ApplyModal";
 import { EmptyState } from "./EmptyState";
 import { JobDetail } from "./JobDetail";
-import { JobFilters } from "./JobFilters";
+import { JobFilters, SmallToggle } from "./JobFilters";
+import { Select } from "@/components/ui/fields";
 import { JobList } from "./JobList";
-import { NicheStrip } from "./NicheStrip";
 
 export function JobBoard() {
   const { query, href, update, clearFilters, hasFilters } = useJobQuery();
@@ -50,7 +50,6 @@ export function JobBoard() {
 
   return (
     <>
-      <NicheStrip active={query.category} onPick={(category) => update({ category, id: null })} />
       <JobFilters query={query} update={update} savedCount={saved.size} resultCount={results.length} />
 
       {/* Phones and tablets: the career tools stay one tap away above the results. */}
@@ -78,15 +77,38 @@ export function JobBoard() {
           {results.length} {results.length === 1 ? "role" : "roles"}
           {query.saved ? " saved" : " found"}
         </p>
-        {hasFilters && (
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="text-sm font-medium text-fg underline underline-offset-4"
-          >
-            Clear filters
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mr-2 text-sm font-medium text-fg underline underline-offset-4"
+            >
+              Clear filters
+            </button>
+          )}
+          <div className="hidden items-center gap-1.5 lg:flex">
+            <SmallToggle pressed={query.remote} onClick={() => update({ remote: !query.remote })} label="Remote only">
+              <Wifi aria-hidden className="size-4" />
+            </SmallToggle>
+            <SmallToggle pressed={query.saved} onClick={() => update({ saved: !query.saved })} label={`Saved ${saved.size}`}>
+              <Bookmark aria-hidden className={query.saved ? "size-4 fill-current" : "size-4"} />
+            </SmallToggle>
+            <div className="w-40">
+              <Select
+                label="Sort by"
+                hideLabel
+                value={query.sort}
+                onChange={(e) => update({ sort: e.target.value })}
+                options={[
+                  { value: "newest", label: "Newest first" },
+                  { value: "salary", label: "Highest pay" },
+                ]}
+                className="h-10! rounded-full! text-[14px]"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       {results.length === 0 ? (
