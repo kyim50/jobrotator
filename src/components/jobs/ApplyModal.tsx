@@ -77,7 +77,7 @@ function ApplyForm({ job, onDone }: { job: Job; onDone: () => void }) {
                 <label
                   key={value}
                   className={cn(
-                    "cursor-pointer rounded-full px-3 py-2 text-center text-[13px] font-medium transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
+                    "cursor-pointer rounded-full px-3 py-2 text-center text-[14px] font-medium transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
                     source === value ? "bg-ink text-paper" : "text-ink-soft hover:text-ink",
                   )}
                 >

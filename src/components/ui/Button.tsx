@@ -10,8 +10,8 @@ const base =
 
 const sizes: Record<Size, string> = {
   sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-[15px]",
-  lg: "h-12 px-6 text-[15px]",
+  md: "h-11 px-5 text-base",
+  lg: "h-12 px-6 text-base",
 };
 
 const variants: Record<Variant, string> = {

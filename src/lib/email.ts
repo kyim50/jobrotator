@@ -26,12 +26,12 @@ function render({ subject, fields }: Notification) {
     .filter(([, v]) => v !== undefined && v !== "")
     .map(
       ([k, v]) =>
-        `<tr><td style="padding:8px 16px 8px 0;color:#6b6b6b;vertical-align:top;white-space:nowrap">${escape(k)}</td><td style="padding:8px 0;color:#111;white-space:pre-wrap">${escape(String(v))}</td></tr>`,
+        `<tr><td style="padding:8px 16px 8px 0;color:#6b6b6b;vertical-align:top;white-space:nowrap">${escape(k)}</td><td style="padding:8px 0;color:#1b3a9a;white-space:pre-wrap">${escape(String(v))}</td></tr>`,
     )
     .join("");
   const html = `<div style="font-family:Inter,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px">
   <p style="margin:0 0 4px;font-size:13px;color:#8a5a00;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Job Rotator website</p>
-  <h1 style="margin:0 0 20px;font-size:22px;color:#111">${escape(subject)}</h1>
+  <h1 style="margin:0 0 20px;font-size:22px;color:#1b3a9a">${escape(subject)}</h1>
   <table style="border-collapse:collapse;font-size:15px;line-height:1.5">${rows}</table>
 </div>`;
   const text = fields

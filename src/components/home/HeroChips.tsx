@@ -37,8 +37,8 @@ function ChipContent({ job }: { job: Job }) {
         <CategoryIcon category={job.category} className="size-3.5" />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-[13px] leading-tight font-semibold text-ink">{chipTitle(job.title)}</span>
-        <span className="block truncate text-[11px] leading-tight text-ink-soft">{job.company}</span>
+        <span className="block truncate text-[14px] leading-tight font-semibold text-ink">{chipTitle(job.title)}</span>
+        <span className="block truncate text-[12px] leading-tight text-ink-soft">{job.company}</span>
       </span>
     </span>
   );
@@ -133,7 +133,7 @@ export function HeroChips() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-pressed={paused}
-        className="inline-flex items-center gap-1.5 self-end rounded-full bg-black/25 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/40"
+        className="inline-flex items-center gap-1.5 self-end rounded-full bg-black/25 px-3 py-1.5 text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/40"
       >
         {paused ? <Play aria-hidden className="size-3" /> : <Pause aria-hidden className="size-3" />}
         {paused ? "Play roles" : "Pause roles"}

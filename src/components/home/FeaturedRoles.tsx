@@ -54,7 +54,7 @@ export function FeaturedRoles() {
                     className={`-z-10 object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${PHOTOS[job.id].position}`}
                   />
                   <div className="flex items-center justify-between gap-3 p-3">
-                    <span className="rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium backdrop-blur-md">{job.type}</span>
+                    <span className="rounded-full bg-white/90 px-3 py-1 text-[13px] font-medium backdrop-blur-md">{job.type}</span>
                     <span className="grid size-9 place-items-center rounded-full bg-white/90 backdrop-blur-md">
                       <CategoryIcon category={job.category} className="size-4" />
                     </span>
@@ -68,7 +68,7 @@ export function FeaturedRoles() {
                 </ViewTransition>
                 <p className="mt-1 mb-5 text-sm text-ink-soft">{job.company}</p>
                 <div className="mt-auto flex items-end justify-between gap-3 border-t border-line-strong/60 pt-4">
-                  <p className="text-[13px] leading-relaxed text-ink-soft">
+                  <p className="text-[14px] leading-relaxed text-ink-soft">
                     <span className="inline-flex items-center gap-1">
                       <MapPin aria-hidden className="size-3.5" />
                       {job.location}

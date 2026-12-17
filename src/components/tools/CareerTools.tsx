@@ -68,10 +68,10 @@ export function CareerTools() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="font-display text-base font-medium tracking-[-0.03em] sm:text-lg">{t.title}</span>
-                    <span className="hidden rounded-full border border-line-strong px-2 py-0.5 text-[11px] text-ink-soft sm:inline">{t.meta}</span>
+                    <span className="hidden rounded-full border border-line-strong px-2 py-0.5 text-[12px] text-ink-soft sm:inline">{t.meta}</span>
                   </span>
-                  <span className="mt-0.5 block text-[12px] text-ink-soft sm:hidden">{t.meta}</span>
-                  <span className="mt-1 hidden text-[13px] leading-relaxed text-ink-soft sm:block">{t.body}</span>
+                  <span className="mt-0.5 block text-[13px] text-ink-soft sm:hidden">{t.meta}</span>
+                  <span className="mt-1 hidden text-[14px] leading-relaxed text-ink-soft sm:block">{t.body}</span>
                 </span>
                 <span
                   aria-hidden

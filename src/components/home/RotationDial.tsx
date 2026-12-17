@@ -56,7 +56,7 @@ function portraitStyle(i: number, angle: number) {
     face: {
       transform: `scale(${1 + 0.3 * eased})`,
       filter: `grayscale(${1 - eased}) brightness(${0.62 + 0.38 * eased})`,
-      boxShadow: `0 0 0 3px #111111, 0 0 0 5px rgba(233,180,60,${eased.toFixed(3)})`,
+      boxShadow: `0 0 0 3px #1b3a9a, 0 0 0 5px rgba(233,180,60,${eased.toFixed(3)})`,
     },
   };
 }
@@ -203,14 +203,14 @@ export function RotationDial() {
       onPointerLeave={() => setHovered(false)}
     >
       <div className="flex w-full items-center justify-between gap-3">
-        <p className="inline-flex items-center rounded-full border border-white/25 px-3 py-1 text-[12px] font-medium text-white/85">
+        <p className="inline-flex items-center rounded-full border border-white/25 px-3 py-1 text-[13px] font-medium text-white/85">
           People on rotation
         </p>
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-white/20"
+          className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-white/20"
         >
           {paused ? <Play aria-hidden className="size-3" /> : <Pause aria-hidden className="size-3" />}
           {paused ? "Play" : "Pause"}
@@ -279,7 +279,7 @@ export function RotationDial() {
       </div>
 
       <div className="flex w-full items-center justify-between gap-3">
-        <p className="text-[13px] text-white/60 tabular-nums">
+        <p className="text-[14px] text-white/60 tabular-nums">
           <span className="text-white">{String(active + 1).padStart(2, "0")}</span> / {String(N).padStart(2, "0")}
         </p>
         <div className="flex items-center gap-1.5">
@@ -301,7 +301,7 @@ export function RotationDial() {
           </button>
           <Link
             href={`/jobs?id=${job.id}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-paper px-4 text-[13px] font-medium text-ink transition-colors hover:bg-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-paper px-4 text-[14px] font-medium text-ink transition-colors hover:bg-white"
           >
             View role
             <ArrowUpRight aria-hidden className="size-3.5" />
@@ -315,15 +315,15 @@ export function RotationDial() {
 function RoleText({ job, className }: { job: Job; className?: string }) {
   return (
     <div className={`w-[190px] ${className ?? ""}`}>
-      <p className="text-[11px] font-medium tracking-[0.08em] text-accent uppercase">{job.category}</p>
+      <p className="text-[12px] font-medium tracking-[0.08em] text-accent uppercase">{job.category}</p>
       <p className="mt-2 line-clamp-2 font-display text-[1.3rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
         {shortTitle(job.title)}
       </p>
-      <p className="mt-2 truncate text-[12px] text-white/65">{job.company}</p>
-      <p className="mt-2 text-[13px] font-medium">
+      <p className="mt-2 truncate text-[13px] text-white/65">{job.company}</p>
+      <p className="mt-2 text-[14px] font-medium">
         {job.salary ? formatSalary(job.salary) : "Pay discussed at interview"}
       </p>
-      <p className="mt-0.5 truncate text-[11px] text-white/50">
+      <p className="mt-0.5 truncate text-[12px] text-white/50">
         {job.location} · {job.type}
       </p>
     </div>

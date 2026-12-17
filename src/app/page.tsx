@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { CheckoutNotice } from "@/components/payments/CheckoutNotice";
 import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
+import { EveryoneWelcome } from "@/components/home/EveryoneWelcome";
 import { FeaturedRoles } from "@/components/home/FeaturedRoles";
 import { ForEmployers } from "@/components/home/ForEmployers";
 import { Hero } from "@/components/home/Hero";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <Hero />
       <HowItWorks />
       <FeaturedRoles />
+      <EveryoneWelcome />
       <ForEmployers />
       <About />
       <Contact />

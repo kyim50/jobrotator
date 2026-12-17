@@ -65,7 +65,7 @@ export function Header() {
               <span
                 key={saved.size}
                 aria-hidden
-                className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[11px] font-semibold text-ink tabular-nums"
+                className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[12px] font-semibold text-ink tabular-nums"
               >
                 {saved.size}
               </span>
@@ -125,7 +125,7 @@ export function Header() {
                   className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
                 >
                   {tool.label}
-                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-[11px] font-medium text-ink">
+                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-[12px] font-medium text-ink">
                     Tool
                   </span>
                 </Link>

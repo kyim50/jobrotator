@@ -16,7 +16,7 @@ export function Contact() {
         <SectionHeading
           id="contact-title"
           eyebrow="Contact"
-          index="05"
+          index="06"
           title="Let's talk."
           intro="Questions about a role, a partnership or our services? Send us a note and the right person will get back to you."
         />

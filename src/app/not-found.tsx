@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <Container className="flex flex-col items-center py-28 text-center sm:py-36">
       <LogoMark spin className="size-20 text-ink" />
-      <p className="mt-8 rounded-full border border-line-strong px-3 py-1 text-[12px] font-medium">404</p>
+      <p className="mt-8 rounded-full border border-line-strong px-3 py-1 text-[13px] font-medium">404</p>
       <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4rem)] leading-none font-medium tracking-[-0.045em]">
         This page rotated out.
       </h1>

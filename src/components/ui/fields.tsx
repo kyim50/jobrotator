@@ -42,7 +42,7 @@ export function Field({ id, label, error, hint, optional, tone = "light", classN
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className={cn("text-[13px]", tone === "dark" ? "text-white/65" : "text-mute")}>
+        <p id={`${id}-hint`} className={cn("text-[14px]", tone === "dark" ? "text-white/65" : "text-mute")}>
           {hint}
         </p>
       )}
@@ -50,7 +50,7 @@ export function Field({ id, label, error, hint, optional, tone = "light", classN
         <p
           id={`${id}-error`}
           className={cn(
-            "flex items-start gap-1.5 text-[13px] font-medium",
+            "flex items-start gap-1.5 text-[14px] font-medium",
             tone === "dark" ? "text-[#ffb4a8]" : "text-danger",
           )}
         >
@@ -64,7 +64,7 @@ export function Field({ id, label, error, hint, optional, tone = "light", classN
 
 function controlClass(tone: Tone, error?: string) {
   return cn(
-    "w-full rounded-xl border text-[15px] transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-4",
+    "w-full rounded-xl border text-base transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-4",
     tone === "dark"
       ? "border-white/15 bg-white/[0.06] text-paper placeholder:text-white/50 hover:border-white/35 focus-visible:border-white focus-visible:ring-white/15"
       : "border-line bg-paper text-ink placeholder:text-mute hover:border-line-strong focus-visible:border-ink focus-visible:ring-ink/10",
@@ -197,7 +197,7 @@ export function Checkbox({
         <span>{label}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} className="flex items-start gap-1.5 text-[13px] font-medium text-danger">
+        <p id={`${id}-error`} className="flex items-start gap-1.5 text-[14px] font-medium text-danger">
           <CircleAlert aria-hidden className="mt-px size-3.5 shrink-0" />
           {error}
         </p>

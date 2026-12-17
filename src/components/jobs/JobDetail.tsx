@@ -19,10 +19,11 @@ type Props = {
 
 // Categories close enough to suggest when a category has few roles of its own.
 const RELATED: Partial<Record<Category, Category[]>> = {
-  Finance: ["Admin"],
-  Admin: ["Finance", "Customer Service"],
-  "Customer Service": ["Hospitality", "Admin"],
-  Hospitality: ["Customer Service"],
+  Finance: ["Administrative"],
+  Administrative: ["Finance", "Customer Service"],
+  "Customer Service": ["Hospitality", "Administrative"],
+  Hospitality: ["Culinary", "Customer Service"],
+  Culinary: ["Hospitality"],
   Construction: [],
 };
 
@@ -103,7 +104,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
         <button
           type="button"
           onClick={copyLink}
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-[15px] font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-base font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
         >
           {copied ? <Check aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}
           <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>

@@ -14,7 +14,7 @@ export function Hero() {
       <HeroField />
       <HeroBubbles />
       <Container className="relative flex flex-col items-center text-center">
-        <p className="orbit-ring mb-7 inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[12px] font-medium text-ink-soft">
+        <p className="orbit-ring mb-7 inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-medium text-ink-soft">
           Recruitment <span aria-hidden className="text-line-strong">/</span> Placement{" "}
           <span aria-hidden className="text-line-strong">/</span> Workforce rotation
         </p>
@@ -35,7 +35,7 @@ export function Hero() {
             Opportunity.
           </span>
         </h1>
-        <p className="mt-6 max-w-md animate-rise text-[15px] leading-relaxed text-pretty text-ink-soft [animation-delay:80ms] sm:text-base">
+        <p className="mt-6 max-w-md animate-rise text-base leading-relaxed text-pretty text-ink-soft [animation-delay:80ms] sm:text-lg">
           Find work that fits your life, or find the people who will move your business forward.
         </p>
         <div className="mt-8 flex animate-rise flex-wrap justify-center gap-2.5 [animation-delay:160ms]">
@@ -49,7 +49,7 @@ export function Hero() {
           </Button>
         </div>
         <HeroSearch />
-        <p className="mt-4 animate-rise text-[13px] text-ink-soft [animation-delay:320ms]">
+        <p className="mt-4 animate-rise text-[14px] text-ink-soft [animation-delay:320ms]">
           Not sure where to start?{" "}
           <Link
             href="/jobs?tool=quiz"
@@ -79,7 +79,7 @@ function HeroSearch() {
       <label className="flex items-center gap-3 rounded-full px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
         <Search aria-hidden className="size-4 shrink-0 text-ink-soft" />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[11px] font-medium text-mute">Search</span>
+          <span className="text-[12px] font-medium text-mute">Search</span>
           <input
             name="q"
             type="search"
@@ -91,7 +91,7 @@ function HeroSearch() {
       <label className="flex items-center gap-3 rounded-full px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
         <MapPin aria-hidden className="size-4 shrink-0 text-ink-soft" />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[11px] font-medium text-mute">Location</span>
+          <span className="text-[12px] font-medium text-mute">Location</span>
           <select
             name="location"
             defaultValue=""

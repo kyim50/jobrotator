@@ -6,9 +6,10 @@
 export const CATEGORIES = [
   "Tech",
   "Finance",
+  "Culinary",
   "Hospitality",
   "Healthcare",
-  "Admin",
+  "Administrative",
   "Construction",
   "Customer Service",
 ] as const;
@@ -175,7 +176,7 @@ export const jobs: Job[] = [
     location: "Ottawa",
     workplace: "On-site",
     type: "Full-time",
-    category: "Hospitality",
+    category: "Administrative",
     salary: { min: 20, max: 23, period: "hour" },
     posted: "2026-12-13",
     summary:
@@ -199,7 +200,7 @@ export const jobs: Job[] = [
     location: "Kitchener-Waterloo",
     workplace: "On-site",
     type: "Rotational",
-    category: "Hospitality",
+    category: "Culinary",
     salary: { min: 19, max: 22, period: "hour" },
     posted: "2026-12-05",
     summary:
@@ -313,7 +314,7 @@ export const jobs: Job[] = [
     location: "Toronto",
     workplace: "Hybrid",
     type: "Full-time",
-    category: "Admin",
+    category: "Administrative",
     salary: { min: 60000, max: 70000, period: "year" },
     posted: "2026-12-09",
     summary:
@@ -336,7 +337,7 @@ export const jobs: Job[] = [
     location: "Hamilton",
     workplace: "On-site",
     type: "Full-time",
-    category: "Admin",
+    category: "Administrative",
     salary: { min: 48000, max: 54000, period: "year" },
     posted: "2026-11-21",
     summary:

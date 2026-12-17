@@ -196,7 +196,7 @@ export function HowItWorks() {
               <p key={tab.id} className="max-w-xs animate-rise font-display text-xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-2xl">
                 {tab.caption}
               </p>
-              <span className="rounded-full border border-white/50 px-3 py-1 text-[12px] font-medium whitespace-nowrap">
+              <span className="rounded-full border border-white/50 px-3 py-1 text-[13px] font-medium whitespace-nowrap">
                 {tab.label}
               </span>
             </div>

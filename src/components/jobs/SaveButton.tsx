@@ -24,7 +24,7 @@ export function SaveButton({
       aria-label={withLabel ? undefined : `Save ${title}`}
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 rounded-full border font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.94]",
-        withLabel ? "h-11 px-5 text-[15px]" : "size-10",
+        withLabel ? "h-11 px-5 text-base" : "size-10",
         saved
           ? "border-ink bg-ink text-paper"
           : "border-line bg-paper text-ink-soft hover:border-ink hover:text-ink",

@@ -32,7 +32,7 @@ export function About() {
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div className="flex flex-col justify-between gap-8">
-          <SectionHeading id="about-title" eyebrow="About Job Rotator" index="04" title="Work that moves people forward." />
+          <SectionHeading id="about-title" eyebrow="About Job Rotator" index="05" title="Work that moves people forward." />
           <div className="space-y-4 text-lg leading-relaxed text-pretty text-ink-soft">
             <p>
               Job Rotator exists to connect talent with opportunity. We work alongside candidates and
@@ -53,7 +53,7 @@ export function About() {
               sizes="(min-width: 1024px) 700px, 100vw"
               className="-z-10 object-cover object-[60%_40%]"
             />
-            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-medium backdrop-blur-md">
+            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-medium backdrop-blur-md">
               People first
             </span>
           </div>
@@ -94,7 +94,7 @@ export function About() {
             </figcaption>
           </div>
           <div>
-            <p className="text-[13px] font-medium text-ink-soft">Leadership</p>
+            <p className="text-[14px] font-medium text-ink-soft">Leadership</p>
             <p className="mt-3 font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.15] font-normal tracking-[-0.035em] text-balance">
               Job Rotator is led by Chief Executive Officer Sandra Mittoo, and every placement is
               guided by the four values above.

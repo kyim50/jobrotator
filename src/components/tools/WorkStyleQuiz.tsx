@@ -159,7 +159,7 @@ export function WorkStyleQuiz() {
                 </span>
                 <span className="min-w-0">
                   <span className="block font-medium">{o.label}</span>
-                  <span className="block text-[13px] text-ink-soft">{o.hint}</span>
+                  <span className="block text-[14px] text-ink-soft">{o.hint}</span>
                 </span>
               </button>
             );
@@ -175,7 +175,7 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-14" role="status" aria-live="polite">
       <div className="animate-rise rounded-[1.75rem] bg-ink p-7 text-paper sm:p-10">
-        <p className="inline-flex rounded-full border border-white/40 px-3 py-1 text-[12px] font-medium">Your work style</p>
+        <p className="inline-flex rounded-full border border-white/40 px-3 py-1 text-[13px] font-medium">Your work style</p>
         <h3 className="mt-5 font-display text-[clamp(1.9rem,4.5vw,2.9rem)] leading-[1.05] font-medium tracking-[-0.04em] text-balance">
           You would thrive in <span className="text-accent">{result.category}</span>, with {TYPE_BLURBS[result.type]}.
         </h3>
@@ -204,15 +204,15 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
                 <CategoryIcon category={job.category} className="size-4" />
               </span>
               <span className="mt-6 font-medium leading-snug">{job.title}</span>
-              <span className="mt-1 text-[13px] text-ink-soft">
+              <span className="mt-1 text-[14px] text-ink-soft">
                 {job.location} · {job.type}
               </span>
-              {job.salary && <span className="mt-auto pt-3 text-[13px] font-medium">{formatSalary(job.salary)}</span>}
+              {job.salary && <span className="mt-auto pt-3 text-[14px] font-medium">{formatSalary(job.salary)}</span>}
             </Link>
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-[13px] text-mute">
+      <p className="mt-6 text-[14px] text-mute">
         A light-hearted guide based on your answers, matched against our sample listings.
       </p>
     </div>

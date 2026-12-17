@@ -12,6 +12,7 @@ import { EmptyState } from "./EmptyState";
 import { JobDetail } from "./JobDetail";
 import { JobFilters } from "./JobFilters";
 import { JobList } from "./JobList";
+import { NicheStrip } from "./NicheStrip";
 
 export function JobBoard() {
   const { query, href, update, clearFilters, hasFilters } = useJobQuery();
@@ -45,6 +46,7 @@ export function JobBoard() {
 
   return (
     <>
+      <NicheStrip active={query.category} onPick={(category) => update({ category, id: null })} />
       <JobFilters query={query} update={update} savedCount={saved.size} resultCount={results.length} />
 
       {/* Phones and tablets: the career tools stay one tap away above the results. */}
@@ -52,7 +54,7 @@ export function JobBoard() {
         <Link
           href={href({ tool: "quiz" })}
           scroll={false}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[13px] font-medium transition-colors hover:bg-tint"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[14px] font-medium transition-colors hover:bg-tint"
         >
           <Sparkles aria-hidden className="size-4 text-accent-deep" />
           Work style quiz
@@ -60,7 +62,7 @@ export function JobBoard() {
         <Link
           href={href({ tool: "cv" })}
           scroll={false}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[13px] font-medium transition-colors hover:bg-tint"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[14px] font-medium transition-colors hover:bg-tint"
         >
           <FileText aria-hidden className="size-4 text-accent-deep" />
           CV builder

@@ -17,7 +17,7 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border py-1 pr-3.5 text-[12px] font-medium",
+        "inline-flex items-center gap-2 rounded-full border py-1 pr-3.5 text-[13px] font-medium",
         index ? "pl-1" : "pl-3.5",
         tone === "dark" ? "border-white/40 text-white" : "border-line-strong bg-paper text-ink",
       )}
@@ -25,7 +25,7 @@ export function Eyebrow({
       {index && (
         <span
           className={cn(
-            "rounded-full px-2 py-0.5 text-[11px] tabular-nums",
+            "rounded-full px-2 py-0.5 text-[12px] tabular-nums",
             tone === "dark" ? "bg-white text-ink" : "bg-ink text-paper",
           )}
         >
@@ -66,7 +66,7 @@ export function SectionHeading({
       >
         {title}
       </h2>
-      {intro && <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-pretty text-ink-soft sm:text-base">{intro}</p>}
+      {intro && <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-ink-soft sm:text-lg">{intro}</p>}
     </div>
   );
 }

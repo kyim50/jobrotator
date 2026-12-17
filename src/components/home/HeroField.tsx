@@ -64,7 +64,7 @@ export function HeroField() {
             r = 1.1 * (1 + GROW * e);
             alpha = 0.14 + 0.18 * e;
           }
-          ctx.fillStyle = `rgba(17,17,17,${alpha})`;
+          ctx.fillStyle = `rgba(27,58,154,${alpha})`;
           ctx.beginPath();
           ctx.arc(px, py, r, 0, Math.PI * 2);
           ctx.fill();

@@ -37,9 +37,9 @@ export function HeroStage() {
       <div className="flex items-start justify-between gap-3 p-4 sm:p-6">
         <Link
           href="/jobs"
-          className="inline-flex items-center gap-2.5 rounded-full bg-white/90 py-1.5 pr-3 pl-1.5 text-[13px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white"
+          className="inline-flex items-center gap-2.5 rounded-full bg-white/90 py-1.5 pr-3 pl-1.5 text-[14px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white"
         >
-          <span className="orbit-ring rounded-full border border-line-strong px-2.5 py-0.5 text-[11px] text-ink-soft">
+          <span className="orbit-ring rounded-full border border-line-strong px-2.5 py-0.5 text-[12px] text-ink-soft">
             Now hiring
           </span>
           Browse roles
@@ -47,7 +47,7 @@ export function HeroStage() {
         </Link>
         <Link
           href="/jobs"
-          className="hidden items-center gap-1.5 rounded-full bg-black/25 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/40 sm:inline-flex lg:hidden"
+          className="hidden items-center gap-1.5 rounded-full bg-black/25 px-4 py-2 text-[14px] font-medium text-white backdrop-blur-md transition-colors hover:bg-black/40 sm:inline-flex lg:hidden"
         >
           Find yours
           <ArrowDownRight aria-hidden className="size-4" />
@@ -57,13 +57,13 @@ export function HeroStage() {
       <div className="mt-auto grid gap-6 p-5 sm:p-8">
         {/* On phones the page headline sits right above, so the card is photo and roles only. */}
         <div className="hidden max-w-md sm:block">
-          <p className="inline-flex rounded-full border border-white/45 px-3 py-1 text-[11px] font-medium text-white">
+          <p className="inline-flex rounded-full border border-white/45 px-3 py-1 text-[12px] font-medium text-white">
             Job opportunities
           </p>
           <h2 className="mt-4 font-display text-[clamp(1.75rem,3.2vw,2.6rem)] leading-[1.05] font-normal tracking-[-0.035em] text-balance text-white">
             The right role starts with the right conversation.
           </h2>
-          <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-white/85">
+          <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-white/85">
             Job Rotator matches people with work that fits their skills and schedule, so you can
             focus on what comes next.
           </p>

@@ -39,8 +39,8 @@ export const QUIZ: QuizQuestion[] = [
     id: "setting",
     question: "Where do you do your best work?",
     options: [
-      { label: "At a desk", hint: "Focused, organised, on a screen", icon: "monitor", weights: { categories: { Admin: 2, Finance: 2, Tech: 2 } } },
-      { label: "With people", hint: "Guests, customers, busy rooms", icon: "users", weights: { categories: { Hospitality: 3, "Customer Service": 3 } } },
+      { label: "At a desk", hint: "Focused, organised, on a screen", icon: "monitor", weights: { categories: { Administrative: 2, Finance: 2, Tech: 2 } } },
+      { label: "With people", hint: "Guests, customers, busy rooms", icon: "users", weights: { categories: { Hospitality: 3, Culinary: 2, "Customer Service": 3 } } },
       { label: "On site", hint: "Outdoors, hands on, active", icon: "hard-hat", weights: { categories: { Construction: 4 } } },
       { label: "Caring for others", hint: "Patients, clients, wellbeing", icon: "heart", weights: { categories: { Healthcare: 4 } } },
     ],
@@ -49,8 +49,8 @@ export const QUIZ: QuizQuestion[] = [
     id: "problems",
     question: "Which problems do you enjoy solving?",
     options: [
-      { label: "Numbers and detail", hint: "Getting things exactly right", icon: "calculator", weights: { categories: { Finance: 3, Admin: 2 } } },
-      { label: "Building and fixing", hint: "Making things work", icon: "wrench", weights: { categories: { Tech: 3, Construction: 2 } } },
+      { label: "Numbers and detail", hint: "Getting things exactly right", icon: "calculator", weights: { categories: { Finance: 3, Administrative: 2 } } },
+      { label: "Building and fixing", hint: "Making things work", icon: "wrench", weights: { categories: { Tech: 3, Construction: 2, Culinary: 1 } } },
       { label: "Making someone's day", hint: "Service with a smile", icon: "smile", weights: { categories: { Hospitality: 2, "Customer Service": 2, Healthcare: 1 } } },
     ],
   },
@@ -98,9 +98,10 @@ export const QUIZ: QuizQuestion[] = [
 export const CATEGORY_BLURBS: Record<Category, string> = {
   Tech: "You like solving problems on a screen and seeing your work ship.",
   Finance: "You are precise, trusted with detail, and calm under deadlines.",
+  Culinary: "You like a fast kitchen, good food and a team that moves together.",
   Hospitality: "You bring energy to busy rooms and make guests feel looked after.",
   Healthcare: "You are steady, caring and at your best when helping others.",
-  Admin: "You keep things organised so everyone else can do their best work.",
+  Administrative: "You keep things organised so everyone else can do their best work.",
   Construction: "You like seeing real progress at the end of the day, on site and hands on.",
   "Customer Service": "You are patient, clear and good at turning a bad day around.",
 };

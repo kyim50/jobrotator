@@ -2,17 +2,34 @@ import Link from "next/link";
 import { cn } from "@/lib/format";
 
 /**
- * The rotation mark: two arcs chasing each other around a loop, one solid and
- * one softened, tilted so the gaps read as motion.
+ * The rotation mark: a briefcase inside two arrows chasing each other round,
+ * "jobs on rotation". Simple enough to read small and to embroider.
  */
 export function LogoMark({ className, spin = false }: { className?: string; spin?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden className={className}>
-      <g className={cn("origin-center", spin && "animate-spin-slow")}>
-        <g transform="rotate(-30 16 16)" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round">
-        <path d="M6.6 12.58A10 10 0 0 1 25.4 12.58" />
-        <path d="M25.4 19.42A10 10 0 0 1 6.6 19.42" />
-        </g>
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
+      <g
+        strokeWidth="2.4"
+        className={cn(
+          "origin-center transition-transform duration-700 ease-out group-hover:rotate-180",
+          spin && "animate-spin-slow",
+        )}
+      >
+        <path d="M3.25 12.58A13.2 13.2 0 0 1 27.96 10.42M25.18 8.47L27.96 10.42L28.26 7.03" />
+        <path d="M28.75 19.42A13.2 13.2 0 0 1 4.04 21.58M6.82 23.53L4.04 21.58L3.74 24.97" />
+      </g>
+      <g strokeWidth="2.2">
+        <rect x="9.5" y="13" width="13" height="9.5" rx="1.8" />
+        <path d="M13.4 13v-1.6a1.3 1.3 0 0 1 1.3-1.3h2.6a1.3 1.3 0 0 1 1.3 1.3V13" />
+        <path d="M9.5 17h13" />
       </g>
     </svg>
   );
@@ -33,15 +50,15 @@ export function Logo({
       href="/"
       aria-label="Job Rotator home"
       className={cn(
-        "group inline-flex items-center gap-2 rounded-lg",
+        "group inline-flex items-center gap-2.5 rounded-lg",
         tone === "ink" ? "text-ink" : "text-paper",
         className,
       )}
     >
       <span className={cn("inline-flex", intro && "animate-spin-once")}>
-        <LogoMark className="size-7 transition-transform duration-500 ease-out group-hover:rotate-180" />
+        <LogoMark className="size-9" />
       </span>
-      <span className="font-display text-[1.2rem] leading-none font-medium tracking-[-0.03em]">
+      <span className="font-display text-[1.45rem] leading-none font-medium tracking-[-0.03em]">
         Job Rotator
       </span>
     </Link>

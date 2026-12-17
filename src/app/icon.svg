@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <style>
-    g { stroke: #111111; }
+    g { stroke: #1b3a9a; }
     @media (prefers-color-scheme: dark) { g { stroke: #ffffff; } }
   </style>
-  <g transform="rotate(-30 16 16)" stroke-width="3.6" stroke-linecap="round">
-    <path d="M6.6 12.58A10 10 0 0 1 25.4 12.58" />
-    <path d="M25.4 19.42A10 10 0 0 1 6.6 19.42" />
+  <g stroke-width="2.6">
+    <path d="M3.25 12.58A13.2 13.2 0 0 1 27.96 10.42M25.18 8.47L27.96 10.42L28.26 7.03" />
+    <path d="M28.75 19.42A13.2 13.2 0 0 1 4.04 21.58M6.82 23.53L4.04 21.58L3.74 24.97" />
+  </g>
+  <g stroke-width="2.4">
+    <rect x="9.5" y="13" width="13" height="9.5" rx="1.8" />
+    <path d="M13.4 13v-1.6a1.3 1.3 0 0 1 1.3-1.3h2.6a1.3 1.3 0 0 1 1.3 1.3V13" />
   </g>
 </svg>

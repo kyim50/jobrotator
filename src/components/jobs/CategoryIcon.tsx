@@ -1,5 +1,6 @@
 import {
   Briefcase,
+  ChefHat,
   ConciergeBell,
   Headset,
   HardHat,
@@ -13,9 +14,10 @@ import type { Category } from "@/data/jobs";
 const ICONS: Record<Category, typeof Briefcase> = {
   Tech: Laptop,
   Finance: Landmark,
+  Culinary: ChefHat,
   Hospitality: ConciergeBell,
   Healthcare: HeartPulse,
-  Admin: Briefcase,
+  Administrative: Briefcase,
   Construction: HardHat,
   "Customer Service": Headset,
 };

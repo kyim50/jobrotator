@@ -9,7 +9,7 @@ import { Container, Eyebrow } from "@/components/ui/SectionHeading";
 export const metadata: Metadata = {
   title: "Jobs",
   description:
-    "Search open roles in tech, finance, hospitality, healthcare, admin, construction and customer service.",
+    "Search open roles in tech, finance, culinary, hospitality, healthcare, administrative, construction and customer service.",
   alternates: { canonical: "/jobs" },
   openGraph: {
     title: "Jobs | Job Rotator",
@@ -51,7 +51,7 @@ export default function JobsPage() {
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
             Search roles, save the ones you like and apply in a few minutes.
           </p>
-          <p className="mt-3 flex items-center gap-1.5 text-[13px] text-mute sm:hidden">
+          <p className="mt-3 flex items-center gap-1.5 text-[14px] text-mute sm:hidden">
             <Info aria-hidden className="size-3.5" />
             Sample listings, for demonstration.
           </p>

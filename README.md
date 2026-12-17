@@ -48,7 +48,7 @@ The hero's signature piece (desktop): ten people sit on a ring shaped like the l
 ## Stack
 Next.js 16 (App Router, TypeScript), Tailwind CSS 4, `next/font` (Inter Tight and Inter), `next/image`, lucide-react and zod.
 
-The design is monochrome (white, near-black and warm greys), so the photography carries the colour.
+The brand colours are royal blue and white, with one warm gold accent used sparingly.
 
 ## Run locally
 Requires Node.js 20 or newer.

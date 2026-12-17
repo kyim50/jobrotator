@@ -5,10 +5,10 @@ import type { ReactNode } from "react";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const INK = "#111111";
-const SOFT = "#545454";
-const LINE = "#e6e3df";
-const SURFACE = "#f4f3f1";
+const INK = "#1b3a9a";
+const SOFT = "#3a4566";
+const LINE = "#e1e6f2";
+const SURFACE = "#f2f5fc";
 const ACCENT = "#e9b43c";
 
 function font(weight: 400 | 500 | 600) {
