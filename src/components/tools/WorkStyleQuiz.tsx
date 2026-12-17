@@ -183,17 +183,17 @@ export function WorkStyleQuiz() {
 
       <fieldset key={q.id} className="mt-10 grid flex-1 content-start gap-8 sm:mt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
         <div className="animate-rise">
-          <p className="font-display text-[15px] font-medium text-ink tabular-nums">
+          <p className="font-display text-sm font-medium text-ink tabular-nums">
             Question {String(step + 1).padStart(2, "0")}
           </p>
-          <legend className="mt-3 font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.04] font-medium tracking-[-0.045em] text-balance">
+          <legend className="mt-3 font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.04] font-medium tracking-[-0.035em] text-balance">
             {q.question}
           </legend>
           <p className="mt-4 text-ink-soft">Pick the one that sounds most like you. There are no wrong answers.</p>
-          <p className="mt-6 hidden text-[14px] text-mute lg:block">
+          <p className="mt-6 hidden text-sm text-mute lg:block">
             Tip: press{" "}
             {q.options.map((_, i) => (
-              <kbd key={i} className="mx-0.5 rounded-md border border-line-strong bg-paper px-1.5 py-0.5 font-sans text-[12px] font-medium text-fg">
+              <kbd key={i} className="mx-0.5 rounded-md border border-line-strong bg-paper px-1.5 py-0.5 font-sans text-xs font-medium text-fg">
                 {KEYS[i]}
               </kbd>
             ))}{" "}
@@ -229,12 +229,12 @@ export function WorkStyleQuiz() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[17px] font-medium">{o.label}</span>
-                  <span className={cn("block text-[15px]", isPicked ? "text-white/80" : "text-ink-soft")}>{o.hint}</span>
+                  <span className={cn("block text-sm", isPicked ? "text-white/80" : "text-ink-soft")}>{o.hint}</span>
                 </span>
                 <span
                   aria-hidden
                   className={cn(
-                    "grid size-8 shrink-0 place-items-center rounded-lg border text-[13px] font-semibold transition-colors",
+                    "grid size-8 shrink-0 place-items-center rounded-lg border text-xs font-semibold transition-colors",
                     isPicked ? "border-white/30 bg-white text-ink" : "border-line text-ink-soft group-hover:border-ink group-hover:text-ink",
                   )}
                 >
@@ -253,18 +253,18 @@ function QuizIntro({ onStart }: { onStart: () => void }) {
   return (
     <div className="mx-auto grid min-h-full w-full max-w-5xl content-center items-center gap-10 px-5 py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div className="animate-rise">
-        <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-[14px] font-medium text-accent-deep">
+        <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent-deep">
           <Sparkles aria-hidden className="size-4" />
           Work style quiz
         </p>
-        <h3 className="mt-5 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1] font-medium tracking-[-0.045em] text-balance">
+        <h3 className="mt-5 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1] font-medium tracking-[-0.035em] text-balance">
           Find the kind of work that fits you.
         </h3>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
           Six quick questions about how you like to work. We will suggest the fields, hours and roles that suit
           you best.
         </p>
-        <ul className="mt-6 flex flex-wrap gap-2 text-[14px] text-ink-soft">
+        <ul className="mt-6 flex flex-wrap gap-2 text-sm text-ink-soft">
           {["6 questions", "About 2 minutes", "No sign up needed"].map((t) => (
             <li key={t} className="rounded-full border border-line px-3 py-1">
               {t}
@@ -290,7 +290,7 @@ function QuizIntro({ onStart }: { onStart: () => void }) {
           <span className="grid size-10 place-items-center rounded-xl bg-ink text-paper">
             <Sparkles className="size-5" />
           </span>
-          <span className="text-[15px]">
+          <span className="text-sm">
             <span className="block font-medium text-fg">Your match: Healthcare</span>
             <span className="block text-mute">Steady, caring, great with people</span>
           </span>
@@ -328,7 +328,7 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
 
         <div className="animate-rise rounded-[1.125rem] border border-line bg-paper p-6 [animation-delay:90ms] sm:p-7">
           <h4 className="font-display text-lg font-medium tracking-[-0.02em]">Your best fits</h4>
-          <p className="text-[14px] text-mute">Use these as your primary, second and third skill.</p>
+          <p className="text-sm text-mute">Use these as your primary, second and third skill.</p>
           <ol className="mt-5 flex flex-col gap-4">
             {result.ranking.map((r, i) => (
               <li key={r.category}>
@@ -339,7 +339,7 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
                     </span>
                     {r.category}
                   </span>
-                  <span className="text-[15px] font-medium text-ink tabular-nums">{r.percent}%</span>
+                  <span className="text-sm font-medium text-ink tabular-nums">{r.percent}%</span>
                 </div>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface">
                   <div
@@ -353,7 +353,7 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
           <button
             type="button"
             onClick={onRetake}
-            className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-medium text-ink underline-offset-4 hover:underline"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline-offset-4 hover:underline"
           >
             <RotateCcw aria-hidden className="size-4" />
             Retake the quiz
@@ -376,15 +376,15 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
                 <ArrowUpRight aria-hidden className="size-4 text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
               </span>
               <span className="mt-5 font-medium leading-snug text-fg">{job.title}</span>
-              <span className="mt-1 text-[14px] text-ink-soft">
+              <span className="mt-1 text-sm text-ink-soft">
                 {job.company} · {job.location}
               </span>
-              {job.salary && <span className="mt-auto pt-4 text-[14px] font-medium text-ink">{formatSalary(job.salary)}</span>}
+              {job.salary && <span className="mt-auto pt-4 text-sm font-medium text-ink">{formatSalary(job.salary)}</span>}
             </Link>
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-[14px] text-mute">A light-hearted guide based on your answers, matched against our sample listings.</p>
+      <p className="mt-6 text-sm text-mute">A light-hearted guide based on your answers, matched against our sample listings.</p>
     </div>
   );
 }

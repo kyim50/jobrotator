@@ -29,6 +29,13 @@
   --shadow-lift: 0 2px 4px rgb(20 26 46 / 0.04), 0 12px 26px -14px rgb(20 26 46 / 0.18);
   --shadow-pop: 0 4px 10px -4px rgb(20 26 46 / 0.08), 0 18px 40px -20px rgb(20 26 46 / 0.22);
 
+  /* Type scale: xs (captions) 13px, sm (small text) 15px, base 16px, lg 18px,
+     then display sizes for headings. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
@@ -240,10 +247,6 @@
   inset: 0;
   background-size: 22px 22px;
 }
-/* With a mouse the canvas draws the grid instead (see HeroField). */
-.hero-field.is-live .hero-field__dots {
-  display: none;
-}
 .hero-field__dots {
   background-image: radial-gradient(rgb(18 26 51 / 0.14) 1.1px, transparent 1.4px);
 }
@@ -256,58 +259,9 @@
   background-size: 22px 22px;
 }
 
-/* ---------- Glass sheen that follows the mouse across cards ---------- */
+/* Cards that were marked for the old mouse sheen still rely on being positioned. */
 [data-spotlight] {
   position: relative;
-  isolation: isolate;
-}
-/* Painted under the card's content (z-index -1 inside an isolated card), so
-   it lights the surface without washing out text or photos. */
-[data-spotlight]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgb(255 255 255 / 0.95), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-[data-spotlight="dark"]::before {
-  background: radial-gradient(280px circle at var(--sx, 50%) var(--sy, 50%), rgb(255 255 255 / 0.12), transparent 70%);
-}
-@media (hover: hover) and (pointer: fine) {
-  [data-spotlight]:hover::before {
-    opacity: 1;
-  }
-}
-
-/* A short accent line that travels around a pill's border. */
-@property --orbit-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-.orbit-ring {
-  position: relative;
-  isolation: isolate;
-}
-.orbit-ring::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--orbit-angle), transparent 0deg 270deg, var(--color-accent) 345deg, transparent 360deg);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: var(--animate-orbit);
 }
 
 /* Arrows in buttons and links nudge toward where they lead. */
@@ -350,6 +304,16 @@ a:hover > .lucide-chevron-right {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ---------- Two card styles ----------
+   card: the standard white card with a hairline border and a soft shadow.
+   Featured cards use bg-ink with white text, used sparingly for emphasis. */
+@utility card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-soft);
 }
 
 /* ---------- Loading skeletons ---------- */
@@ -453,4 +417,17 @@ input[type="number"]::-webkit-outer-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
+}
+
+/* Lists inside the legal pages. */
+.legal-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.legal-body strong {
+  color: var(--color-fg);
+  font-weight: 600;
 }

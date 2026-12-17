@@ -45,7 +45,7 @@ export function Field({ id, labelId, label, error, hint, optional, tone = "light
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className={cn("text-[14px]", tone === "dark" ? "text-white/65" : "text-mute")}>
+        <p id={`${id}-hint`} className={cn("text-sm", tone === "dark" ? "text-white/65" : "text-mute")}>
           {hint}
         </p>
       )}
@@ -53,7 +53,7 @@ export function Field({ id, labelId, label, error, hint, optional, tone = "light
         <p
           id={`${id}-error`}
           className={cn(
-            "flex items-start gap-1.5 text-[14px] font-medium",
+            "flex items-start gap-1.5 text-sm font-medium",
             tone === "dark" ? "text-[#ffb4a8]" : "text-danger",
           )}
         >
@@ -382,7 +382,7 @@ export function Select({
               onPointerDown={(e) => e.preventDefault()}
               onClick={() => choose(i)}
               className={cn(
-                "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[15px] text-fg transition-colors",
+                "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-fg transition-colors",
                 i === active && "bg-surface",
                 isSelected && "font-medium text-ink",
               )}
@@ -424,7 +424,7 @@ export function Checkbox({
         <span>{label}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} className="flex items-start gap-1.5 text-[14px] font-medium text-danger">
+        <p id={`${id}-error`} className="flex items-start gap-1.5 text-sm font-medium text-danger">
           <CircleAlert aria-hidden className="mt-px size-3.5 shrink-0" />
           {error}
         </p>

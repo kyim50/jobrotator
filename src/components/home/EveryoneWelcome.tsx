@@ -79,7 +79,7 @@ export function EveryoneWelcome() {
             <li
               key={g.title}
               data-spotlight=""
-              className="group relative flex flex-col overflow-hidden rounded-[1rem] bg-surface p-2"
+              className="card group relative flex flex-col overflow-hidden p-2"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-[0.75rem]">
                 <Image
@@ -91,7 +91,7 @@ export function EveryoneWelcome() {
                 />
               </div>
               <div className="relative px-4 pt-0 pb-5 sm:px-5">
-                <span className="-mt-6 grid size-12 place-items-center rounded-full border-4 border-surface bg-ink text-paper">
+                <span className="-mt-6 grid size-12 place-items-center rounded-full border-4 border-paper bg-ink text-paper">
                   <g.icon aria-hidden className="size-5" />
                 </span>
                 <h3 className="mt-3 font-display text-xl font-medium tracking-[-0.03em]">{g.title}</h3>
@@ -117,7 +117,7 @@ function ProgrammeCredit({ title }: { title: string }) {
   const sponsor = programmeSponsor(PROGRAMMES[title]);
   if (!sponsor) return null;
   return (
-    <p className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4 text-[13px] text-mute">
+    <p className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4 text-xs text-mute">
       Programme supported by
       <PartnerLogo partner={sponsor} size="sm" />
     </p>

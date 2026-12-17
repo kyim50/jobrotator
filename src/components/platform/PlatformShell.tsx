@@ -140,7 +140,7 @@ export function DashboardSkeleton({ role }: { role: Role }) {
 
 function DemoNotice() {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mute">
       <span className="inline-flex items-center gap-1.5 rounded-md bg-accent-soft px-2 py-0.5 font-medium text-accent-deep">
         <FlaskConical aria-hidden className="size-3.5" />
         Demo

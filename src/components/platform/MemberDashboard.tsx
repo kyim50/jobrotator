@@ -220,7 +220,7 @@ function Dashboard({ state }: { state: PlatformState }) {
                   ))}
                 </ul>
               )}
-              <p className="mt-5 text-[14px] text-mute">
+              <p className="mt-5 text-sm text-mute">
                 Places are set by skill match, then city, then who has waited longest. Nobody can be moved
                 ahead by hand, and your plan never changes your place.
               </p>
@@ -240,7 +240,7 @@ function Dashboard({ state }: { state: PlatformState }) {
                           <p className="font-medium text-fg">
                             {renew ? "Renew" : "Get"} {missing.join(" and ")} to join the line for {opening.title}
                           </p>
-                          <p className="text-[15px] text-ink-soft">
+                          <p className="text-sm text-ink-soft">
                             {employerName(state, opening.employerId)} · {opening.location} · {dateRange(opening.start, opening.end)}
                           </p>
                         </div>
@@ -283,26 +283,26 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
   return (
     <div className="overflow-hidden rounded-[1rem] border border-line bg-paper">
       <div className="on-ink relative bg-ink px-6 pt-6 pb-14 text-paper">
-        <p className="text-[14px] text-white/75">{plan.name} member</p>
+        <p className="text-sm text-white/75">{plan.name} member</p>
         <p className="mt-0.5 font-display text-xl font-medium tracking-[-0.03em]">{member.name}</p>
-        {member.headline && <p className="mt-1 text-[15px] text-white/80">{member.headline}</p>}
+        {member.headline && <p className="mt-1 text-sm text-white/80">{member.headline}</p>}
       </div>
       <div className="relative px-6 pb-6">
         <span className="absolute -top-9 right-6 grid size-[4.5rem] place-items-center rounded-full border-4 border-paper bg-accent font-display text-2xl font-medium text-fg">
           {initials(member.name)}
         </span>
-        <p className="flex items-center gap-1.5 pt-4 text-[15px] text-ink-soft">
+        <p className="flex items-center gap-1.5 pt-4 text-sm text-ink-soft">
           <MapPin aria-hidden className="size-4" />
           {member.location}
           {member.anyLocation && ", will travel"}
         </p>
-        <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Your three skills</h3>
+        <h3 className="mt-5 text-xs font-semibold tracking-[0.06em] text-mute uppercase">Your three skills</h3>
         <ol className="mt-2.5 flex flex-col gap-2">
           {member.skills.map((sk, i) => (
             <li key={i} className="flex items-center gap-3 rounded-xl bg-surface px-3 py-2.5">
               <span
                 className={cn(
-                  "grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-semibold",
+                  "grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold",
                   i === 0 ? "bg-ink text-paper" : "bg-paper text-ink",
                 )}
               >
@@ -310,7 +310,7 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
               </span>
               <span className="min-w-0">
                 <span className="block truncate font-medium text-fg">{sk.title}</span>
-                <span className="block text-[13px] text-mute">
+                <span className="block text-xs text-mute">
                   {sk.field} · {sk.years} {sk.years === 1 ? "year" : "years"}
                 </span>
               </span>
@@ -321,7 +321,7 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
               <button
                 type="button"
                 onClick={onEdit}
-                className="flex w-full items-center gap-3 rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-left text-[15px] font-medium text-ink transition-colors hover:border-ink"
+                className="flex w-full items-center gap-3 rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:border-ink"
               >
                 <span className="grid size-7 place-items-center rounded-full bg-surface">+</span>
                 Add a {member.skills.length === 1 ? "second" : "third"} skill to join more lines
@@ -329,9 +329,9 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
             </li>
           )}
         </ol>
-        <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Education and certificates</h3>
+        <h3 className="mt-5 text-xs font-semibold tracking-[0.06em] text-mute uppercase">Education and certificates</h3>
         {member.credentials.length === 0 ? (
-          <p className="mt-2 text-[15px] text-ink-soft">None added yet.</p>
+          <p className="mt-2 text-sm text-ink-soft">None added yet.</p>
         ) : (
           <ul className="mt-2.5 flex flex-col gap-2">
             {member.credentials.map((c) => {
@@ -342,9 +342,9 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
                     aria-hidden
                     className={cn("mt-0.5 size-4 shrink-0", c.verified && !expired ? "text-success" : "text-mute")}
                   />
-                  <span className="min-w-0 text-[15px]">
+                  <span className="min-w-0 text-sm">
                     <span className="block font-medium text-fg">{c.name}</span>
-                    <span className="block text-[13px] text-mute">
+                    <span className="block text-xs text-mute">
                       {[c.issuer, c.year].filter(Boolean).join(", ")}
                       {expired ? " · Expired" : c.verified ? " · Checked" : c.proof ? " · Waiting for a check" : " · Upload proof"}
                     </span>
@@ -354,7 +354,7 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
             })}
           </ul>
         )}
-        <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Open to</h3>
+        <h3 className="mt-5 text-xs font-semibold tracking-[0.06em] text-mute uppercase">Open to</h3>
         <p className="mt-2 flex flex-wrap gap-1.5">
           {member.kinds.map((k) => (
             <KindChip key={k} kind={k} />
@@ -376,17 +376,17 @@ function HowTheLineWorks() {
     ["Hired for good?", "If an employer keeps you, they buy out your contract and that money is paid to you to start your new job."],
   ];
   return (
-    <div className="rounded-[1rem] bg-surface p-6">
+    <div className="card p-6">
       <h3 className="font-display text-lg font-medium tracking-[-0.02em]">How your line works</h3>
       <ol className="mt-4 flex flex-col gap-4">
         {steps.map(([t, b], i) => (
           <li key={t} className="flex gap-3">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-paper font-display text-[14px] font-medium text-ink">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-paper font-display text-sm font-medium text-ink">
               {i + 1}
             </span>
             <span>
               <span className="block font-medium text-fg">{t}</span>
-              <span className="block text-[15px] text-ink-soft">{b}</span>
+              <span className="block text-sm text-ink-soft">{b}</span>
             </span>
           </li>
         ))}
@@ -404,7 +404,7 @@ function greeting() {
 function AvailabilitySwitch({ member }: { member: Member }) {
   if (member.status === "placed" || member.status === "hired") {
     return (
-      <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[14px] font-medium">
+      <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-sm font-medium">
         {member.status === "placed" ? <Briefcase aria-hidden className="size-4" /> : <PartyPopper aria-hidden className="size-4" />}
         {member.status === "placed" ? "On a placement" : "Hired permanently"}
         <button
@@ -433,7 +433,7 @@ function AvailabilitySwitch({ member }: { member: Member }) {
             aria-checked={on}
             onClick={() => platform.setMemberStatus(member.id, o.id)}
             className={cn(
-              "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors",
+              "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors",
               on ? "bg-paper text-ink" : "text-white/80 hover:text-white",
             )}
           >
@@ -476,13 +476,13 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
         </dl>
         <p className="mt-5 leading-relaxed text-ink-soft">{opening.summary}</p>
         {opening.coverReason && (
-          <p className="mt-3 text-[15px] text-ink-soft">
+          <p className="mt-3 text-sm text-ink-soft">
             <strong className="font-medium text-fg">Cover for:</strong> {opening.coverReason.toLowerCase()}. The
             regular person keeps their job and returns when this ends.
           </p>
         )}
         {opening.requiredCredentials.length > 0 && (
-          <p className="mt-4 flex flex-wrap items-center gap-2 text-[15px] text-ink-soft">
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
             <span className="font-medium text-fg">Required:</span>
             {opening.requiredCredentials.map((c) => (
               <Chip key={c} tone="success">
@@ -508,7 +508,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
           </Button>
           {confirmPass ? (
             <div className="flex flex-col gap-2 rounded-xl bg-surface p-3 sm:flex-row sm:items-center">
-              <p className="text-[15px] text-fg">Pass this to the next person in line?</p>
+              <p className="text-sm text-fg">Pass this to the next person in line?</p>
               <div className="flex gap-2">
                 <Button size="sm" variant="primary" onClick={() => platform.respondToOffer(opening.id, member.id, false)}>
                   Yes, pass
@@ -524,7 +524,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
             </Button>
           )}
         </div>
-        <p className="mt-3 text-[14px] text-mute">
+        <p className="mt-3 text-sm text-mute">
           Passing never counts against you. You keep your place for everything else.
         </p>
       </div>
@@ -535,7 +535,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
 function Fact({ icon: Icon, label, value }: { icon: typeof Clock; label: string; value: string }) {
   return (
     <div className="rounded-xl bg-surface px-3.5 py-3">
-      <dt className="flex items-center gap-1.5 text-[13px] text-mute">
+      <dt className="flex items-center gap-1.5 text-xs text-mute">
         <Icon aria-hidden className="size-3.5" />
         {label}
       </dt>
@@ -551,11 +551,11 @@ function LineRow({ opening, place, member, state }: { opening: Opening; place: n
     <li className="flex flex-wrap items-center gap-4 py-4 first:pt-0 last:pb-0">
       <div className="flex w-16 shrink-0 flex-col items-center rounded-xl bg-surface py-2">
         <span className="font-display text-2xl leading-none font-medium tabular-nums">{ordinal(place)}</span>
-        <span className="mt-1 text-[12px] text-mute">in line</span>
+        <span className="mt-1 text-xs text-mute">in line</span>
       </div>
       <div className="min-w-0 flex-1">
         <p className="font-medium text-fg">{opening.title}</p>
-        <p className="mt-0.5 text-[15px] text-ink-soft">
+        <p className="mt-0.5 text-sm text-ink-soft">
           {employerName(state, opening.employerId)} · {opening.location} · {dateRange(opening.start, opening.end)}
         </p>
         <p className="mt-1.5 flex flex-wrap gap-1.5">
@@ -564,7 +564,7 @@ function LineRow({ opening, place, member, state }: { opening: Opening; place: n
           <Chip>{formatPay(opening.pay)}</Chip>
         </p>
       </div>
-      <p className="w-full text-[15px] text-ink-soft sm:w-auto sm:max-w-[12rem] sm:text-right">
+      <p className="w-full text-sm text-ink-soft sm:w-auto sm:max-w-[12rem] sm:text-right">
         {ahead === 0 ? "You are next." : `${ahead} ${ahead === 1 ? "person" : "people"} ahead of you`}
       </p>
     </li>
@@ -623,7 +623,7 @@ function ProfileEditor({ member }: { member: Member }) {
         <AvailabilitySection {...props} />
       </Panel>
       <div className="sticky bottom-4 z-10 flex items-center justify-end gap-3 rounded-full border border-line bg-paper/95 p-2 pl-5 shadow-pop backdrop-blur">
-        <p role="status" className="mr-auto text-[15px] text-ink-soft">
+        <p role="status" className="mr-auto text-sm text-ink-soft">
           {saved ? "Saved. Your lines are updated." : "Changes update your place in every line."}
         </p>
         <Button type="submit">Save profile</Button>
@@ -656,7 +656,7 @@ function Record({ member }: { member: Member }) {
               <li key={p.id} className="relative">
                 <span aria-hidden className="absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-paper bg-ink ring-2 ring-line" />
                 <p className="font-medium text-fg">{p.title}</p>
-                <p className="text-[15px] text-ink-soft">
+                <p className="text-sm text-ink-soft">
                   {p.employer} · {p.start === p.end ? shortDate(p.start, true) : `${shortDate(p.start, true)} to ${p.end ? shortDate(p.end, true) : "now"}`}
                 </p>
                 <p className="mt-1.5">
@@ -696,7 +696,7 @@ function Membership({ member }: { member: Member }) {
           }}
         />
         <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-          <p role="status" className="text-[15px] text-ink-soft">
+          <p role="status" className="text-sm text-ink-soft">
             {saved ? "Plan updated." : ""}
           </p>
           <Button
@@ -711,7 +711,7 @@ function Membership({ member }: { member: Member }) {
             Switch to {getMembership(draft.plan).name}
           </Button>
         </div>
-        <p className="mt-4 text-[14px] text-mute">
+        <p className="mt-4 text-sm text-mute">
           Billing, receipts and cancelling through Stripe arrive with the backend.{" "}
           <Link href="/#contact" className="underline underline-offset-4">
             Questions? Contact us.
@@ -751,7 +751,7 @@ function BuyoutCard({ buyout, state }: { buyout: Buyout; state: PlatformState })
           <PartyPopper aria-hidden className="size-4" />
           A permanent job offer
         </p>
-        <span className="text-[14px] text-white/75">Contract buyout</span>
+        <span className="text-sm text-white/75">Contract buyout</span>
       </div>
       <div className="p-5 sm:p-6">
         <h3 className="font-display text-2xl leading-tight font-medium tracking-[-0.03em]">
@@ -761,7 +761,7 @@ function BuyoutCard({ buyout, state }: { buyout: Buyout; state: PlatformState })
         {buyout.message && <p className="mt-4 rounded-xl bg-surface px-4 py-3 text-fg">&ldquo;{buyout.message}&rdquo;</p>}
         <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-line p-4">
           <span className="font-display text-3xl font-medium tracking-[-0.04em] text-ink tabular-nums">{amount}</span>
-          <span className="max-w-sm text-[15px] text-ink-soft">
+          <span className="max-w-sm text-sm text-ink-soft">
             They buy out your contract with Job Rotator, and every dollar is paid to you as startup money for your
             new job.
           </span>
@@ -775,7 +775,7 @@ function BuyoutCard({ buyout, state }: { buyout: Buyout; state: PlatformState })
             Stay in the rotation
           </Button>
         </div>
-        <p className="mt-3 text-[14px] text-mute">Saying no keeps your place in every line.</p>
+        <p className="mt-3 text-sm text-mute">Saying no keeps your place in every line.</p>
       </div>
     </article>
   );

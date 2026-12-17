@@ -79,6 +79,11 @@ so every flow can be tried before the backend exists.
   partner logo strip, a sponsored job board card and programme credits look.
   Every placement is labelled as a sample.
 
+- **Trust pages**: `/pricing`, `/faq` (with FAQ structured data), `/privacy`
+  and `/terms`. The legal pages are marked as drafts for legal review.
+- **Contact details**: set Job Rotator's email, phone, city and social links in
+  `src/lib/site.ts` (`CONTACT`). Empty values are hidden everywhere.
+
 ### How the rotation works (`src/lib/platform/rotation.ts`)
 
 Pure functions, ready to run on the server unchanged. The line for an opening
@@ -165,7 +170,7 @@ src/
 Photos in `src/assets/welcome-*` and `src/assets/collage-*` come from
 [Pexels](https://www.pexels.com/license/) (free for commercial use, no
 attribution required): photos 9576020, 3768131, 8124423, 6590934, 5439145,
-4487421, 6129496, 9491824, 7394601 and 6646855. They were cropped and compressed for the site.
+4487421, 6129496, 9491824, 7394601 and 6646855. They were cropped, compressed and given one shared colour grade so they read as a set.
 
 ## Notes
 The job listings and companies are invented sample data for demonstration only.

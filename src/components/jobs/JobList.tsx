@@ -64,7 +64,7 @@ export function JobList({
                   <span className="mt-0.5 block text-sm text-ink-soft">
                     {job.company}
                   </span>
-                  <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] text-ink-soft">
+                  <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink-soft">
                     <span className="inline-flex items-center gap-1">
                       <MapPin aria-hidden className="size-3.5 text-mute" />
                       {job.location}

@@ -21,7 +21,7 @@ export function Contact() {
           intro="Questions about a role, a partnership or our services? Send us a note and the right person will get back to you."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-          <div className="rounded-[1.125rem] bg-surface p-6 sm:p-10">
+          <div className="card p-6 sm:p-10">
             <ContactForm />
           </div>
           <div className="on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[1.125rem] bg-ink p-6 text-paper sm:p-10">

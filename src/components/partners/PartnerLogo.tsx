@@ -36,7 +36,7 @@ export function PartnerLogo({
     <span
       className={cn(
         "inline-flex items-center gap-2 whitespace-nowrap",
-        size === "sm" && "text-[15px]",
+        size === "sm" && "text-sm",
         size === "md" && "text-[18px]",
         size === "lg" && "text-[22px]",
         mono && "opacity-60 grayscale transition-[filter,opacity] duration-300 hover:opacity-100 hover:grayscale-0",

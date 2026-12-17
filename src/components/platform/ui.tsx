@@ -43,7 +43,7 @@ export function StatTile({
         {Icon && <Icon aria-hidden className={cn("size-4", tone === "ink" ? "text-white/80" : "text-ink-soft")} />}
       </div>
       <p className="font-display text-3xl font-medium tracking-[-0.04em] tabular-nums">{value}</p>
-      {hint && <p className={cn("text-[14px]", tone === "ink" ? "text-white/75" : "text-mute")}>{hint}</p>}
+      {hint && <p className={cn("text-sm", tone === "ink" ? "text-white/75" : "text-mute")}>{hint}</p>}
     </div>
   );
 }
@@ -69,7 +69,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
         CHIP_TONES[tone],
         className,
       )}
@@ -157,7 +157,7 @@ export function Tabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.id)}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-[background-color,color,box-shadow] duration-200",
+              "inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-[background-color,color,box-shadow] duration-200",
               active ? "bg-paper text-ink shadow-soft" : "text-fg/75 hover:bg-paper/70 hover:text-fg",
             )}
           >
@@ -165,7 +165,7 @@ export function Tabs<T extends string>({
             {t.count !== undefined && (
               <span
                 className={cn(
-                  "rounded-full px-1.5 text-[12px] tabular-nums",
+                  "rounded-full px-1.5 text-xs tabular-nums",
                   active ? "bg-ink text-paper" : "bg-line text-ink-soft",
                 )}
               >
@@ -228,8 +228,8 @@ export function DashboardHero({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[15px] text-white/70">{eyebrow}</p>
-                <h1 className="mt-0.5 font-display text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.04] font-medium tracking-[-0.045em]">
+                <p className="text-sm text-white/70">{eyebrow}</p>
+                <h1 className="mt-0.5 font-display text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.04] font-medium tracking-[-0.035em]">
                   {title}
                 </h1>
               </div>
@@ -244,17 +244,17 @@ export function DashboardHero({
           {actions && <div className="hidden justify-end gap-2 lg:flex">{actions}</div>}
           {focus && (
             <div className="rounded-[0.875rem] bg-paper p-4 text-fg shadow-pop sm:p-5">
-              <p className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[0.06em] text-ink uppercase">
+              <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-ink uppercase">
                 <focus.icon aria-hidden className="size-3.5" />
                 {focus.label}
               </p>
               <p className="mt-1.5 font-display text-lg leading-snug font-medium tracking-[-0.02em]">{focus.title}</p>
-              {focus.meta && <p className="mt-0.5 text-[14px] text-ink-soft">{focus.meta}</p>}
+              {focus.meta && <p className="mt-0.5 text-sm text-ink-soft">{focus.meta}</p>}
               {focus.action && (
                 <button
                   type="button"
                   onClick={focus.action.onClick}
-                  className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-[14px] font-medium text-paper transition-colors hover:bg-ink-3"
+                  className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-sm font-medium text-paper transition-colors hover:bg-ink-3"
                 >
                   {focus.action.label}
                   <ArrowRight aria-hidden className="size-4" />
@@ -284,13 +284,13 @@ export function DashboardHero({
               stats.length === 3 && i > 0 && "border-l border-white/15",
             )}
           >
-            <dt className="flex items-center gap-1.5 text-[13px] text-white/70 sm:text-[14px]">
+            <dt className="flex items-center gap-1.5 text-xs text-white/70 sm:text-sm">
               {st.icon && <st.icon aria-hidden className="hidden size-4 shrink-0 sm:block" />}
               <span className="leading-tight sm:truncate">{st.label}</span>
             </dt>
             <dd className="mt-1 flex items-baseline gap-2">
               <span className="font-display text-2xl font-medium tracking-[-0.04em] tabular-nums sm:text-[2rem]">{st.value}</span>
-              {st.hint && <span className="hidden truncate text-[13px] text-white/60 sm:inline">{st.hint}</span>}
+              {st.hint && <span className="hidden truncate text-xs text-white/60 sm:inline">{st.hint}</span>}
             </dd>
           </div>
         ))}

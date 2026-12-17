@@ -153,7 +153,7 @@ export function SkillsSection({ value, onChange, errors }: SectionProps) {
               </span>
               <div>
                 <p className="font-medium text-fg">{SKILL_NAMES[i]}</p>
-                <p className="text-[14px] text-mute">{SKILL_HINTS[i]}</p>
+                <p className="text-sm text-mute">{SKILL_HINTS[i]}</p>
               </div>
             </div>
             {i > 0 && (
@@ -201,7 +201,7 @@ export function SkillsSection({ value, onChange, errors }: SectionProps) {
           </div>
         </fieldset>
       ))}
-      {errors.skills && <p className="text-[14px] font-medium text-danger">{errors.skills}</p>}
+      {errors.skills && <p className="text-sm font-medium text-danger">{errors.skills}</p>}
       {skills.length < 3 && (
         <button
           type="button"
@@ -261,7 +261,7 @@ export function AvailabilitySection({ value, onChange, errors }: SectionProps) {
           value={value.groups}
           onChange={(v) => onChange({ groups: v as Group[] })}
         />
-        <p className="mt-2 flex items-center gap-1.5 text-[14px] text-mute">
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-mute">
           <Lock aria-hidden className="size-3.5" />
           Private to you and the Job Rotator team.
         </p>
@@ -298,19 +298,19 @@ export function PlanSection({ value, onChange, errors }: SectionProps) {
                   <span className="font-display text-xl font-medium tracking-[-0.03em]">{m.name}</span>
                   <span className="font-display text-xl font-medium tabular-nums">
                     {m.price === 0 ? "Free" : `$${m.price}`}
-                    {m.price > 0 && <span className={cn("text-[14px] font-normal", on ? "text-white/75" : "text-mute")}> /month</span>}
+                    {m.price > 0 && <span className={cn("text-sm font-normal", on ? "text-white/75" : "text-mute")}> /month</span>}
                   </span>
                 </span>
-                <span className={cn("text-[14px]", on ? "text-white/80" : "text-ink-soft")}>{m.who}</span>
+                <span className={cn("text-sm", on ? "text-white/80" : "text-ink-soft")}>{m.who}</span>
               </label>
             );
           })}
         </div>
       </fieldset>
-      {errors.plan && <p className="text-[14px] font-medium text-danger">{errors.plan}</p>}
+      {errors.plan && <p className="text-sm font-medium text-danger">{errors.plan}</p>}
       <div className="rounded-[0.875rem] bg-surface p-5">
         <p className="font-medium text-fg">Every plan includes</p>
-        <ul className="mt-2 grid gap-1.5 text-[15px] text-ink-soft sm:grid-cols-2">
+        <ul className="mt-2 grid gap-1.5 text-sm text-ink-soft sm:grid-cols-2">
           {MEMBERSHIP_FEATURES.map((f) => (
             <li key={f} className="flex items-start gap-2">
               <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
@@ -318,7 +318,7 @@ export function PlanSection({ value, onChange, errors }: SectionProps) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[14px] text-mute">
+        <p className="mt-3 text-sm text-mute">
           Sample prices in CAD. Paying more never moves anyone up the line.
         </p>
       </div>
@@ -468,7 +468,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
 
       {quick.length > 0 && (
         <div>
-          <p className="text-[14px] font-medium text-ink-soft">Common certificates, one tap to add</p>
+          <p className="text-sm font-medium text-ink-soft">Common certificates, one tap to add</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {quick.map((name) => (
               <li key={name}>
@@ -479,7 +479,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
                       credentials: [...list, newCredential(name.toLowerCase().includes("licence") ? "licence" : "certificate", name)],
                     })
                   }
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink hover:text-ink"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3.5 text-sm font-medium text-fg transition-colors hover:border-ink hover:text-ink"
                 >
                   <Plus aria-hidden className="size-3.5" />
                   {name}
@@ -489,7 +489,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
           </ul>
         </div>
       )}
-      <p className="text-[14px] text-mute">
+      <p className="text-sm text-mute">
         The Job Rotator team checks certificates before your first placement. Checked ones show a tick.
       </p>
     </div>
@@ -546,17 +546,17 @@ function ProofUpload({
           <span className="flex min-w-0 items-center gap-2.5">
             <FileCheck2 aria-hidden className="size-5 shrink-0 text-success" />
             <span className="min-w-0">
-              <span className="block truncate text-[15px] font-medium text-fg">{proof.name}</span>
-              <span className="block text-[13px] text-mute">
+              <span className="block truncate text-sm font-medium text-fg">{proof.name}</span>
+              <span className="block text-xs text-mute">
                 {fileSize(proof.size)} · {credential.verified ? "Checked by the Job Rotator team" : "Waiting for a check"}
               </span>
             </span>
           </span>
           <span className="flex gap-1">
-            <button type="button" onClick={() => input.current?.click()} className="rounded-lg px-2.5 py-1.5 text-[14px] font-medium text-ink hover:bg-paper">
+            <button type="button" onClick={() => input.current?.click()} className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink hover:bg-paper">
               Replace
             </button>
-            <button type="button" onClick={() => onChange(null)} className="rounded-lg px-2.5 py-1.5 text-[14px] font-medium text-ink-soft hover:bg-paper">
+            <button type="button" onClick={() => onChange(null)} className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-soft hover:bg-paper">
               Remove
             </button>
           </span>
@@ -568,12 +568,12 @@ function ProofUpload({
         >
           <Upload aria-hidden className="size-5 shrink-0 text-ink" />
           <span>
-            <span className="block text-[15px] font-medium text-fg">Upload proof</span>
-            <span className="block text-[13px] text-mute">A PDF or a clear photo of your certificate, up to 5 MB</span>
+            <span className="block text-sm font-medium text-fg">Upload proof</span>
+            <span className="block text-xs text-mute">A PDF or a clear photo of your certificate, up to 5 MB</span>
           </span>
         </label>
       )}
-      {error && <p className="mt-2 text-[14px] font-medium text-danger">{error}</p>}
+      {error && <p className="mt-2 text-sm font-medium text-danger">{error}</p>}
     </div>
   );
 }

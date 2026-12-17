@@ -44,7 +44,7 @@ export default function SponsorsPage() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
           <div>
             <Eyebrow>Sponsors and advertisers</Eyebrow>
-            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.045em] text-balance">
+            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em] text-balance">
               Grow your brand while you help people work.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
@@ -62,7 +62,7 @@ export default function SponsorsPage() {
                     <div className="min-w-0">
                       <h2 className="font-display text-xl font-medium tracking-[-0.03em]">{o.title}</h2>
                       <p className="mt-1.5 leading-relaxed text-ink-soft">{o.body}</p>
-                      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[15px] text-fg">
+                      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-fg">
                         {o.points.map((p) => (
                           <li key={p} className="inline-flex items-center gap-1.5">
                             <BadgeCheck aria-hidden className="size-4 text-ink" />
@@ -80,14 +80,14 @@ export default function SponsorsPage() {
               <h2 id="looks-title" className="font-display text-2xl font-medium tracking-[-0.03em]">
                 How partners appear
               </h2>
-              <p className="mt-1.5 text-[15px] text-mute">Shown with sample partners. Every placement is clearly labelled.</p>
+              <p className="mt-1.5 text-sm text-mute">Shown with sample partners. Every placement is clearly labelled.</p>
               <div className="mt-5 flex flex-col gap-4">
                 <div>
-                  <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On the job board</p>
+                  <p className="mb-2 text-xs font-semibold tracking-[0.06em] text-mute uppercase">On the job board</p>
                   <SponsoredCard />
                 </div>
                 <div>
-                  <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On the home page</p>
+                  <p className="mb-2 text-xs font-semibold tracking-[0.06em] text-mute uppercase">On the home page</p>
                   <div className="flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[1rem] border border-line bg-paper p-5">
                     {PARTNERS.map((p) => (
                       <PartnerLogo key={p.id} partner={p} size="sm" mono />
@@ -95,10 +95,10 @@ export default function SponsorsPage() {
                   </div>
                 </div>
                 <div>
-                  <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On a programme</p>
+                  <p className="mb-2 text-xs font-semibold tracking-[0.06em] text-mute uppercase">On a programme</p>
                   <div className="rounded-[1rem] border border-line bg-surface p-5">
                     <p className="font-display text-lg font-medium tracking-[-0.02em]">Students and new graduates</p>
-                    <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-[13px] text-mute">
+                    <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-xs text-mute">
                       Programme supported by
                       <PartnerLogo partner={PARTNERS[4]} size="sm" />
                     </p>

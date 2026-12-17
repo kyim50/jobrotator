@@ -49,7 +49,7 @@ export default function SignUpPage() {
                   <span className="block font-display text-xl font-medium tracking-[-0.03em] text-fg">
                     {c.title}
                   </span>
-                  <span className="mt-1 block text-[15px] leading-relaxed text-ink-soft">
+                  <span className="mt-1 block text-sm leading-relaxed text-ink-soft">
                     {c.body}
                   </span>
                   <span className="mt-3 inline-flex items-center gap-1.5 font-medium text-ink">

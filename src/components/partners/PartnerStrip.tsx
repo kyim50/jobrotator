@@ -14,7 +14,7 @@ export function PartnerStrip() {
             <h2 id="partners-title" className="font-display text-lg font-medium tracking-[-0.02em]">
               Supported by partners who believe in fair work
             </h2>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mute">
               <span className="rounded-full bg-surface px-2.5 py-0.5">Sample partners</span>
               <Link href="/sponsors" className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline">
                 Become a partner

@@ -64,8 +64,8 @@ export function ActivityFeed({
             <e.icon aria-hidden className="size-4" />
           </span>
           <div className="min-w-0 pt-0.5">
-            <p className="text-[15px] leading-snug font-medium text-fg">{e.text}</p>
-            <p className="mt-0.5 truncate text-[14px] text-mute">
+            <p className="text-sm leading-snug font-medium text-fg">{e.text}</p>
+            <p className="mt-0.5 truncate text-sm text-mute">
               {e.detail} · {timeAgo(e.at)}
             </p>
           </div>

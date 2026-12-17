@@ -72,13 +72,13 @@ export function SignInForm() {
             type="button"
             onClick={() => setForgot((v) => !v)}
             aria-expanded={forgot}
-            className="text-[15px] font-medium text-ink underline-offset-4 hover:underline"
+            className="text-sm font-medium text-ink underline-offset-4 hover:underline"
           >
             Forgot your password?
           </button>
         </div>
         {forgot && (
-          <p className="animate-rise rounded-xl bg-surface px-4 py-3 text-[15px] text-ink-soft">
+          <p className="animate-rise rounded-xl bg-surface px-4 py-3 text-sm text-ink-soft">
             Password reset emails arrive with the backend. For now, contact the Job Rotator team and we will
             help you get back in.
           </p>
@@ -98,8 +98,8 @@ export function SignInForm() {
       </p>
 
       <div className="mt-8 rounded-[0.875rem] border border-dashed border-line-strong p-4">
-        <p className="text-[14px] font-medium text-fg">Trying the demo?</p>
-        <p className="text-[14px] text-mute">Tap a sample account to fill it in. The password is {DEMO_PASSWORD}.</p>
+        <p className="text-sm font-medium text-fg">Trying the demo?</p>
+        <p className="text-sm text-mute">Tap a sample account to fill it in. The password is {DEMO_PASSWORD}.</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-3">
           {SAMPLES.map((s) => (
             <li key={s.email}>
@@ -115,8 +115,8 @@ export function SignInForm() {
               >
                 <s.icon aria-hidden className="size-4 shrink-0 text-ink" />
                 <span className="min-w-0">
-                  <span className="block text-[14px] font-medium text-fg">{s.label}</span>
-                  <span className="block truncate text-[12px] text-mute">{s.who}</span>
+                  <span className="block text-sm font-medium text-fg">{s.label}</span>
+                  <span className="block truncate text-xs text-mute">{s.who}</span>
                 </span>
               </button>
             </li>

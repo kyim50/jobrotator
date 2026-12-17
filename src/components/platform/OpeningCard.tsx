@@ -47,7 +47,7 @@ export function OpeningCard({
             <span className="font-display text-xl font-medium tracking-[-0.03em]">{opening.title}</span>
             <OpeningStatusChip status={opening.status} />
           </span>
-          <span className="mt-1 block text-[15px] text-ink-soft">
+          <span className="mt-1 block text-sm text-ink-soft">
             {employer && <>{employer} · </>}
             {opening.location} · {dateRange(opening.start, opening.end)} · {duration(opening.start, opening.end)}
           </span>
@@ -66,7 +66,7 @@ export function OpeningCard({
             </Chip>
           </span>
         </span>
-        <span className="hidden shrink-0 flex-col items-end gap-1 text-right text-[14px] text-ink-soft sm:flex">
+        <span className="hidden shrink-0 flex-col items-end gap-1 text-right text-sm text-ink-soft sm:flex">
           {(opening.status === "open" || opening.status === "paused") && (
             <span>
               <strong className="font-semibold text-fg tabular-nums">{counts.waiting + counts.offered}</strong> in line

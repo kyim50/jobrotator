@@ -100,7 +100,7 @@ export function JoinWizard() {
         {STEPS.map((s, i) => (
           <li key={s.title} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
             <span className={cn("h-1.5 rounded-full transition-colors duration-500", i <= step ? "bg-ink" : "bg-line")} />
-            <span className={cn("hidden text-[13px] font-medium sm:flex sm:items-center sm:gap-1", i === step ? "text-fg" : "text-mute")}>
+            <span className={cn("hidden text-xs font-medium sm:flex sm:items-center sm:gap-1", i === step ? "text-fg" : "text-mute")}>
               {i < step && <Check aria-hidden className="size-3.5" />}
               {s.short}
             </span>
@@ -109,7 +109,7 @@ export function JoinWizard() {
       </ol>
 
       <form noValidate onSubmit={next} className="mt-8">
-        <p className="text-[14px] font-medium text-mute">
+        <p className="text-sm font-medium text-mute">
           Step {step + 1} of {STEPS.length}
         </p>
         <h2 ref={headingRef} tabIndex={-1} className="mt-1 font-display text-3xl font-medium tracking-[-0.04em] outline-none">
@@ -140,7 +140,14 @@ export function JoinWizard() {
         </div>
 
         {last && (
-          <p className="mt-6 text-[14px] text-mute">
+          <p className="mt-6 text-sm text-mute">
+            By joining you agree to our{" "}
+            <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</Link> and{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy Policy</Link>.
+          </p>
+        )}
+        {last && (
+          <p className="mt-2 text-sm text-mute">
             In the demo your membership starts straight away. When the backend is live, this step takes
             the monthly payment securely with Stripe.
           </p>
@@ -162,7 +169,7 @@ export function JoinWizard() {
           </Button>
         </div>
       </form>
-      <p className="mt-6 text-center text-[15px] text-ink-soft">
+      <p className="mt-6 text-center text-sm text-ink-soft">
         Already have an account?{" "}
         <Link href="/signin?next=/account" className="font-medium text-ink underline underline-offset-4">
           Sign in

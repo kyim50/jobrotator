@@ -89,8 +89,8 @@ function Checkout() {
                   ${p.price}
                   <span className="ml-1 text-sm font-normal tracking-normal text-ink-soft">{CURRENCY}</span>
                 </span>
-                <span className="mt-1 text-[14px] text-ink-soft">{p.blurb}</span>
-                <ul className="mt-3 space-y-1 text-[14px]">
+                <span className="mt-1 text-sm text-ink-soft">{p.blurb}</span>
+                <ul className="mt-3 space-y-1 text-sm">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-center gap-2">
                       <Check aria-hidden className="size-3.5 text-ink-soft" />
@@ -119,7 +119,7 @@ function Checkout() {
           )}
           {status.kind === "redirecting" ? "Opening Stripe Checkout" : `Pay $${plan.price} + tax with card`}
         </Button>
-        <p className="text-center text-[13px] text-mute">Sales tax is calculated by Stripe at checkout.</p>
+        <p className="text-center text-xs text-mute">Sales tax is calculated by Stripe at checkout.</p>
       </div>
 
       <div aria-live="polite">
@@ -131,7 +131,7 @@ function Checkout() {
         )}
       </div>
 
-      <div className="flex gap-3 rounded-xl bg-surface p-4 text-[14px] leading-relaxed text-ink-soft">
+      <div className="flex gap-3 rounded-xl bg-surface p-4 text-sm leading-relaxed text-ink-soft">
         <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-fg" />
         <p>
           <strong className="font-medium text-fg">Test mode.</strong> For card, use{" "}

@@ -15,26 +15,15 @@ export function Hero() {
       <HeroField />
       <HeroBubbles />
       <Container className="relative flex flex-col items-center text-center">
-        <p className="orbit-ring mb-7 inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-medium text-ink-soft">
+        <p className="mb-7 inline-flex animate-rise items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-medium text-ink-soft">
           Recruitment <span aria-hidden className="text-line-strong">/</span> Placement{" "}
           <span aria-hidden className="text-line-strong">/</span> Workforce rotation
         </p>
         <h1
           id="hero-title"
-          aria-label="Connecting Talent with Opportunity."
-          className="max-w-4xl font-display text-[clamp(2.6rem,6.6vw,5rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance"
+          className="max-w-4xl animate-rise font-display text-[clamp(2.6rem,6.6vw,5rem)] leading-[1.02] font-medium tracking-[-0.035em] text-balance"
         >
-          {/* Each word rises in turn. */}
-          {["Connecting", "Talent", "with"].map((word, i) => (
-            <span key={word} aria-hidden>
-              <span className="inline-block animate-word-rise" style={{ animationDelay: `${i * 110}ms` }}>
-                {word}
-              </span>{" "}
-            </span>
-          ))}
-          <span aria-hidden className="inline-block animate-word-rise whitespace-nowrap text-ink [animation-delay:330ms]">
-            Opportunity.
-          </span>
+          Connecting Talent with <span className="whitespace-nowrap text-ink">Opportunity.</span>
         </h1>
         <p className="mt-6 max-w-md animate-rise text-base leading-relaxed text-pretty text-ink-soft [animation-delay:80ms] sm:text-lg">
           Find work that fits your life, or find the people who will move your business forward.
@@ -50,7 +39,7 @@ export function Hero() {
           </Button>
         </div>
         <HeroSearch />
-        <p className="mt-4 animate-rise text-[14px] text-ink-soft [animation-delay:320ms]">
+        <p className="mt-4 animate-rise text-sm text-ink-soft [animation-delay:320ms]">
           Not sure where to start?{" "}
           <Link
             href="/jobs?tool=quiz"
@@ -80,7 +69,7 @@ function HeroSearch() {
       <label className="flex items-center gap-3 rounded-xl px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
         <Search aria-hidden className="size-4 shrink-0 text-ink-soft" />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[12px] font-medium text-mute">Search</span>
+          <span className="text-xs font-medium text-mute">Search</span>
           <input
             name="q"
             type="search"
@@ -92,7 +81,7 @@ function HeroSearch() {
       <div className="flex items-center gap-3 rounded-xl px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
         <MapPin aria-hidden className="size-4 shrink-0 text-ink-soft" />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span aria-hidden className="text-[12px] font-medium text-mute">Location</span>
+          <span aria-hidden className="text-xs font-medium text-mute">Location</span>
           <Select
             bare
             hideLabel

@@ -127,9 +127,9 @@ function Dashboard({ state }: { state: PlatformState }) {
                         <li key={o.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3.5 first:pt-0 last:pb-0">
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-medium text-fg">{o.title}</p>
-                            <p className="text-[14px] text-mute">{employerNames.get(o.employerId)}</p>
+                            <p className="text-sm text-mute">{employerNames.get(o.employerId)}</p>
                           </div>
-                          <span className="text-[14px] text-ink-soft tabular-nums">{c.waiting + c.offered} in line</span>
+                          <span className="text-sm text-ink-soft tabular-nums">{c.waiting + c.offered} in line</span>
                           {offer?.respondBy ? (
                             <Chip tone="accent">Answer due {timeLeft(offer.respondBy)}</Chip>
                           ) : (
@@ -144,7 +144,7 @@ function Dashboard({ state }: { state: PlatformState }) {
                   <PanelTitle>Members</PanelTitle>
                   <div className="grid gap-8 md:grid-cols-2">
                     <div>
-                      <h3 className="mb-3 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">By plan</h3>
+                      <h3 className="mb-3 text-xs font-semibold tracking-[0.06em] text-mute uppercase">By plan</h3>
                       <Bars
                         rows={(["standard", "student", "senior", "volunteer"] as const).map((p) => ({
                           label: getMembership(p).name,
@@ -153,7 +153,7 @@ function Dashboard({ state }: { state: PlatformState }) {
                       />
                     </div>
                     <div>
-                      <h3 className="mb-3 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">By primary field</h3>
+                      <h3 className="mb-3 text-xs font-semibold tracking-[0.06em] text-mute uppercase">By primary field</h3>
                       <Bars
                         rows={Object.entries(
                           state.members.reduce<Record<string, number>>((acc, m) => {
@@ -182,8 +182,8 @@ function Dashboard({ state }: { state: PlatformState }) {
         {tab === "buyouts" && <BuyoutsTable state={state} />}
         {tab === "employers" && (
           <Panel className="overflow-x-auto p-0 sm:p-0">
-            <table className="w-full min-w-[40rem] text-left text-[15px]">
-              <thead className="border-b border-line text-[13px] text-mute">
+            <table className="w-full min-w-[40rem] text-left text-sm">
+              <thead className="border-b border-line text-xs text-mute">
                 <tr>
                   {["Company", "Contact", "Location", "Openings", "Joined"].map((h) => (
                     <th key={h} scope="col" className="px-5 py-3 font-medium">
@@ -200,7 +200,7 @@ function Dashboard({ state }: { state: PlatformState }) {
                     </th>
                     <td className="px-5 py-3.5 text-ink-soft">
                       {e.contact}
-                      <span className="block text-[13px] text-mute">{e.email}</span>
+                      <span className="block text-xs text-mute">{e.email}</span>
                     </td>
                     <td className="px-5 py-3.5 text-ink-soft">{e.location}</td>
                     <td className="px-5 py-3.5 text-ink-soft tabular-nums">
@@ -240,7 +240,7 @@ function Bars({ rows }: { rows: { label: string; value: number }[] }) {
   return (
     <ul className="flex flex-col gap-3">
       {rows.map((r) => (
-        <li key={r.label} className="grid grid-cols-[7.5rem_1fr_1.5rem] items-center gap-3 text-[15px]">
+        <li key={r.label} className="grid grid-cols-[7.5rem_1fr_1.5rem] items-center gap-3 text-sm">
           <span className="truncate text-ink-soft">{r.label}</span>
           <span className="h-3 overflow-hidden rounded-full bg-surface">
             <span
@@ -284,7 +284,7 @@ function OpeningsList({
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
             className={cn(
-              "h-9 rounded-xl border px-3.5 text-[14px] font-medium transition-colors",
+              "h-9 rounded-xl border px-3.5 text-sm font-medium transition-colors",
               filter === f.id ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:border-ink hover:text-fg",
             )}
           >
@@ -326,8 +326,8 @@ function MembersTable({ members }: { members: Member[] }) {
         />
       </label>
       <Panel className="overflow-x-auto p-0 sm:p-0">
-        <table className="w-full min-w-[68rem] text-left text-[15px]">
-          <thead className="border-b border-line text-[13px] text-mute">
+        <table className="w-full min-w-[68rem] text-left text-sm">
+          <thead className="border-b border-line text-xs text-mute">
             <tr>
               {["Member", "Skills (1st, 2nd, 3rd)", "Education and certificates", "Plan", "Status", "Placements", "Private notes"].map((h) => (
                 <th key={h} scope="col" className="px-5 py-3 font-medium">
@@ -341,12 +341,12 @@ function MembersTable({ members }: { members: Member[] }) {
               <tr key={m.id} className="align-top">
                 <th scope="row" className="px-5 py-3.5 font-medium text-fg">
                   {m.name}
-                  <span className="block text-[13px] font-normal text-mute">
+                  <span className="block text-xs font-normal text-mute">
                     {m.location}
                     {m.anyLocation && ", will travel"}
                   </span>
                   {m.referredBy && (
-                    <span className="mt-1 block text-[13px] font-normal text-ink-soft">Referred by {m.referredBy}</span>
+                    <span className="mt-1 block text-xs font-normal text-ink-soft">Referred by {m.referredBy}</span>
                   )}
                 </th>
                 <td className="px-5 py-3.5 text-ink-soft">
@@ -369,7 +369,7 @@ function MembersTable({ members }: { members: Member[] }) {
                           <span className="text-fg">
                             {c.name}
                             {c.proof && (
-                              <span className="block text-[12px] text-mute">
+                              <span className="block text-xs text-mute">
                                 Proof: {c.proof.name}
                               </span>
                             )}
@@ -385,7 +385,7 @@ function MembersTable({ members }: { members: Member[] }) {
                               aria-label={`${c.verified ? "Checked" : "Mark as checked"}: ${c.name} for ${m.name}`}
                               onClick={() => platform.verifyCredential(m.id, c.id, !c.verified)}
                               className={cn(
-                                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[13px] font-medium transition-colors",
+                                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors",
                                 c.verified
                                   ? "bg-[#e6f4ec] text-success hover:bg-[#d6ecdf]"
                                   : "border border-ink text-ink hover:bg-ink hover:text-paper",
@@ -407,7 +407,7 @@ function MembersTable({ members }: { members: Member[] }) {
                   </Chip>
                 </td>
                 <td className="px-5 py-3.5 text-ink-soft tabular-nums">{m.placements.length}</td>
-                <td className="px-5 py-3.5 text-[14px] text-mute">
+                <td className="px-5 py-3.5 text-sm text-mute">
                   {m.groups.length ? m.groups.map((g) => GROUP_LABELS[g]).join("; ") : "None"}
                 </td>
               </tr>
@@ -430,7 +430,7 @@ function BuyoutsTable({ state }: { state: PlatformState }) {
         <StatTile tone="ink" icon={DollarSign} label="Startup money paid to members" value={`$${paid.toLocaleString("en-CA")}`} />
         <StatTile icon={DollarSign} label="Waiting to be paid out" value={`$${owed.toLocaleString("en-CA")}`} hint="Accepted buyouts" />
       </div>
-      <p className="text-[15px] text-ink-soft">
+      <p className="text-sm text-ink-soft">
         When an employer buys out a member&apos;s contract to hire them permanently, the buyout is paid to the member as
         startup money for their new job.
       </p>
@@ -438,8 +438,8 @@ function BuyoutsTable({ state }: { state: PlatformState }) {
         <EmptyPanel icon={DollarSign} title="No buyouts yet" />
       ) : (
         <Panel className="overflow-x-auto p-0 sm:p-0">
-          <table className="w-full min-w-[52rem] text-left text-[15px]">
-            <thead className="border-b border-line text-[13px] text-mute">
+          <table className="w-full min-w-[52rem] text-left text-sm">
+            <thead className="border-b border-line text-xs text-mute">
               <tr>
                 {["Member", "Employer and role", "Buyout", "Status", ""].map((h, i) => (
                   <th key={i} scope="col" className="px-5 py-3 font-medium">
@@ -456,14 +456,14 @@ function BuyoutsTable({ state }: { state: PlatformState }) {
                   </th>
                   <td className="px-5 py-3.5 text-ink-soft">
                     {employers.get(b.employerId)}
-                    <span className="block text-[13px] text-mute">{b.role}</span>
+                    <span className="block text-xs text-mute">{b.role}</span>
                   </td>
                   <td className="px-5 py-3.5 font-medium text-fg tabular-nums">${b.amount.toLocaleString("en-CA")}</td>
                   <td className="px-5 py-3.5">
                     <Chip tone={b.status === "offered" ? "accent" : b.status === "declined" ? "outline" : "success"}>
                       {{ offered: "Offered", accepted: "Accepted, pay out", declined: "Declined", paid: "Paid to member" }[b.status]}
                     </Chip>
-                    {b.paidAt && <span className="mt-1 block text-[13px] text-mute">Paid {shortDate(b.paidAt, true)}</span>}
+                    {b.paidAt && <span className="mt-1 block text-xs text-mute">Paid {shortDate(b.paidAt, true)}</span>}
                   </td>
                   <td className="px-5 py-3.5 text-right">
                     {b.status === "accepted" && (

@@ -183,7 +183,7 @@ function Dashboard({ state }: { state: PlatformState }) {
               <Siren aria-hidden className="size-5" />
             </span>
             <p className="mt-4 font-display text-xl font-medium tracking-[-0.03em]">Someone called in sick?</p>
-            <p className="mt-1.5 text-[15px] text-white/80">
+            <p className="mt-1.5 text-sm text-white/80">
               Post same-day cover and the first person in line gets it within minutes. Their job stays theirs.
             </p>
             <Button
@@ -199,7 +199,7 @@ function Dashboard({ state }: { state: PlatformState }) {
           </div>
           <Panel className="p-5 sm:p-6">
             <h2 className="font-display text-lg font-medium tracking-[-0.02em]">Hiring permanently</h2>
-            <p className="mt-1 text-[14px] text-ink-soft">
+            <p className="mt-1 text-sm text-ink-soft">
               Want to keep someone who worked for you? Buy out their contract with Job Rotator. The buyout is paid
               to them as startup money for the new job.
             </p>
@@ -210,7 +210,7 @@ function Dashboard({ state }: { state: PlatformState }) {
             {myBuyouts.length > 0 && (
               <ul className="mt-4 flex flex-col gap-2">
                 {myBuyouts.map((b) => (
-                  <li key={b.id} className="flex items-center justify-between gap-3 rounded-xl bg-surface px-3 py-2.5 text-[14px]">
+                  <li key={b.id} className="flex items-center justify-between gap-3 rounded-xl bg-surface px-3 py-2.5 text-sm">
                     <span className="min-w-0">
                       <span className="block truncate font-medium text-fg">{members.get(b.memberId)?.name ?? "Member"}</span>
                       <span className="block text-mute">
@@ -289,17 +289,17 @@ function PeopleList({
           <li key={member.id} className="rounded-[1rem] border border-line bg-paper p-5 shadow-soft">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex min-w-0 items-start gap-3.5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface font-display text-[15px] font-medium text-ink">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface font-display text-sm font-medium text-ink">
                   {member.name.split(" ").map((p) => p[0]).slice(0, 2).join("")}
                 </span>
                 <div className="min-w-0">
                   <p className="font-medium text-fg">{member.name}</p>
-                  <p className="text-[15px] text-ink-soft">
+                  <p className="text-sm text-ink-soft">
                     {roles.join(", ")} · since {shortDate(since, true)}
                   </p>
                   <a
                     href={`mailto:${member.email}`}
-                    className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-ink underline-offset-4 hover:underline"
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm text-ink underline-offset-4 hover:underline"
                   >
                     <Mail aria-hidden className="size-3.5" />
                     {member.email}

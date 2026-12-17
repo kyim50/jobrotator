@@ -16,12 +16,12 @@ export function SponsoredCard({ partner = SPONSORED_PARTNER }: { partner?: Partn
     >
       <div className="flex items-center justify-between gap-3">
         <PartnerLogo partner={partner} size="sm" />
-        <span className="rounded-full bg-paper px-2.5 py-0.5 text-[12px] font-medium text-ink-soft">Sponsored · Sample</span>
+        <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-medium text-ink-soft">Sponsored · Sample</span>
       </div>
-      <p className="mt-3 text-[15px] leading-relaxed text-fg">{partner.tagline}</p>
+      <p className="mt-3 text-sm leading-relaxed text-fg">{partner.tagline}</p>
       <Link
         href="/sponsors"
-        className="mt-3 inline-flex items-center gap-1 text-[14px] font-medium underline-offset-4 hover:underline"
+        className="mt-3 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
         style={{ color: partner.color }}
       >
         Learn more

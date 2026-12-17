@@ -53,7 +53,7 @@ export function About() {
               sizes="(min-width: 1024px) 700px, 100vw"
               className="-z-10 object-cover object-[60%_40%]"
             />
-            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-medium backdrop-blur-md">
+            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium backdrop-blur-md">
               People first
             </span>
           </div>
@@ -67,7 +67,7 @@ export function About() {
               className={
                 i === 0
                   ? "on-ink relative overflow-hidden rounded-[1rem] bg-ink p-6 text-paper sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
-                  : "rounded-[1rem] bg-surface p-6 sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
+                  : "card p-6 sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
               }
             >
               <v.icon aria-hidden className={i === 0 ? "size-6 text-paper" : "size-6 text-fg"} />
@@ -94,7 +94,7 @@ export function About() {
             </figcaption>
           </div>
           <div>
-            <p className="text-[14px] font-medium text-ink-soft">Leadership</p>
+            <p className="text-sm font-medium text-ink-soft">Leadership</p>
             <p className="mt-3 font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.15] font-normal tracking-[-0.035em] text-balance">
               Job Rotator is led by Chief Executive Officer Sandra Mittoo, and every placement is
               guided by the four values above.

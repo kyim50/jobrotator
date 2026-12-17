@@ -39,7 +39,7 @@ export function HeroBubbles() {
           <Link
             href={`/jobs?category=${encodeURIComponent(b.tag)}`}
             aria-label={`Browse ${b.tag} jobs`}
-            className="group pointer-events-auto flex animate-drift items-center gap-2 rounded-full hover:[animation-play-state:paused] focus-visible:[animation-play-state:paused]"
+            className="group pointer-events-auto flex items-center gap-2 rounded-full"
             style={{ animationDelay: `${-b.delay}s` }}
           >
             {b.tagSide === "left" && <Tag text={b.tag} />}
@@ -56,7 +56,7 @@ export function HeroBubbles() {
 
 function Tag({ text }: { text: string }) {
   return (
-    <span aria-hidden className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-[13px] font-medium text-fg shadow-soft transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+    <span aria-hidden className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-fg shadow-soft transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
       <span className="size-1.5 rounded-full bg-accent" />
       {text}
     </span>

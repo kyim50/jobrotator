@@ -44,7 +44,7 @@ export function ChoiceCards<T extends string>({
     <fieldset aria-describedby={error ? `${name}-error` : hint ? `${name}-hint` : undefined}>
       <legend className="text-sm font-medium text-fg">{legend}</legend>
       {hint && (
-        <p id={`${name}-hint`} className="mt-1 text-[14px] text-mute">
+        <p id={`${name}-hint`} className="mt-1 text-sm text-mute">
           {hint}
         </p>
       )}
@@ -89,14 +89,14 @@ export function ChoiceCards<T extends string>({
                   {c.icon}
                   {c.label}
                 </span>
-                {c.hint && <span className="mt-0.5 text-[14px] leading-snug text-ink-soft">{c.hint}</span>}
+                {c.hint && <span className="mt-0.5 text-sm leading-snug text-ink-soft">{c.hint}</span>}
               </span>
             </label>
           );
         })}
       </div>
       {error && (
-        <p id={`${name}-error`} className="mt-2 text-[14px] font-medium text-danger">
+        <p id={`${name}-error`} className="mt-2 text-sm font-medium text-danger">
           {error}
         </p>
       )}

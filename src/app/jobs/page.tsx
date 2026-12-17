@@ -50,13 +50,13 @@ export default function JobsPage() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end lg:gap-12">
           <div>
             <Eyebrow>Job board</Eyebrow>
-            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.045em]">
+            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em]">
               Find your next role.
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
               Search roles, save the ones you like and apply in a few minutes.
             </p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-mute">
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-mute">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1">
                 <Info aria-hidden className="size-3.5" />
                 Sample listings for demonstration

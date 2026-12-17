@@ -88,8 +88,8 @@ export function ForEmployers() {
             </div>
             <ol className="flex flex-wrap gap-2 px-4 pb-4 sm:px-6">
               {STEPS.map((step, i) => (
-                <li key={step} className="inline-flex items-center gap-2 rounded-full bg-paper/60 py-1 pr-3 pl-1 text-[13px] font-medium">
-                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[12px] text-paper">{i + 1}</span>
+                <li key={step} className="inline-flex items-center gap-2 rounded-full bg-paper/60 py-1 pr-3 pl-1 text-xs font-medium">
+                  <span className="grid size-5 place-items-center rounded-full bg-ink text-xs text-paper">{i + 1}</span>
                   {step}
                 </li>
               ))}
@@ -108,15 +108,15 @@ function ServiceCard({ service }: { service: Service }) {
   const { photo } = service;
   if (!photo) {
     return (
-      <article data-spotlight className="flex min-h-56 flex-col rounded-[1rem] bg-surface p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
+      <article data-spotlight className="card flex min-h-56 flex-col p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
         <div className="flex items-center justify-between">
-          <span className="rounded-full border border-line-strong px-3 py-1 text-[13px] font-medium">{service.tag}</span>
+          <span className="rounded-full border border-line-strong px-3 py-1 text-xs font-medium">{service.tag}</span>
           <span className="grid size-9 place-items-center rounded-full bg-paper">
             <service.icon aria-hidden className="size-4" />
           </span>
         </div>
         <h3 className="mt-auto pt-8 font-display text-xl leading-tight font-medium tracking-[-0.03em]">{service.title}</h3>
-        <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">{service.body}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{service.body}</p>
       </article>
     );
   }
@@ -136,13 +136,13 @@ function ServiceCard({ service }: { service: Service }) {
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(20_18_16/0.85)_12%,rgb(20_18_16/0.1)_72%)]" />
       <div className="flex items-center justify-between">
-        <span className="rounded-full border border-white/50 bg-black/10 px-3 py-1 text-[13px] font-medium backdrop-blur-sm">{service.tag}</span>
+        <span className="rounded-full border border-white/50 bg-black/10 px-3 py-1 text-xs font-medium backdrop-blur-sm">{service.tag}</span>
         <service.icon aria-hidden className="size-4" />
       </div>
       <div className="mt-auto flex items-end justify-between gap-3 pt-8">
         <div className="min-w-0">
           <h3 className="font-display text-xl leading-tight font-medium tracking-[-0.03em] text-balance">{service.title}</h3>
-          <p className="mt-1.5 text-[14px] leading-relaxed text-white/80">{service.body}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-white/80">{service.body}</p>
         </div>
         <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/60 transition-transform duration-300 group-hover:rotate-45">
           <ArrowUpRight aria-hidden className="size-4" />

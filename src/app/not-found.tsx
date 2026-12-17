@@ -12,10 +12,10 @@ export default function NotFound() {
     <PageTransition>
       <Container className="flex flex-col items-center py-28 text-center sm:py-36">
         <LogoMark spin className="size-20 text-fg" />
-        <p className="mt-8 rounded-full border border-line-strong px-3 py-1 text-[13px] font-medium">
+        <p className="mt-8 rounded-full border border-line-strong px-3 py-1 text-xs font-medium">
           404
         </p>
-        <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4rem)] leading-none font-medium tracking-[-0.045em]">
+        <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4rem)] leading-none font-medium tracking-[-0.035em]">
           This page rotated out.
         </h1>
         <p className="mt-5 max-w-md text-ink-soft">

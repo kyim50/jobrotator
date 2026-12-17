@@ -57,7 +57,7 @@ export function JobBoard() {
         <Link
           href={href({ tool: "quiz" })}
           scroll={false}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[14px] font-medium transition-colors hover:bg-tint"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-sm font-medium transition-colors hover:bg-tint"
         >
           <Sparkles aria-hidden className="size-4 text-ink" />
           Work style quiz
@@ -65,7 +65,7 @@ export function JobBoard() {
         <Link
           href={href({ tool: "cv" })}
           scroll={false}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[14px] font-medium transition-colors hover:bg-tint"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-sm font-medium transition-colors hover:bg-tint"
         >
           <FileText aria-hidden className="size-4 text-ink" />
           CV builder
@@ -104,7 +104,7 @@ export function JobBoard() {
                   { value: "newest", label: "Newest first" },
                   { value: "salary", label: "Highest pay" },
                 ]}
-                className="h-10! rounded-xl! text-[14px]"
+                className="h-10! rounded-xl! text-sm"
               />
             </div>
           </div>

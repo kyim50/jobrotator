@@ -55,7 +55,7 @@ function Chip({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "relative inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border pr-4 pl-3 text-[14px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200",
+        "relative inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border pr-4 pl-3 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200",
         pressed ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-ink hover:text-ink",
       )}
     >

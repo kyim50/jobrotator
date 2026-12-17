@@ -74,7 +74,7 @@ export function BuyoutControl({
   return (
     <form onSubmit={submit} noValidate className="mt-3 w-full animate-rise rounded-xl bg-surface p-4">
       <p className="font-medium text-fg">Hire {member.name.split(" ")[0]} permanently</p>
-      <p className="mt-1 text-[14px] text-ink-soft">
+      <p className="mt-1 text-sm text-ink-soft">
         Buy out their contract with Job Rotator. Every dollar is paid to them as startup money for the new job.
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-[10rem_1fr]">

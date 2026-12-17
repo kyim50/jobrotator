@@ -62,7 +62,7 @@ export function RotationLine({
             >
               <span
                 className={cn(
-                  "grid size-9 shrink-0 place-items-center rounded-full font-display text-[15px] font-medium tabular-nums",
+                  "grid size-9 shrink-0 place-items-center rounded-full font-display text-sm font-medium tabular-nums",
                   done ? "bg-line text-mute" : "bg-ink text-paper",
                 )}
               >
@@ -72,7 +72,7 @@ export function RotationLine({
                 <p className={cn("font-medium", done ? "text-mute line-through decoration-1" : "text-fg")}>
                   {reveal && m ? m.name : `Candidate ${i + 1}`}
                 </p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[14px] text-ink-soft">
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-ink-soft">
                   <span>{TIER_LABELS[entry.tier]}</span>
                   <span aria-hidden>·</span>
                   <span className="inline-flex items-center gap-1">
@@ -96,7 +96,7 @@ export function RotationLine({
                   )}
                 </p>
                 {entry.state === "accepted" && m && (
-                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-fg">
+                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg">
                     <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
                       <Mail aria-hidden className="size-3.5" />
                       {m.email}
@@ -124,12 +124,12 @@ export function RotationLine({
         <button
           type="button"
           onClick={() => setAll((v) => !v)}
-          className="mt-3 text-[15px] font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+          className="mt-3 text-sm font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-ink"
         >
           {all ? "Show fewer" : `Show all ${queue.length} in line`}
         </button>
       )}
-      <p className="mt-4 flex items-start gap-2 text-[14px] text-mute">
+      <p className="mt-4 flex items-start gap-2 text-sm text-mute">
         <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
         {view === "employer"
           ? "The order is set by skill match, then city, then who has waited longest. Names appear when someone says yes."

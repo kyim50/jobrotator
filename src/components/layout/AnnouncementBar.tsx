@@ -5,7 +5,7 @@ import Link from "next/link";
 export function AnnouncementBar() {
   return (
     <div className="bg-ink text-paper">
-      <div className="mx-auto flex h-10 w-full max-w-[1320px] items-center justify-center gap-3 px-5 text-[14px] sm:px-8">
+      <div className="mx-auto flex h-10 w-full max-w-[1320px] items-center justify-center gap-3 px-5 text-sm sm:px-8">
         <p className="truncate text-white/80">
           <span className="hidden sm:inline">Permanent, temporary and rotational staffing for growing teams.</span>
           <span className="sm:hidden">Staffing for growing teams.</span>

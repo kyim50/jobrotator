@@ -129,7 +129,7 @@ export function OpeningForm({
         </span>
         <span>
           <span className="block font-medium text-fg">Need cover today?</span>
-          <span className="block text-[14px] text-ink-soft">
+          <span className="block text-sm text-ink-soft">
             Someone called in sick. Fill in the role and we offer it to the first person in line right away.
           </span>
         </span>
@@ -307,7 +307,7 @@ function RequiredCredentials({ value, onChange }: { value: string[]; onChange: (
         <BadgeCheck aria-hidden className="size-4 text-ink" />
         Required certificates <span className="font-normal text-mute">(optional)</span>
       </legend>
-      <p className="mt-1 text-[14px] text-mute">
+      <p className="mt-1 text-sm text-mute">
         Only people who hold these, valid on the start date, join the line. Leave empty if none are needed.
       </p>
       <ul className="mt-3 flex flex-wrap gap-2">
@@ -321,8 +321,8 @@ function RequiredCredentials({ value, onChange }: { value: string[]; onChange: (
                 onClick={() => toggle(name)}
                 className={
                   on
-                    ? "inline-flex h-9 items-center gap-1.5 rounded-xl border border-ink bg-ink px-3.5 text-[14px] font-medium text-paper"
-                    : "inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink"
+                    ? "inline-flex h-9 items-center gap-1.5 rounded-xl border border-ink bg-ink px-3.5 text-sm font-medium text-paper"
+                    : "inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3.5 text-sm font-medium text-fg transition-colors hover:border-ink"
                 }
               >
                 {on ? <Check aria-hidden className="size-3.5" /> : <Plus aria-hidden className="size-3.5" />}

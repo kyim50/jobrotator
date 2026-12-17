@@ -62,6 +62,11 @@ export function EmployerSignUpForm() {
           {!busy && <ArrowRight aria-hidden className="size-4" />}
         </Button>
       </form>
+      <p className="mt-4 text-center text-xs text-mute">
+        By creating an account you agree to our{" "}
+        <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</Link> and{" "}
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy Policy</Link>.
+      </p>
       <p className="mt-6 text-center text-ink-soft">
         Already registered?{" "}
         <Link href="/signin?next=/hire" className="font-medium text-ink underline underline-offset-4">

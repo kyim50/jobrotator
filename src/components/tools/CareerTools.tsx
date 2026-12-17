@@ -63,10 +63,10 @@ export function CareerTools() {
               <t.icon aria-hidden className="size-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[13px] text-mute">{t.prompt}</span>
+              <span className="block text-xs text-mute">{t.prompt}</span>
               <span className="block font-medium text-fg">{t.title}</span>
             </span>
-            <span className="text-[13px] text-mute">{t.meta}</span>
+            <span className="text-xs text-mute">{t.meta}</span>
             <ArrowUpRight aria-hidden className="size-4 text-ink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         ))}

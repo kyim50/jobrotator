@@ -139,13 +139,13 @@ export function HowItWorks() {
             role="tablist"
             aria-label="Choose a path"
             onKeyDown={onKeyDown}
-            className="relative inline-flex self-start rounded-full bg-surface p-1 lg:self-auto"
+            className="relative inline-flex self-start rounded-xl bg-surface p-1 lg:self-auto"
           >
             {/* The highlight slides to the active tab's measured position and width. */}
             <span
               aria-hidden
               className={cn(
-                "absolute inset-y-1 left-0 rounded-full bg-ink",
+                "absolute inset-y-1 left-0 rounded-lg bg-ink",
                 // No slide on the first measurement, only between tabs.
                 pill && "transition-[translate,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
               )}
@@ -165,7 +165,7 @@ export function HowItWorks() {
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "relative rounded-full px-6 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 sm:px-8",
+                  "relative rounded-lg px-6 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 sm:px-8",
                   i === active ? "text-paper" : "text-ink-soft hover:text-fg",
                   // Until the highlight is measured, the active tab carries its own background.
                   i === active && !pill && "bg-ink",
@@ -201,7 +201,7 @@ export function HowItWorks() {
               <p key={tab.id} className="max-w-xs animate-rise font-display text-xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-2xl">
                 {tab.caption}
               </p>
-              <span className="rounded-full border border-white/50 px-3 py-1 text-[13px] font-medium whitespace-nowrap">
+              <span className="rounded-full border border-white/50 px-3 py-1 text-xs font-medium whitespace-nowrap">
                 {tab.label}
               </span>
             </div>
@@ -221,9 +221,9 @@ export function HowItWorks() {
                   key={step.title}
                   data-spotlight
                   style={{ animationDelay: `${i * 80}ms` }}
-                  className="flex flex-1 animate-rise gap-5 rounded-[1rem] bg-surface p-5 sm:p-6"
+                  className="card flex flex-1 animate-rise gap-5 p-5 sm:p-6"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-paper text-fg">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-surface text-ink">
                     <step.icon aria-hidden className="size-5" />
                   </span>
                   <div className="min-w-0">

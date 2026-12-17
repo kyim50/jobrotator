@@ -53,7 +53,7 @@ function InlineSelect({ icon, caption, children }: { icon: React.ReactNode; capt
     <div className="hidden items-center gap-3 rounded-[0.875rem] px-4 py-2 transition-colors hover:bg-surface lg:flex lg:border-l lg:border-line lg:rounded-l-none">
       <span className="text-ink">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span aria-hidden className="text-[12px] font-medium text-mute">
+        <span aria-hidden className="text-xs font-medium text-mute">
           {caption}
         </span>
         {children}
@@ -79,7 +79,7 @@ export function SmallToggle({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors",
+        "inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-sm font-medium whitespace-nowrap transition-colors",
         pressed ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-ink",
       )}
     >
@@ -160,7 +160,7 @@ export function JobFilters({ query, update, savedCount, resultCount }: Props) {
             value={query.location}
             onChange={(e) => update({ location: e.target.value })}
             options={toOptions("Anywhere in Ontario", LOCATIONS)}
-            className="text-[15px] font-medium"
+            className="text-sm font-medium"
           />
         </InlineSelect>
         <InlineSelect icon={<Clock aria-hidden className="size-4" />} caption="Job type">
@@ -171,7 +171,7 @@ export function JobFilters({ query, update, savedCount, resultCount }: Props) {
             value={query.type}
             onChange={(e) => update({ type: e.target.value })}
             options={toOptions("Any type", JOB_TYPES)}
-            className="text-[15px] font-medium"
+            className="text-sm font-medium"
           />
         </InlineSelect>
       </div>

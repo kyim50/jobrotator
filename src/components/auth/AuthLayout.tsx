@@ -79,8 +79,8 @@ export function AuthLayout({
         />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink/50 to-transparent" />
 
-        <div className="absolute top-6 right-6 flex items-center gap-2.5 rounded-full bg-white/95 py-1.5 pr-4 pl-1.5 text-[14px] text-fg shadow-pop">
-          <span className="grid size-7 place-items-center rounded-full bg-accent text-[13px] font-semibold">1</span>
+        <div className="absolute top-6 right-6 flex items-center gap-2.5 rounded-full bg-white/95 py-1.5 pr-4 pl-1.5 text-sm text-fg shadow-pop">
+          <span className="grid size-7 place-items-center rounded-full bg-accent text-xs font-semibold">1</span>
           <span>
             <span className="font-medium">1st in line</span>
             <span className="text-ink-soft"> · Line Cook cover</span>
@@ -88,15 +88,15 @@ export function AuthLayout({
         </div>
 
         <div className="on-ink absolute inset-x-0 bottom-0 p-10 text-paper">
-          <span className="inline-flex items-center gap-2 font-display text-[15px] font-medium tracking-[-0.02em]">
+          <span className="inline-flex items-center gap-2 font-display text-sm font-medium tracking-[-0.02em]">
             <LogoMark spin className="size-5 text-paper" />
             Job Rotator
           </span>
-          <p className="mt-4 max-w-md font-display text-[clamp(2rem,3vw,2.75rem)] leading-[1.02] font-medium tracking-[-0.045em]">
+          <p className="mt-4 max-w-md font-display text-[clamp(2rem,3vw,2.75rem)] leading-[1.02] font-medium tracking-[-0.035em]">
             {panelTitle}
           </p>
           <p className="mt-3 max-w-sm text-white/80">{panelBody}</p>
-          <p className="mt-6 flex items-center gap-2 text-[14px] text-white/75">
+          <p className="mt-6 flex items-center gap-2 text-sm text-white/75">
             <span className="h-px w-8 bg-accent" />
             Offered in order. Never by favourites.
           </p>
@@ -109,8 +109,8 @@ export function AuthLayout({
 export function AuthHeading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
     <div>
-      {eyebrow && <p className="text-[15px] font-medium text-ink">{eyebrow}</p>}
-      <h1 className="mt-1 font-display text-[clamp(2.2rem,5vw,3rem)] leading-[1] font-medium tracking-[-0.045em]">{title}</h1>
+      {eyebrow && <p className="text-sm font-medium text-ink">{eyebrow}</p>}
+      <h1 className="mt-1 font-display text-[clamp(2.2rem,5vw,3rem)] leading-[1] font-medium tracking-[-0.035em]">{title}</h1>
       {children && <p className="mt-3 text-ink-soft">{children}</p>}
     </div>
   );

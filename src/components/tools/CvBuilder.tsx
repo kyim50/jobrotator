@@ -77,7 +77,7 @@ export function CvBuilder() {
       <div className="px-5 py-8 sm:px-8 lg:py-10">
         <div className="mx-auto flex max-w-xl flex-col gap-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-1.5 text-[14px] text-ink-soft" aria-live="polite">
+            <p className="flex items-center gap-1.5 text-sm text-ink-soft" aria-live="polite">
               {savedAt ? (
                 <>
                   <Check aria-hidden className="size-3.5" /> Saved on this device
@@ -195,7 +195,7 @@ export function CvBuilder() {
       {/* Live preview */}
       <div className="border-t border-line bg-surface px-5 py-8 sm:px-8 lg:border-t-0 lg:border-l lg:py-10">
         <div className="sticky top-6">
-          <p className="mb-4 text-[14px] font-medium text-ink-soft">Live preview</p>
+          <p className="mb-4 text-sm font-medium text-ink-soft">Live preview</p>
           <div className="@container mx-auto max-w-[620px]">
             <div className="overflow-hidden rounded-xl shadow-lift">
               <CvPage ref={pageRef} cv={cv} />
@@ -329,7 +329,7 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-[14px] font-medium transition-colors hover:border-ink"
+      className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-sm font-medium transition-colors hover:border-ink"
     >
       <Plus aria-hidden className="size-3.5" />
       {children}

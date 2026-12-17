@@ -50,7 +50,7 @@ export function Header() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative block rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-200",
+                      "group relative block rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200",
                       active ? "text-ink" : "text-fg/75 hover:text-fg",
                     )}
                   >
@@ -88,7 +88,7 @@ export function Header() {
                 <span
                   key={saved.size}
                   aria-hidden
-                  className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[12px] font-semibold text-fg tabular-nums"
+                  className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-xs font-semibold text-fg tabular-nums"
                 >
                   {saved.size}
                 </span>
@@ -172,7 +172,7 @@ export function Header() {
                   className="flex items-center justify-between gap-3 py-4 font-display text-2xl font-medium tracking-[-0.03em]"
                 >
                   {item.label}
-                  <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 font-sans text-[12px] font-medium text-ink-soft">
+                  <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 font-sans text-xs font-medium text-ink-soft">
                     {item.tag}
                   </span>
                 </Link>
@@ -189,7 +189,7 @@ export function Header() {
                   className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
                 >
                   {tool.label}
-                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-[12px] font-medium text-fg">
+                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-xs font-medium text-fg">
                     Tool
                   </span>
                 </Link>

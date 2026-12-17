@@ -43,9 +43,9 @@ function LinePreview() {
       <figcaption className="flex items-center justify-between gap-3">
         <span>
           <span className="block font-medium text-fg">Banquet Server</span>
-          <span className="block text-[14px] text-mute">Example line</span>
+          <span className="block text-sm text-mute">Example line</span>
         </span>
-        <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-medium text-paper">
+        <span className="rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper">
           You are 2nd
         </span>
       </figcaption>
@@ -61,12 +61,12 @@ function LinePreview() {
                   : "flex items-center gap-3 rounded-xl border border-line px-3 py-2.5"
             }
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-medium text-paper">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-sm font-medium text-paper">
               {r.n}
             </span>
             <span>
               <span className="block font-medium text-fg">{r.label}</span>
-              <span className="block text-[13px] text-mute">{r.meta}</span>
+              <span className="block text-xs text-mute">{r.meta}</span>
             </span>
           </li>
         ))}
@@ -82,7 +82,7 @@ export default function JoinPage() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Eyebrow>Create your profile</Eyebrow>
-            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.045em]">
+            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em]">
               Multiple talents. Multiple opportunities.
             </h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
