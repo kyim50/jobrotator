@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, LoaderCircle, Mail, Send } from "lucide-react";
+import { ArrowUpRight, LoaderCircle, Mail, Megaphone, Send } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { FormMessage } from "@/components/ui/FormMessage";
@@ -37,6 +37,24 @@ export function Contact() {
             </div>
             <SubscribeForm />
           </div>
+        </div>
+        <div className="mt-4 flex flex-col gap-4 rounded-[1.75rem] border border-line bg-paper p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div className="flex items-start gap-4">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-paper">
+              <Megaphone aria-hidden className="size-5" />
+            </span>
+            <div>
+              <h3 className="font-display text-xl font-medium tracking-[-0.03em]">Want to sponsor or advertise?</h3>
+              <p className="mt-1 max-w-xl text-ink-soft">
+                Put your brand in front of people looking for work and the teams hiring them, and bring your
+                own staff into the rotation.
+              </p>
+            </div>
+          </div>
+          <Button href="/sponsors" variant="outline" className="self-start sm:self-auto">
+            Sponsor or advertise
+            <ArrowUpRight aria-hidden className="size-4" />
+          </Button>
         </div>
       </Container>
     </section>

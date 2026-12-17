@@ -44,6 +44,31 @@ export const talentRequestSchema = z.object({
   [HONEYPOT_FIELD]: honeypot,
 });
 
+export const SPONSOR_INTERESTS = [
+  "Advertise on the website",
+  "Sponsor a programme",
+  "Advertising plus employee memberships",
+  "Not sure yet",
+] as const;
+
+export const SPONSOR_BUDGETS = [
+  "Prefer to discuss",
+  "Under $1,000",
+  "$1,000 to $10,000",
+  "$10,000 to $50,000",
+  "Over $50,000",
+] as const;
+
+export const sponsorSchema = z.object({
+  company: z.string().trim().min(2, "Please enter your company name.").max(120),
+  contactName: name,
+  email,
+  interest: z.enum(SPONSOR_INTERESTS, { error: "Choose what you are interested in." }),
+  budget: z.enum(SPONSOR_BUDGETS).optional(),
+  message: z.string().trim().max(2000, "Please keep this under 2000 characters.").optional(),
+  [HONEYPOT_FIELD]: honeypot,
+});
+
 export const applySchema = z.object({
   jobId: z.string().min(1),
   name,

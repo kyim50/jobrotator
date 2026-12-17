@@ -18,7 +18,15 @@ export function Header() {
   const { saved } = useSavedJobs();
   const session = usePlatform()?.session ?? null;
   const account = session
-    ? { href: session.role === "member" ? "/account" : session.role === "employer" ? "/hire" : "/admin", label: "My dashboard" }
+    ? {
+        href:
+          session.role === "member"
+            ? "/account"
+            : session.role === "employer"
+              ? "/hire"
+              : "/admin",
+        label: "My dashboard",
+      }
     : { href: "/signin", label: "Sign in" };
 
   return (
@@ -43,7 +51,9 @@ export function Header() {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "block rounded-full px-4 py-1.5 text-[14px] font-medium transition-[background-color,color,box-shadow] duration-200",
-                      active ? "bg-paper text-ink shadow-soft" : "text-fg/80 hover:bg-paper/70 hover:text-fg",
+                      active
+                        ? "bg-paper text-ink shadow-soft"
+                        : "text-fg/80 hover:bg-paper/70 hover:text-fg",
                     )}
                   >
                     {link.label}
@@ -55,22 +65,30 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-end gap-2">
-          <Link
-            href="/jobs?saved=1"
-            aria-label={saved.size ? `Saved jobs (${saved.size})` : "Saved jobs"}
-            className="relative grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-ink"
-          >
-            <Bookmark aria-hidden className={cn("size-4", saved.size > 0 && "fill-current")} />
-            {saved.size > 0 && (
-              <span
-                key={saved.size}
+          {/* Saving is for jobs, so the saved list only shows on the job board. */}
+          {pathname.startsWith("/jobs") && (
+            <Link
+              href="/jobs?saved=1"
+              aria-label={
+                saved.size ? `Saved jobs (${saved.size})` : "Saved jobs"
+              }
+              className="relative grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-ink"
+            >
+              <Bookmark
                 aria-hidden
-                className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[12px] font-semibold text-fg tabular-nums"
-              >
-                {saved.size}
-              </span>
-            )}
-          </Link>
+                className={cn("size-4", saved.size > 0 && "fill-current")}
+              />
+              {saved.size > 0 && (
+                <span
+                  key={saved.size}
+                  aria-hidden
+                  className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[12px] font-semibold text-fg tabular-nums"
+                >
+                  {saved.size}
+                </span>
+              )}
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
@@ -112,8 +130,16 @@ export function Header() {
         </div>
       </div>
 
-      <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title="Menu" side="right">
-        <nav aria-label="Mobile" className="flex h-full flex-col justify-between gap-8 p-5">
+      <Sheet
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        title="Menu"
+        side="right"
+      >
+        <nav
+          aria-label="Mobile"
+          className="flex h-full flex-col justify-between gap-8 p-5"
+        >
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <li key={link.href} className="border-b border-line">
@@ -176,7 +202,12 @@ export function Header() {
               </Link>
             </li>
           </ul>
-          <Button href={session ? account.href : "/signup"} size="lg" onClick={() => setMenuOpen(false)} className="w-full">
+          <Button
+            href={session ? account.href : "/signup"}
+            size="lg"
+            onClick={() => setMenuOpen(false)}
+            className="w-full"
+          >
             {session ? "My dashboard" : "Join free"}
             <ArrowUpRight aria-hidden className="size-4" />
           </Button>

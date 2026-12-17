@@ -50,15 +50,15 @@ export function Logo({
       href="/"
       aria-label="Job Rotator home"
       className={cn(
-        "group inline-flex items-center gap-2.5 rounded-lg",
+        "group inline-flex items-center gap-3 rounded-lg",
         tone === "ink" ? "text-ink" : "text-paper",
         className,
       )}
     >
       <span className={cn("inline-flex", intro && "animate-spin-once")}>
-        <LogoMark className="size-9" />
+        <LogoMark className="size-10 sm:size-12" />
       </span>
-      <span className="font-display text-[1.45rem] leading-none font-medium tracking-[-0.03em]">
+      <span className="font-display text-[1.55rem] leading-none font-medium tracking-[-0.03em] sm:text-[1.8rem]">
         Job Rotator
       </span>
     </Link>

@@ -29,6 +29,7 @@ const COLUMNS = [
       { href: "/hire", label: "Post an opening" },
       { href: "/#employers-form", label: "Request talent" },
       { href: "/#employers", label: "Our services" },
+      { href: "/sponsors", label: "Sponsor or advertise" },
     ],
   },
 ];

@@ -61,6 +61,11 @@ so every flow can be tried before the backend exists.
   stored. Sample accounts use the password `demo1234` and can be filled in
   with one tap on the sign in page.
 
+- **Sponsors (`/sponsors`)**: options for companies to advertise on the site,
+  sponsor a programme, or combine advertising with memberships for their own
+  staff, plus an enquiry form (`/api/sponsor`, same validation, honeypot and
+  email delivery as the other forms).
+
 ### How the rotation works (`src/lib/platform/rotation.ts`)
 
 Pure functions, ready to run on the server unchanged. The line for an opening
