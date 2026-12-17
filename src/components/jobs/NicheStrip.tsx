@@ -59,7 +59,7 @@ function Chip({
         pressed ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-ink hover:text-ink",
       )}
     >
-      <span className={pressed ? "text-accent" : "text-ink"}>{children}</span>
+      <span className={pressed ? "text-paper" : "text-ink"}>{children}</span>
       {label}
       <span className="sr-only">, {count} {count === 1 ? "role" : "roles"}</span>
     </button>

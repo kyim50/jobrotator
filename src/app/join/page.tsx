@@ -38,7 +38,7 @@ function LinePreview() {
   return (
     <figure
       aria-label="Example: you are second in line for a banquet server role"
-      className="mt-10 hidden rounded-[1.5rem] border border-line bg-paper p-5 shadow-[0_30px_60px_-40px_rgb(20_26_46/0.35)] lg:block"
+      className="mt-10 hidden rounded-[1.5rem] border border-line bg-paper p-5 shadow-soft lg:block"
     >
       <figcaption className="flex items-center justify-between gap-3">
         <span>

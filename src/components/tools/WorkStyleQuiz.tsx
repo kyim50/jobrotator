@@ -215,8 +215,8 @@ export function WorkStyleQuiz() {
                 className={cn(
                   "group relative flex animate-rise items-center gap-4 overflow-hidden rounded-[1.25rem] border p-4 text-left transition-[border-color,background-color,transform,box-shadow] duration-200 active:scale-[0.99] sm:p-5",
                   isPicked
-                    ? "border-ink bg-ink text-paper shadow-[0_20px_40px_-24px_rgb(27_58_154/0.7)]"
-                    : "border-line bg-paper hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_34px_-26px_rgb(27_58_154/0.6)]",
+                    ? "border-ink bg-ink text-paper shadow-lift"
+                    : "border-line bg-paper hover:-translate-y-0.5 hover:border-ink hover:shadow-lift",
                 )}
               >
                 <span
@@ -282,11 +282,11 @@ function QuizIntro({ onStart }: { onStart: () => void }) {
           { src: nurse, cls: "left-[30%] top-0 w-[42%] z-10 rotate-2" },
           { src: builder, cls: "right-0 top-12 w-[40%] rotate-3" },
         ].map((t, i) => (
-          <div key={i} className={cn("absolute overflow-hidden rounded-[1.5rem] border-4 border-paper shadow-[0_30px_60px_-30px_rgb(20_26_46/0.5)]", t.cls)}>
+          <div key={i} className={cn("absolute overflow-hidden rounded-[1.5rem] border-4 border-paper shadow-lift", t.cls)}>
             <Image src={t.src} alt="" placeholder="blur" sizes="220px" className="aspect-[3/4] w-full object-cover" />
           </div>
         ))}
-        <div className="absolute right-6 bottom-0 left-6 z-20 flex items-center gap-3 rounded-2xl bg-paper p-3.5 shadow-[0_20px_50px_-20px_rgb(20_26_46/0.45)]">
+        <div className="absolute right-6 bottom-0 left-6 z-20 flex items-center gap-3 rounded-2xl bg-paper p-3.5 shadow-lift">
           <span className="grid size-10 place-items-center rounded-xl bg-ink text-paper">
             <Sparkles className="size-5" />
           </span>
@@ -307,7 +307,7 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
         <div className="on-ink relative animate-rise overflow-hidden rounded-[1.75rem] bg-ink p-7 text-paper sm:p-10">
           <div aria-hidden className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full border-[24px] border-white/[0.06]" />
-          <span className="relative grid size-14 place-items-center rounded-2xl bg-accent text-fg">
+          <span className="relative grid size-14 place-items-center rounded-2xl bg-white/15 text-paper">
             <CategoryIcon category={result.category} className="size-6" />
           </span>
           <p className="relative mt-6 text-white/75">Your work style</p>
@@ -367,7 +367,7 @@ function QuizResult({ result, onRetake }: { result: Result; onRetake: () => void
           <li key={job.id} className="animate-rise" style={{ animationDelay: `${200 + i * 90}ms` }}>
             <Link
               href={`/jobs?id=${job.id}`}
-              className="group flex h-full flex-col rounded-[1.25rem] border border-line bg-paper p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_34px_-26px_rgb(27_58_154/0.6)]"
+              className="group flex h-full flex-col rounded-[1.25rem] border border-line bg-paper p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-lift"
             >
               <span className="flex items-center justify-between">
                 <span className="grid size-10 place-items-center rounded-xl bg-surface text-ink">

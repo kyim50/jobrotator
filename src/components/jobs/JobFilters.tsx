@@ -118,7 +118,7 @@ export function JobFilters({ query, update, savedCount, resultCount }: Props) {
     <div
       role="search"
       aria-label="Filter jobs"
-      className="rounded-[1.75rem] border border-line bg-paper p-2 shadow-[0_24px_60px_-40px_rgb(20_26_46/0.35)]"
+      className="rounded-[1.75rem] border border-line bg-paper p-2 shadow-soft"
     >
       {/* Search, with location and job type inline on desktop. */}
       <div className="grid gap-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] lg:items-center">

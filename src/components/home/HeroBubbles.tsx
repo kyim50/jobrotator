@@ -43,7 +43,7 @@ export function HeroBubbles() {
             style={{ animationDelay: `${-b.delay}s` }}
           >
             {b.tagSide === "left" && <Tag text={b.tag} />}
-            <div className={cn("relative overflow-hidden rounded-full border-[3px] border-paper shadow-[0_12px_30px_-12px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:scale-110", b.size)}>
+            <div className={cn("relative overflow-hidden rounded-full border-[3px] border-paper shadow-soft transition-transform duration-300 group-hover:scale-110", b.size)}>
               <Image src={b.src} alt="" fill sizes="80px" className="object-cover" />
             </div>
             {b.tagSide === "right" && <Tag text={b.tag} />}
@@ -56,7 +56,7 @@ export function HeroBubbles() {
 
 function Tag({ text }: { text: string }) {
   return (
-    <span aria-hidden className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-[13px] font-medium text-fg shadow-[0_8px_20px_-14px_rgb(0_0_0/0.4)] transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+    <span aria-hidden className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-[13px] font-medium text-fg shadow-soft transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
       <span className="size-1.5 rounded-full bg-accent" />
       {text}
     </span>

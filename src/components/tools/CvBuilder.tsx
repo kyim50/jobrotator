@@ -197,7 +197,7 @@ export function CvBuilder() {
         <div className="sticky top-6">
           <p className="mb-4 text-[14px] font-medium text-ink-soft">Live preview</p>
           <div className="@container mx-auto max-w-[620px]">
-            <div className="overflow-hidden rounded-xl shadow-[0_24px_60px_-30px_rgb(0_0_0/0.35)]">
+            <div className="overflow-hidden rounded-xl shadow-lift">
               <CvPage ref={pageRef} cv={cv} />
             </div>
           </div>

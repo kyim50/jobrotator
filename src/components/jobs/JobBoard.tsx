@@ -59,7 +59,7 @@ export function JobBoard() {
           scroll={false}
           className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[14px] font-medium transition-colors hover:bg-tint"
         >
-          <Sparkles aria-hidden className="size-4 text-accent-deep" />
+          <Sparkles aria-hidden className="size-4 text-ink" />
           Work style quiz
         </Link>
         <Link
@@ -67,7 +67,7 @@ export function JobBoard() {
           scroll={false}
           className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[14px] font-medium transition-colors hover:bg-tint"
         >
-          <FileText aria-hidden className="size-4 text-accent-deep" />
+          <FileText aria-hidden className="size-4 text-ink" />
           CV builder
         </Link>
       </div>

@@ -317,7 +317,7 @@ export function Select({
         aria-label={hideLabel ? label : undefined}
         tabIndex={-1}
         className={cn(
-          "absolute right-0 left-0 z-50 max-h-72 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-paper p-1.5 shadow-[0_24px_60px_-20px_rgb(20_26_46/0.35)]",
+          "absolute right-0 left-0 z-50 max-h-72 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-paper p-1.5 shadow-pop",
           up ? "bottom-full mb-2 origin-bottom" : "top-full mt-2 origin-top",
           open ? "block animate-[menu-in_160ms_cubic-bezier(0.22,1,0.36,1)_both]" : "hidden",
         )}

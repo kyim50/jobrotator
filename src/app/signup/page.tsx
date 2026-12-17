@@ -40,7 +40,7 @@ export default function SignUpPage() {
             <li key={c.href}>
               <Link
                 href={c.href}
-                className="group flex items-start gap-4 rounded-[1.5rem] border border-line bg-paper p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_20px_40px_-28px_rgb(27_58_154/0.5)]"
+                className="group flex items-start gap-4 rounded-[1.5rem] border border-line bg-paper p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-lift"
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink text-paper">
                   <c.icon aria-hidden className="size-5" />

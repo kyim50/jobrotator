@@ -53,7 +53,7 @@ export function CheckoutNotice() {
     <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
       <div
         role="status"
-        className="pointer-events-auto flex max-w-md animate-rise items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-4 text-sm text-paper shadow-[0_20px_50px_-15px_rgb(0_0_0/0.5)]"
+        className="pointer-events-auto flex max-w-md animate-rise items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-4 text-sm text-paper shadow-pop"
       >
         {value.state === "checking" && <LoaderCircle aria-hidden className="size-4 shrink-0 animate-spin" />}
         {value.state === "paid" && <CircleCheck aria-hidden className="size-4 shrink-0 animate-pop" />}

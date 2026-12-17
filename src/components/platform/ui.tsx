@@ -40,7 +40,7 @@ export function StatTile({
     >
       <div className="flex items-center justify-between gap-2">
         <p className={cn("text-sm font-medium", tone === "ink" ? "text-white/80" : "text-ink-soft")}>{label}</p>
-        {Icon && <Icon aria-hidden className={cn("size-4", tone === "ink" ? "text-accent" : "text-ink-soft")} />}
+        {Icon && <Icon aria-hidden className={cn("size-4", tone === "ink" ? "text-white/80" : "text-ink-soft")} />}
       </div>
       <p className="font-display text-3xl font-medium tracking-[-0.04em] tabular-nums">{value}</p>
       {hint && <p className={cn("text-[14px]", tone === "ink" ? "text-white/75" : "text-mute")}>{hint}</p>}

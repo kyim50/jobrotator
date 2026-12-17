@@ -80,7 +80,7 @@ function Dashboard({ state }: { state: PlatformState }) {
     <div className="mt-8">
       {params.get("welcome") && (
         <div className="mb-6 flex animate-rise items-start gap-3 rounded-[1.25rem] bg-ink p-5 text-paper">
-          <PartyPopper aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+          <PartyPopper aria-hidden className="mt-0.5 size-5 shrink-0 text-paper" />
           <p>
             <strong className="font-semibold">Welcome to Job Rotator, {member.name.split(" ")[0]}.</strong>{" "}
             You are now in line for every opening that matches your skills. We will tell you the moment
@@ -543,7 +543,7 @@ function ProfileEditor({ member }: { member: Member }) {
         <PanelTitle>When you can work</PanelTitle>
         <AvailabilitySection {...props} />
       </Panel>
-      <div className="sticky bottom-4 z-10 flex items-center justify-end gap-3 rounded-full border border-line bg-paper/95 p-2 pl-5 shadow-[0_20px_50px_-25px_rgb(27_58_154/0.45)] backdrop-blur">
+      <div className="sticky bottom-4 z-10 flex items-center justify-end gap-3 rounded-full border border-line bg-paper/95 p-2 pl-5 shadow-pop backdrop-blur">
         <p role="status" className="mr-auto text-[15px] text-ink-soft">
           {saved ? "Saved. Your lines are updated." : "Changes update your place in every line."}
         </p>

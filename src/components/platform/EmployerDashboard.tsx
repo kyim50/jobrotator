@@ -146,7 +146,7 @@ function Dashboard({ state }: { state: PlatformState }) {
 
         <aside aria-label="Activity and shortcuts" className="flex flex-col gap-4 lg:sticky lg:top-24">
           <div className="on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper">
-            <span className="grid size-11 place-items-center rounded-full bg-accent text-fg">
+            <span className="grid size-11 place-items-center rounded-full bg-white/15 text-paper">
               <Siren aria-hidden className="size-5" />
             </span>
             <p className="mt-4 font-display text-xl font-medium tracking-[-0.03em]">Someone called in sick?</p>

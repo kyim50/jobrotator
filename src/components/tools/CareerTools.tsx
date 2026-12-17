@@ -57,9 +57,9 @@ export function CareerTools() {
             type="button"
             onClick={() => setTool(t.id)}
             aria-haspopup="dialog"
-            className="group flex w-full items-center gap-3.5 rounded-2xl border border-line bg-paper p-3 pr-4 text-left transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_16px_34px_-26px_rgb(27_58_154/0.6)]"
+            className="group flex w-full items-center gap-3.5 rounded-2xl border border-line bg-paper p-3 pr-4 text-left transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-lift"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-accent">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-paper">
               <t.icon aria-hidden className="size-5" />
             </span>
             <span className="min-w-0 flex-1">

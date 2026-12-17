@@ -23,6 +23,12 @@
   --color-danger: #b42318;
   --color-success: #1f7a4d;
 
+  /* Three soft shadows, used everywhere: resting cards, hover lift, and
+     floating layers such as menus, dialogs and toasts. */
+  --shadow-soft: 0 1px 2px rgb(20 26 46 / 0.04), 0 6px 18px -10px rgb(20 26 46 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(20 26 46 / 0.04), 0 12px 26px -14px rgb(20 26 46 / 0.18);
+  --shadow-pop: 0 4px 10px -4px rgb(20 26 46 / 0.08), 0 18px 40px -20px rgb(20 26 46 / 0.22);
+
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
