@@ -193,7 +193,12 @@
 }
 
 @layer base {
+  /* No rubber-band bounce at the page edges, so nothing white flashes
+     above the royal blue ribbon. Where a browser bounces anyway, the
+     page behind is royal blue to continue the ribbon. */
   html {
+    background-color: var(--color-ink);
+    overscroll-behavior-y: none;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
