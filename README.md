@@ -142,6 +142,13 @@ src/
   lib/            schemas, form hook, URL state, hooks, formatting
 ```
 
+## Photo credits
+
+Photos in `src/assets/welcome-*` and `src/assets/collage-*` come from
+[Pexels](https://www.pexels.com/license/) (free for commercial use, no
+attribution required): photos 9576020, 3768131, 8124423, 6590934, 5439145,
+4487421, 6129496 and 9491824. They were cropped and compressed for the site.
+
 ## Notes
 The job listings and companies are invented sample data for demonstration only.
 

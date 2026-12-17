@@ -15,11 +15,7 @@ export default function RegisterPage() {
     <PageTransition>
       <AuthLayout
         panelTitle="Post it once. The rotation does the rest."
-        points={[
-          "Offered to the best-matched person in line, then the next",
-          "Same-day cover when someone calls in sick",
-          "Fair by design: names appear only when someone says yes",
-        ]}
+        panelBody="Offered to the best-matched person in line, then the next. Names appear only when someone says yes."
       >
         <EmployerSignUpForm />
       </AuthLayout>
