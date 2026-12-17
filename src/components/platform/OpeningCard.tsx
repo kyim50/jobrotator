@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Pause, Play, X } from "lucide-react";
+import { BadgeCheck, ChevronDown, Pause, Play, X } from "lucide-react";
 import { useState } from "react";
 import { CategoryIcon } from "@/components/jobs/CategoryIcon";
 import { Button } from "@/components/ui/Button";
@@ -54,6 +54,12 @@ export function OpeningCard({
           <span className="mt-2.5 flex flex-wrap gap-1.5">
             <KindChip kind={opening.kind} />
             {opening.coverReason && <Chip>{opening.coverReason}</Chip>}
+            {opening.requiredCredentials.map((c) => (
+              <Chip key={c} tone="outline">
+                <BadgeCheck aria-hidden className="size-3.5" />
+                {c}
+              </Chip>
+            ))}
             <Chip>{formatPay(opening.pay)}</Chip>
             <Chip>
               {opening.spots} {opening.spots === 1 ? "spot" : "spots"}

@@ -67,6 +67,12 @@ the role; a pass or an unanswered offer moves it to the next person. The
 answer window fits the urgency: two days for later starts, two hours for
 same-day cover. Unpaid roles only go to members who chose volunteering.
 
+Members list degrees, diplomas, certificates and licences (with expiry dates).
+Openings can require certificates such as Food Handler or Working at Heights:
+only members holding a valid one on the start date join the line, and members
+who match except for a certificate are told which one would open the door.
+The admin marks credentials as checked.
+
 ### For the backend
 
 Screens only call the `platform` API and `usePlatform()`. Replacing those

@@ -10,6 +10,7 @@ import {
   issues,
   memberAvailabilitySchema,
   memberBasicsSchema,
+  memberCredentialsSchema,
   memberPlanSchema,
   memberSkillsSchema,
 } from "@/lib/platform/schemas";
@@ -17,6 +18,7 @@ import { platform } from "@/lib/platform/store";
 import {
   AvailabilitySection,
   BasicsSection,
+  CredentialsSection,
   draftToInput,
   emptyDraft,
   PlanSection,
@@ -24,15 +26,20 @@ import {
   type MemberDraft,
 } from "./MemberFields";
 
-const STEPS: { title: string; intro: string; schema: z.ZodType }[] = [
-  { title: "About you", intro: "The basics, so employers can reach you once you say yes.", schema: memberBasicsSchema },
+const STEPS: { title: string; short: string; intro: string; schema: z.ZodType }[] = [
+  { title: "About you", short: "About you", intro: "The basics, so employers can reach you once you say yes.", schema: memberBasicsSchema },
   {
-    title: "Your skills",
+    title: "Your skills", short: "Skills",
     intro: "Most agencies ask for one. We ask for up to three, so more doors can open for you.",
     schema: memberSkillsSchema,
   },
-  { title: "When you can work", intro: "Tell us what fits your life right now. You can change it any time.", schema: memberAvailabilitySchema },
-  { title: "Your membership", intro: "Priced by stage of life. Every plan gets the same place in line.", schema: memberPlanSchema },
+  {
+    title: "Education and certificates", short: "Education",
+    intro: "Degrees, diplomas and certificates such as Food Handler or Working at Heights. Some roles need them.",
+    schema: memberCredentialsSchema,
+  },
+  { title: "When you can work", short: "Availability", intro: "Tell us what fits your life right now. You can change it any time.", schema: memberAvailabilitySchema },
+  { title: "Your membership", short: "Membership", intro: "Priced by stage of life. Every plan gets the same place in line.", schema: memberPlanSchema },
 ];
 
 export function JoinWizard() {
@@ -77,13 +84,13 @@ export function JoinWizard() {
 
   return (
     <div className="rounded-[1.75rem] border border-line bg-paper p-5 sm:p-8">
-      <ol aria-label="Steps" className="grid grid-cols-4 gap-2">
+      <ol aria-label="Steps" className="grid grid-cols-5 gap-2">
         {STEPS.map((s, i) => (
           <li key={s.title} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
             <span className={cn("h-1.5 rounded-full transition-colors duration-500", i <= step ? "bg-ink" : "bg-line")} />
             <span className={cn("hidden text-[13px] font-medium sm:flex sm:items-center sm:gap-1", i === step ? "text-fg" : "text-mute")}>
               {i < step && <Check aria-hidden className="size-3.5" />}
-              {s.title}
+              {s.short}
             </span>
           </li>
         ))}
@@ -101,8 +108,9 @@ export function JoinWizard() {
         <div key={step} className="animate-rise">
           {step === 0 && <BasicsSection {...props} />}
           {step === 1 && <SkillsSection {...props} />}
-          {step === 2 && <AvailabilitySection {...props} />}
-          {step === 3 && <PlanSection {...props} />}
+          {step === 2 && <CredentialsSection {...props} />}
+          {step === 3 && <AvailabilitySection {...props} />}
+          {step === 4 && <PlanSection {...props} />}
         </div>
 
         {last && (

@@ -4,7 +4,7 @@
  */
 import { z } from "zod";
 import { CATEGORIES, LOCATIONS } from "@/data/jobs";
-import { COVER_REASONS, GROUPS, WORK_KINDS } from "./types";
+import { COVER_REASONS, CREDENTIAL_KINDS, GROUPS, WORK_KINDS } from "./types";
 
 const text = (max: number) => z.string().trim().max(max);
 const required = (msg: string, max = 120) => z.string().trim().min(1, msg).max(max);
@@ -33,6 +33,20 @@ export const memberSkillsSchema = z.object({
     .refine((list) => new Set(list.map((s) => s.field)).size === list.length, {
       message: "Pick a different field for each skill.",
     }),
+});
+
+export const credentialSchema = z.object({
+  id: z.string(),
+  kind: z.enum(CREDENTIAL_KINDS),
+  name: required("Name the degree or certificate.", 100),
+  issuer: text(100),
+  year: z.string().trim().regex(/^(19|20)\d{2}$|^$/, "Use a four-digit year, such as 2021."),
+  expires: z.iso.date().nullable(),
+  verified: z.boolean(),
+});
+
+export const memberCredentialsSchema = z.object({
+  credentials: z.array(credentialSchema).max(12, "Add up to 12."),
 });
 
 export const memberAvailabilitySchema = z.object({
@@ -68,6 +82,7 @@ export const openingSchema = z
     pay: z.object({ amount: z.number().positive("Pay must be above zero."), period: z.enum(["hour", "year"]) }).nullable(),
     summary: required("Describe the work in a sentence or two.", 600),
     requirements: z.array(text(140)).max(8),
+    requiredCredentials: z.array(text(100)).max(6),
     spots: z.number().int().min(1, "At least one person.").max(50),
   })
   .refine((o) => o.kind !== "cover" || o.coverReason !== null, {

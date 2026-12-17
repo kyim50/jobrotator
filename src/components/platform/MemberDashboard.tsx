@@ -2,6 +2,8 @@
 
 import {
   Award,
+  BadgeCheck,
+  KeyRound,
   BellRing,
   Briefcase,
   CalendarDays,
@@ -24,11 +26,12 @@ import { CategoryIcon } from "@/components/jobs/CategoryIcon";
 import { cn } from "@/lib/format";
 import { dateRange, duration, formatPay, ordinal, shortDate, TIER_LABELS, timeLeft } from "@/lib/platform/format";
 import { getMembership } from "@/lib/platform/membership";
-import { matchTier, placeInLine } from "@/lib/platform/rotation";
+import { eligibleButForCredentials, matchTier, missingCredentials, placeInLine } from "@/lib/platform/rotation";
 import {
   issues,
   memberAvailabilitySchema,
   memberBasicsSchema,
+  memberCredentialsSchema,
   memberPlanSchema,
   memberSkillsSchema,
 } from "@/lib/platform/schemas";
@@ -37,6 +40,7 @@ import type { Member, Opening, PlatformState } from "@/lib/platform/types";
 import {
   AvailabilitySection,
   BasicsSection,
+  CredentialsSection,
   draftFromMember,
   draftToInput,
   PlanSection,
@@ -65,6 +69,12 @@ function Dashboard({ state }: { state: PlatformState }) {
     .filter((x): x is { opening: Opening; place: number } => x.place !== null && !offers.includes(x.opening))
     .sort((a, b) => a.place - b.place);
   const references = member.placements.filter((p) => p.reference).length;
+  // Openings that fit except for a certificate: show which one would open the door.
+  const unlock = member.status === "available"
+    ? open
+        .filter((o) => eligibleButForCredentials(member, o))
+        .map((o) => ({ opening: o, missing: missingCredentials(member, o) }))
+    : [];
 
   return (
     <div className="mt-8">
@@ -151,6 +161,34 @@ function Dashboard({ state }: { state: PlatformState }) {
                 ahead by hand, and your plan never changes your place.
               </p>
             </Panel>
+            {unlock.length > 0 && (
+              <Panel>
+                <PanelTitle>Open more doors</PanelTitle>
+                <ul className="flex flex-col gap-3">
+                  {unlock.map(({ opening, missing }) => {
+                    const renew = member.credentials.some((c) => missing.some((m) => m.toLowerCase() === c.name.toLowerCase()));
+                    return (
+                      <li key={opening.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-surface p-4">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-fg">
+                          <KeyRound aria-hidden className="size-4" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-medium text-fg">
+                            {renew ? "Renew" : "Get"} {missing.join(" and ")} to join the line for {opening.title}
+                          </p>
+                          <p className="text-[15px] text-ink-soft">
+                            {employerName(state, opening.employerId)} · {opening.location} · {dateRange(opening.start, opening.end)}
+                          </p>
+                        </div>
+                        <Button size="sm" variant="outline" onClick={() => setTab("profile")}>
+                          {renew ? "Update certificate" : "Add certificate"}
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Panel>
+            )}
             </div>
             <aside aria-label="Your profile at a glance" className="flex flex-col gap-4 lg:sticky lg:top-24">
               <ProfileCard member={member} onEdit={() => setTab("profile")} />
@@ -227,6 +265,31 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
             </li>
           )}
         </ol>
+        <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Education and certificates</h3>
+        {member.credentials.length === 0 ? (
+          <p className="mt-2 text-[15px] text-ink-soft">None added yet.</p>
+        ) : (
+          <ul className="mt-2.5 flex flex-col gap-2">
+            {member.credentials.map((c) => {
+              const expired = c.expires !== null && c.expires < new Date().toLocaleDateString("en-CA");
+              return (
+                <li key={c.id} className="flex items-start gap-2.5">
+                  <BadgeCheck
+                    aria-hidden
+                    className={cn("mt-0.5 size-4 shrink-0", c.verified && !expired ? "text-success" : "text-mute")}
+                  />
+                  <span className="min-w-0 text-[15px]">
+                    <span className="block font-medium text-fg">{c.name}</span>
+                    <span className="block text-[13px] text-mute">
+                      {[c.issuer, c.year].filter(Boolean).join(", ")}
+                      {expired ? " · Expired" : c.verified ? " · Checked" : " · Waiting for a check"}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
         <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Open to</h3>
         <p className="mt-2 flex flex-wrap gap-1.5">
           {member.kinds.map((k) => (
@@ -339,6 +402,17 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
             regular person keeps their job and returns when this ends.
           </p>
         )}
+        {opening.requiredCredentials.length > 0 && (
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-[15px] text-ink-soft">
+            <span className="font-medium text-fg">Required:</span>
+            {opening.requiredCredentials.map((c) => (
+              <Chip key={c} tone="success">
+                <BadgeCheck aria-hidden className="size-3.5" />
+                {c}, you hold it
+              </Chip>
+            ))}
+          </p>
+        )}
         {opening.requirements.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2">
             {opening.requirements.map((r) => (
@@ -435,7 +509,7 @@ function ProfileEditor({ member }: { member: Member }) {
     e.preventDefault();
     const input = draftToInput(draft);
     const found: Record<string, string> = {};
-    for (const schema of [memberBasicsSchema, memberSkillsSchema, memberAvailabilitySchema]) {
+    for (const schema of [memberBasicsSchema, memberSkillsSchema, memberCredentialsSchema, memberAvailabilitySchema]) {
       const r = schema.safeParse(input);
       if (!r.success) Object.assign(found, issues(r.error));
     }
@@ -460,6 +534,10 @@ function ProfileEditor({ member }: { member: Member }) {
       <Panel>
         <PanelTitle>Your three skills</PanelTitle>
         <SkillsSection {...props} />
+      </Panel>
+      <Panel>
+        <PanelTitle>Education and certificates</PanelTitle>
+        <CredentialsSection {...props} />
       </Panel>
       <Panel>
         <PanelTitle>When you can work</PanelTitle>

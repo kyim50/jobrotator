@@ -24,7 +24,7 @@ export function openingToJob(o: Opening, state: PlatformState): Job {
     posted: o.posted.slice(0, 10),
     summary: o.summary,
     responsibilities: [],
-    requirements: o.requirements,
+    requirements: [...o.requiredCredentials.map((c) => `${c} (required)`), ...o.requirements],
   };
 }
 

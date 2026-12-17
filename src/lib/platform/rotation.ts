@@ -35,7 +35,37 @@ export function matchTier(member: Member, opening: Opening): 0 | 1 | 2 | null {
   return i === 0 || i === 1 || i === 2 ? i : null;
 }
 
+function key(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Required certificates this member does not hold, or that expire before the
+ * work starts. Names match loosely, so "Food handler cert." counts as
+ * "Food Handler Certificate".
+ */
+export function missingCredentials(member: Member, opening: Opening) {
+  return opening.requiredCredentials.filter((required) => {
+    const want = key(required);
+    return !member.credentials.some((c) => {
+      const have = key(c.name);
+      const matches = have === want || have.includes(want) || want.includes(have);
+      const current = !c.expires || c.expires >= opening.start;
+      return have.length > 2 && matches && current;
+    });
+  });
+}
+
+/** Everything except certificates lines up: used to tell members which certificate would open a door. */
+export function eligibleButForCredentials(member: Member, opening: Opening) {
+  return basicEligibility(member, opening) && missingCredentials(member, opening).length > 0;
+}
+
 export function isEligible(member: Member, opening: Opening) {
+  return basicEligibility(member, opening) && missingCredentials(member, opening).length === 0;
+}
+
+function basicEligibility(member: Member, opening: Opening) {
   if (member.status !== "available") return false;
   if (matchTier(member, opening) === null) return false;
   if (!member.kinds.includes(opening.kind)) return false;

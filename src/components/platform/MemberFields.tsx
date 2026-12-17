@@ -1,11 +1,16 @@
 "use client";
 
-import { Lock, Plus, X } from "lucide-react";
+import { BadgeCheck, GraduationCap, IdCard, Lock, Plus, X } from "lucide-react";
 import { Checkbox, Input, Select, Textarea } from "@/components/ui/fields";
 import { CATEGORIES, LOCATIONS, type Category, type Location } from "@/data/jobs";
 import { cn } from "@/lib/format";
 import { MEMBERSHIPS, MEMBERSHIP_FEATURES } from "@/lib/platform/membership";
 import {
+  COMMON_CERTIFICATES,
+  CREDENTIAL_KINDS,
+  CREDENTIAL_KIND_LABELS,
+  type Credential,
+  type CredentialKind,
   GROUPS,
   GROUP_LABELS,
   WORK_KINDS,
@@ -39,6 +44,7 @@ export function emptyDraft(): MemberDraft {
     headline: "",
     about: "",
     skills: [{ field: "", title: "", years: "" }],
+    credentials: [],
     kinds: ["cover", "temporary"],
     hours: "either",
     // Empty means "from today"; filled in when the form is submitted.
@@ -306,6 +312,174 @@ export function PlanSection({ value, onChange, errors }: SectionProps) {
           Sample prices in CAD. Paying more never moves anyone up the line.
         </p>
       </div>
+    </div>
+  );
+}
+
+const KIND_ICONS: Record<CredentialKind, typeof GraduationCap> = {
+  degree: GraduationCap,
+  diploma: GraduationCap,
+  certificate: BadgeCheck,
+  licence: IdCard,
+};
+
+function newCredential(kind: CredentialKind, name = ""): Credential {
+  return {
+    id: `c-${Math.random().toString(36).slice(2, 9)}`,
+    kind,
+    name,
+    issuer: "",
+    year: "",
+    expires: null,
+    verified: false,
+  };
+}
+
+/**
+ * Degrees, diplomas, certificates and licences. Many roles need a
+ * certificate, such as Food Handler or Working at Heights, so the common
+ * ones are one tap to add and use the same names employers pick.
+ */
+export function CredentialsSection({ value, onChange, errors }: SectionProps) {
+  const list = value.credentials;
+  const set = (id: string, patch: Partial<Credential>) =>
+    onChange({ credentials: list.map((c) => (c.id === id ? { ...c, ...patch, verified: false } : c)) });
+  const held = new Set(list.map((c) => c.name.toLowerCase()));
+  const quick = COMMON_CERTIFICATES.filter((c) => !held.has(c.toLowerCase())).slice(0, 8);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <datalist id="common-certificates">
+        {COMMON_CERTIFICATES.map((c) => (
+          <option key={c} value={c} />
+        ))}
+      </datalist>
+
+      {list.length === 0 && (
+        <p className="rounded-[1.25rem] bg-surface px-4 py-4 text-ink-soft">
+          No degrees or certificates yet. That is fine: plenty of roles need neither. Add any you have
+          and they open more doors.
+        </p>
+      )}
+
+      {list.map((c, i) => {
+        const Icon = KIND_ICONS[c.kind];
+        const renewable = c.kind === "certificate" || c.kind === "licence";
+        return (
+          <fieldset key={c.id} className="rounded-[1.25rem] border border-line p-4 sm:p-5">
+            <legend className="sr-only">{c.name || CREDENTIAL_KIND_LABELS[c.kind]}</legend>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <span className="flex items-center gap-2.5 font-medium text-fg">
+                <span className="grid size-9 place-items-center rounded-full bg-surface text-ink">
+                  <Icon aria-hidden className="size-4" />
+                </span>
+                {c.name || `New ${CREDENTIAL_KIND_LABELS[c.kind].toLowerCase()}`}
+              </span>
+              <button
+                type="button"
+                onClick={() => onChange({ credentials: list.filter((x) => x.id !== c.id) })}
+                aria-label={`Remove ${c.name || CREDENTIAL_KIND_LABELS[c.kind].toLowerCase()}`}
+                className="grid size-9 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-surface hover:text-fg"
+              >
+                <X aria-hidden className="size-4" />
+              </button>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Select
+                label="Type"
+                value={c.kind}
+                onChange={(e) => set(c.id, { kind: e.target.value as CredentialKind })}
+                options={CREDENTIAL_KINDS.map((k) => ({ value: k, label: CREDENTIAL_KIND_LABELS[k] }))}
+              />
+              <div data-field={`credentials.${i}.name`}>
+                <Input
+                  label="Name"
+                  list={renewable ? "common-certificates" : undefined}
+                  placeholder={renewable ? "Food Handler Certificate" : "Bachelor of Commerce"}
+                  value={c.name}
+                  onChange={(e) => set(c.id, { name: e.target.value })}
+                  error={errors[`credentials.${i}.name`]}
+                />
+              </div>
+              <Input
+                label={renewable ? "Issued by" : "School or college"}
+                optional
+                value={c.issuer}
+                onChange={(e) => set(c.id, { issuer: e.target.value })}
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <div data-field={`credentials.${i}.year`}>
+                  <Input
+                    label="Year"
+                    optional
+                    inputMode="numeric"
+                    maxLength={4}
+                    placeholder="2021"
+                    value={c.year}
+                    onChange={(e) => set(c.id, { year: e.target.value })}
+                    error={errors[`credentials.${i}.year`]}
+                  />
+                </div>
+                {renewable && (
+                  <Input
+                    label="Expires"
+                    optional
+                    type="date"
+                    value={c.expires ?? ""}
+                    onChange={(e) => set(c.id, { expires: e.target.value || null })}
+                  />
+                )}
+              </div>
+            </div>
+          </fieldset>
+        );
+      })}
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => onChange({ credentials: [...list, newCredential("degree")] })}
+          className="flex items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-line-strong px-4 py-4 font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
+        >
+          <GraduationCap aria-hidden className="size-4" />
+          Add a degree or diploma
+        </button>
+        <button
+          type="button"
+          onClick={() => onChange({ credentials: [...list, newCredential("certificate")] })}
+          className="flex items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-line-strong px-4 py-4 font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
+        >
+          <BadgeCheck aria-hidden className="size-4" />
+          Add a certificate or licence
+        </button>
+      </div>
+
+      {quick.length > 0 && (
+        <div>
+          <p className="text-[14px] font-medium text-ink-soft">Common certificates, one tap to add</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {quick.map((name) => (
+              <li key={name}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChange({
+                      credentials: [...list, newCredential(name.toLowerCase().includes("licence") ? "licence" : "certificate", name)],
+                    })
+                  }
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink hover:text-ink"
+                >
+                  <Plus aria-hidden className="size-3.5" />
+                  {name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="text-[14px] text-mute">
+        The Job Rotator team checks certificates before your first placement. Checked ones show a tick.
+      </p>
     </div>
   );
 }

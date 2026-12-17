@@ -1,6 +1,6 @@
 "use client";
 
-import { Info, Mail, MapPin, Phone } from "lucide-react";
+import { BadgeCheck, Info, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/format";
 import { TIER_LABELS, timeLeft } from "@/lib/platform/format";
@@ -78,6 +78,15 @@ export function RotationLine({
                     <MapPin aria-hidden className="size-3.5" />
                     {entry.sameCity ? "Same city" : "Will travel"}
                   </span>
+                  {opening.requiredCredentials.length > 0 && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <BadgeCheck aria-hidden className="size-3.5" />
+                        Certificates checked
+                      </span>
+                    </>
+                  )}
                   {entry.state === "offered" && entry.respondBy && (
                     <>
                       <span aria-hidden>·</span>

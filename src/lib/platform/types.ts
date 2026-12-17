@@ -42,6 +42,49 @@ export const GROUP_LABELS: Record<Group, string> = {
   "fair-chance": "Looking for a fair chance after a past record",
 };
 
+/** Degrees, diplomas, certificates and licences. */
+export const CREDENTIAL_KINDS = ["degree", "diploma", "certificate", "licence"] as const;
+export type CredentialKind = (typeof CREDENTIAL_KINDS)[number];
+
+export const CREDENTIAL_KIND_LABELS: Record<CredentialKind, string> = {
+  degree: "Degree",
+  diploma: "Diploma",
+  certificate: "Certificate",
+  licence: "Licence",
+};
+
+export type Credential = {
+  id: string;
+  kind: CredentialKind;
+  /** "Food Handler Certificate", "Bachelor of Commerce". */
+  name: string;
+  /** School, college or the body that issued it. */
+  issuer: string;
+  year: string;
+  /** YYYY-MM-DD, for certificates that must be renewed. */
+  expires: string | null;
+  /** Checked by the Job Rotator team. */
+  verified: boolean;
+};
+
+/**
+ * Certificates employers most often require, so members and employers pick
+ * the same names and the rotation can match them.
+ */
+export const COMMON_CERTIFICATES = [
+  "Food Handler Certificate",
+  "Smart Serve",
+  "Working at Heights",
+  "WHMIS",
+  "Standard First Aid and CPR",
+  "Forklift Operator",
+  "PSW Certificate",
+  "Registered Practical Nurse licence",
+  "G Driver's Licence",
+  "Security Guard Licence",
+  "Police Check",
+] as const;
+
 export type Placement = {
   id: string;
   openingId: string;
@@ -66,6 +109,7 @@ export type Member = {
   about: string;
   /** Primary, second and third skill, in that order. The third is optional. */
   skills: Skill[];
+  credentials: Credential[];
   kinds: WorkKind[];
   hours: "full" | "part" | "either";
   availableFrom: string;
@@ -129,6 +173,8 @@ export type Opening = {
   pay: { amount: number; period: "hour" | "year" } | null;
   summary: string;
   requirements: string[];
+  /** Certificates or licences someone must hold to join the line. */
+  requiredCredentials: string[];
   spots: number;
   status: OpeningStatus;
   posted: string;

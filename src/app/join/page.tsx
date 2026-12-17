@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const POINTS = [
-  "Up to three skills, so more doors open for you",
+  "Up to three skills, plus every degree and certificate you hold",
   "See your exact place in line for every opening",
   "Offers come to you in order. No favourites, no waiting by the phone",
   "Cover roles build experience and references, two months at a time",

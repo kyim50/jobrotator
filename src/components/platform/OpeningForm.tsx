@@ -1,13 +1,13 @@
 "use client";
 
-import { Siren } from "lucide-react";
+import { BadgeCheck, Check, Plus, Siren } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/fields";
 import { CATEGORIES, LOCATIONS, type Category, type Location } from "@/data/jobs";
 import { issues, openingSchema } from "@/lib/platform/schemas";
 import type { NewOpening } from "@/lib/platform/store";
-import { COVER_REASONS, WORK_KINDS, WORK_KIND_LABELS, type CoverReason, type Employer, type WorkKind } from "@/lib/platform/types";
+import { COMMON_CERTIFICATES, COVER_REASONS, WORK_KINDS, WORK_KIND_LABELS, type CoverReason, type Employer, type WorkKind } from "@/lib/platform/types";
 import { ChoiceCards } from "./choices";
 
 type Draft = {
@@ -26,6 +26,7 @@ type Draft = {
   period: "hour" | "year";
   summary: string;
   requirements: string;
+  requiredCredentials: string[];
   spots: string;
 };
 
@@ -50,6 +51,7 @@ function blank(employer: Employer | null): Draft {
     period: "hour",
     summary: "",
     requirements: "",
+    requiredCredentials: [],
     spots: "1",
   };
 }
@@ -100,6 +102,7 @@ export function OpeningForm({
       pay: d.paid === "volunteer" ? null : { amount: Number(d.amount) || 0, period: d.period },
       summary: d.summary,
       requirements: d.requirements.split("\n").map((r) => r.trim()).filter(Boolean),
+      requiredCredentials: d.requiredCredentials,
       spots: Number(d.spots) || 0,
     };
     const parsed = openingSchema.safeParse(candidate);
@@ -262,8 +265,10 @@ export function OpeningForm({
           placeholder="Cover our breakfast line for two weeks while our cook is on vacation."
         />
       </div>
+      <RequiredCredentials value={d.requiredCredentials} onChange={(v) => set("requiredCredentials", v)} />
+
       <Textarea
-        label="Requirements"
+        label="Other requirements"
         optional
         hint="One per line, such as Food handler certificate."
         value={d.requirements}
@@ -282,5 +287,75 @@ export function OpeningForm({
         </Button>
       </div>
     </form>
+  );
+}
+
+/**
+ * Certificates someone must hold to be offered the role. Only members who
+ * hold them, and whose certificate is still valid on the start date, join
+ * the line.
+ */
+function RequiredCredentials({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const [custom, setCustom] = useState("");
+  const options = [...COMMON_CERTIFICATES, ...value.filter((v) => !(COMMON_CERTIFICATES as readonly string[]).includes(v))];
+  const toggle = (name: string) => onChange(value.includes(name) ? value.filter((v) => v !== name) : [...value, name]);
+  function addCustom() {
+    const name = custom.trim();
+    if (name && !value.includes(name)) onChange([...value, name]);
+    setCustom("");
+  }
+  return (
+    <fieldset>
+      <legend className="flex items-center gap-2 text-sm font-medium text-fg">
+        <BadgeCheck aria-hidden className="size-4 text-ink" />
+        Required certificates <span className="font-normal text-mute">(optional)</span>
+      </legend>
+      <p className="mt-1 text-[14px] text-mute">
+        Only people who hold these, valid on the start date, join the line. Leave empty if none are needed.
+      </p>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {options.map((name) => {
+          const on = value.includes(name);
+          return (
+            <li key={name}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggle(name)}
+                className={
+                  on
+                    ? "inline-flex h-9 items-center gap-1.5 rounded-full border border-ink bg-ink px-3.5 text-[14px] font-medium text-paper"
+                    : "inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink"
+                }
+              >
+                {on ? <Check aria-hidden className="size-3.5" /> : <Plus aria-hidden className="size-3.5" />}
+                {name}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-3 flex gap-2">
+        <label className="sr-only" htmlFor="custom-certificate">
+          Another certificate
+        </label>
+        <input
+          id="custom-certificate"
+          value={custom}
+          onChange={(e) => setCustom(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addCustom();
+            }
+          }}
+          placeholder="Another certificate or licence"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-paper px-4 text-base text-fg placeholder:text-mute hover:border-line-strong focus-visible:border-ink focus-visible:ring-4 focus-visible:ring-ink/10 focus-visible:outline-none"
+        />
+        <Button variant="outline" onClick={addCustom} disabled={!custom.trim()}>
+          Add
+        </Button>
+      </div>
+    </fieldset>
   );
 }

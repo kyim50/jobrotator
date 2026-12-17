@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, Building2, CircleCheck, DollarSign, LogOut, Plus, RefreshCw, Search, Users } from "lucide-react";
+import { BadgeCheck, BellRing, Building2, CircleCheck, DollarSign, LogOut, Plus, RefreshCw, Search, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/format";
@@ -277,10 +277,11 @@ function OpeningsList({
 function MembersTable({ members }: { members: Member[] }) {
   const [q, setQ] = useState("");
   const needle = q.trim().toLowerCase();
+  const today = new Date().toLocaleDateString("en-CA");
   const list = members.filter(
     (m) =>
       !needle ||
-      [m.name, m.location, ...m.skills.flatMap((s) => [s.field, s.title])].join(" ").toLowerCase().includes(needle),
+      [m.name, m.location, ...m.skills.flatMap((s) => [s.field, s.title]), ...m.credentials.map((c) => c.name)].join(" ").toLowerCase().includes(needle),
   );
   return (
     <div className="flex flex-col gap-3">
@@ -291,15 +292,15 @@ function MembersTable({ members }: { members: Member[] }) {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search by name, city or skill"
+          placeholder="Search by name, city, skill or certificate"
           className="w-full bg-transparent text-base text-fg placeholder:text-mute focus:outline-none"
         />
       </label>
       <Panel className="overflow-x-auto p-0 sm:p-0">
-        <table className="w-full min-w-[52rem] text-left text-[15px]">
+        <table className="w-full min-w-[68rem] text-left text-[15px]">
           <thead className="border-b border-line text-[13px] text-mute">
             <tr>
-              {["Member", "Skills (1st, 2nd, 3rd)", "Plan", "Status", "Placements", "Private notes"].map((h) => (
+              {["Member", "Skills (1st, 2nd, 3rd)", "Education and certificates", "Plan", "Status", "Placements", "Private notes"].map((h) => (
                 <th key={h} scope="col" className="px-5 py-3 font-medium">
                   {h}
                 </th>
@@ -325,6 +326,38 @@ function MembersTable({ members }: { members: Member[] }) {
                       </li>
                     ))}
                   </ol>
+                </td>
+                <td className="px-5 py-3.5">
+                  {m.credentials.length === 0 ? (
+                    <span className="text-mute">None</span>
+                  ) : (
+                    <ul className="flex flex-col gap-1.5">
+                      {m.credentials.map((c) => (
+                        <li key={c.id} className="flex flex-wrap items-center gap-2">
+                          <span className="text-fg">{c.name}</span>
+                          {c.expires && c.expires < today ? (
+                            <Chip tone="danger">Expired</Chip>
+                          ) : (
+                            <button
+                              type="button"
+                              aria-pressed={c.verified}
+                              aria-label={`${c.verified ? "Checked" : "Mark as checked"}: ${c.name} for ${m.name}`}
+                              onClick={() => platform.verifyCredential(m.id, c.id, !c.verified)}
+                              className={cn(
+                                "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[13px] font-medium transition-colors",
+                                c.verified
+                                  ? "bg-[#e6f4ec] text-success hover:bg-[#d6ecdf]"
+                                  : "border border-ink text-ink hover:bg-ink hover:text-paper",
+                              )}
+                            >
+                              {c.verified ? <BadgeCheck aria-hidden className="size-3.5" /> : null}
+                              {c.verified ? "Checked" : "Check"}
+                            </button>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </td>
                 <td className="px-5 py-3.5 text-ink-soft">{getMembership(m.plan).name}</td>
                 <td className="px-5 py-3.5">

@@ -152,6 +152,18 @@ export const platform = {
     update((s) => rerun({ ...s, members: s.members.map((m) => (m.id === id ? { ...m, ...patch } : m)) }));
   },
 
+  /** Admin: mark a member's degree or certificate as checked (or not). */
+  verifyCredential(memberId: string, credentialId: string, verified: boolean) {
+    update((s) => ({
+      ...s,
+      members: s.members.map((m) =>
+        m.id === memberId
+          ? { ...m, credentials: m.credentials.map((c) => (c.id === credentialId ? { ...c, verified } : c)) }
+          : m,
+      ),
+    }));
+  },
+
   setMemberStatus(id: string, status: MemberStatus) {
     platform.updateMember(id, { status });
   },
