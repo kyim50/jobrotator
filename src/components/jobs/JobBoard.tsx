@@ -82,7 +82,7 @@ export function JobBoard() {
           <button
             type="button"
             onClick={clearFilters}
-            className="text-sm font-medium text-ink underline underline-offset-4"
+            className="text-sm font-medium text-fg underline underline-offset-4"
           >
             Clear filters
           </button>

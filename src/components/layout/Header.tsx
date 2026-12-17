@@ -43,7 +43,7 @@ export function Header() {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "block rounded-full px-3 py-2 text-[14px] font-medium transition-colors",
-                      active ? "text-ink underline decoration-1 underline-offset-[6px]" : "text-ink-soft hover:text-ink",
+                      active ? "text-fg underline decoration-1 underline-offset-[6px]" : "text-ink-soft hover:text-fg",
                     )}
                   >
                     {link.label}
@@ -63,14 +63,14 @@ export function Header() {
           <Link
             href="/jobs?saved=1"
             aria-label={saved.size ? `Saved jobs (${saved.size})` : "Saved jobs"}
-            className="relative grid size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink"
+            className="relative grid size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-ink"
           >
             <Bookmark aria-hidden className={cn("size-4", saved.size > 0 && "fill-current")} />
             {saved.size > 0 && (
               <span
                 key={saved.size}
                 aria-hidden
-                className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[12px] font-semibold text-ink tabular-nums"
+                className="absolute -top-1 -right-1 grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-accent px-1 text-[12px] font-semibold text-fg tabular-nums"
               >
                 {saved.size}
               </span>
@@ -79,7 +79,7 @@ export function Header() {
           <Link
             href="/jobs"
             aria-label="Search jobs"
-            className="hidden size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink sm:grid"
+            className="hidden size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-ink sm:grid"
           >
             <Search aria-hidden className="size-4" />
           </Link>
@@ -88,14 +88,14 @@ export function Header() {
             onClick={() => setMenuOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-ink transition-colors hover:border-ink lg:hidden"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-fg transition-colors hover:border-ink lg:hidden"
           >
             Menu
             <Menu aria-hidden className="size-4" />
           </button>
           <Link
             href="/hire"
-            className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:border-ink xl:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap text-fg transition-colors hover:border-ink xl:inline-flex"
           >
             Hire talent
             <ArrowUpRight aria-hidden className="size-3.5" />
@@ -156,7 +156,7 @@ export function Header() {
                   className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
                 >
                   {tool.label}
-                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-[12px] font-medium text-ink">
+                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-[12px] font-medium text-fg">
                     Tool
                   </span>
                 </Link>

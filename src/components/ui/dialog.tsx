@@ -69,7 +69,7 @@ function CloseButton({ onClose }: { onClose: () => void }) {
       type="button"
       onClick={onClose}
       aria-label="Close"
-      className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink"
+      className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-fg transition-colors hover:border-ink"
     >
       <X aria-hidden className="size-[18px]" />
     </button>
@@ -86,7 +86,7 @@ export function Modal({ open, onClose, title, description, children, className }
       onCancel={onCancel}
       onClick={onClick}
       className={cn(
-        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1.5rem] bg-paper p-0 text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] open:animate-rise",
+        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1.5rem] bg-paper p-0 text-fg shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] open:animate-rise",
         className,
       )}
     >
@@ -133,7 +133,7 @@ export function Sheet({
       onCancel={onCancel}
       onClick={onClick}
       className={cn(
-        "m-0 max-w-none overflow-hidden bg-paper p-0 text-ink",
+        "m-0 max-w-none overflow-hidden bg-paper p-0 text-fg",
         side === "bottom" && "h-dvh max-h-none w-full open:animate-sheet-up",
         side === "panel" && "top-auto bottom-0 h-auto max-h-[88dvh] w-full rounded-t-[1.5rem] open:animate-sheet-up",
         side === "right" && "ml-auto h-dvh max-h-none w-[min(100%,22rem)] rounded-l-[1.5rem] open:animate-sheet-right",

@@ -166,7 +166,7 @@ export function HowItWorks() {
                 onClick={() => setActive(i)}
                 className={cn(
                   "relative rounded-full px-6 py-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-300 sm:px-8",
-                  i === active ? "text-paper" : "text-ink-soft hover:text-ink",
+                  i === active ? "text-paper" : "text-ink-soft hover:text-fg",
                   // Until the highlight is measured, the active tab carries its own background.
                   i === active && !pill && "bg-ink",
                 )}
@@ -223,7 +223,7 @@ export function HowItWorks() {
                   style={{ animationDelay: `${i * 80}ms` }}
                   className="flex flex-1 animate-rise gap-5 rounded-[1.5rem] bg-surface p-5 sm:p-6"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-paper text-ink">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-paper text-fg">
                     <step.icon aria-hidden className="size-5" />
                   </span>
                   <div className="min-w-0">

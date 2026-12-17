@@ -62,7 +62,7 @@ export function PlatformShell({
   useRotationClock();
 
   return (
-    <Container className="pt-6 pb-20 sm:pt-10">
+    <Container className="pt-6 pb-12 sm:pt-10">
       <DemoNotice />
       {!state ? (
         <div aria-hidden className="mt-8 flex flex-col gap-4">
@@ -104,7 +104,7 @@ export function SignInCard({ role }: { role: Role }) {
 
 function DemoNotice() {
   return (
-    <div className="flex flex-col gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-[14px] text-ink sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-[14px] text-fg sm:flex-row sm:items-center sm:justify-between">
       <p className="flex items-start gap-2">
         <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-deep" />
         <span>

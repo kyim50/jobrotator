@@ -78,7 +78,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-base font-medium text-ink decoration-1 underline-offset-4 hover:underline"
+                        className="text-base font-medium text-fg decoration-1 underline-offset-4 hover:underline"
                       >
                         {link.label}
                       </Link>
@@ -98,7 +98,7 @@ export function Footer() {
               <li key={loc}>
                 <Link
                   href={`/jobs?location=${encodeURIComponent(loc)}`}
-                  className="inline-block py-1.5 decoration-1 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                  className="inline-block py-1.5 decoration-1 underline-offset-4 transition-colors hover:text-fg hover:underline"
                 >
                   {loc}
                 </Link>
@@ -134,7 +134,7 @@ export function Footer() {
             <p>Designed and developed by Kimani McLeish</p>
             <a
               href="#main"
-              className="inline-flex items-center gap-1.5 font-medium text-ink decoration-1 underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium text-fg decoration-1 underline-offset-4 hover:underline"
             >
               Back to top
               <ArrowUp aria-hidden className="size-3.5" />

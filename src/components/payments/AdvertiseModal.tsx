@@ -132,10 +132,10 @@ function Checkout() {
       </div>
 
       <div className="flex gap-3 rounded-2xl bg-surface p-4 text-[14px] leading-relaxed text-ink-soft">
-        <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-ink" />
+        <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-fg" />
         <p>
-          <strong className="font-medium text-ink">Test mode.</strong> For card, use{" "}
-          <span className="font-mono text-ink">4242 4242 4242 4242</span> with any future date and any
+          <strong className="font-medium text-fg">Test mode.</strong> For card, use{" "}
+          <span className="font-mono text-fg">4242 4242 4242 4242</span> with any future date and any
           CVC.
           <span className="mt-1 flex items-center gap-1.5 text-mute">
             <Lock aria-hidden className="size-3" /> Card details are handled by Stripe, never by this site.

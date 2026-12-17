@@ -7,8 +7,8 @@ export function EmptyState({ savedView, onClear }: { savedView: boolean; onClear
   return (
     <div className="mt-4 flex flex-col items-center rounded-[1.5rem] bg-surface px-6 py-16 text-center sm:py-20">
       <div className="relative grid size-24 place-items-center">
-        <LogoMark spin className="absolute inset-0 size-24 text-ink/10" />
-        <span className="grid size-12 place-items-center rounded-2xl bg-paper text-ink">
+        <LogoMark spin className="absolute inset-0 size-24 text-fg/10" />
+        <span className="grid size-12 place-items-center rounded-2xl bg-paper text-fg">
           <Icon aria-hidden className="size-5" />
         </span>
       </div>

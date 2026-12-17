@@ -2,16 +2,19 @@
 
 @theme {
   --color-paper: #ffffff;
-  --color-surface: #f2f5fc;
-  --color-tint: #e4eaf8;
-  --color-taupe: #cdd7f0;
+  --color-surface: #f4f5f7;
+  --color-tint: #e9ebf0;
+  --color-taupe: #e3e6ec;
+  /* Text: a deep navy that reads as near-black beside the royal blue. */
+  --color-fg: #141a2e;
+  /* Royal blue: the brand colour for buttons, dark panels, icons and links. */
   --color-ink: #1b3a9a;
   --color-ink-2: #1f42a8;
   --color-ink-3: #2a4cb8;
-  --color-ink-soft: #3a4566;
-  --color-mute: #56617f;
-  --color-line: #e1e6f2;
-  --color-line-strong: #c2cce3;
+  --color-ink-soft: #464c5d;
+  --color-mute: #5f6577;
+  --color-line: #e6e8ec;
+  --color-line-strong: #cdd1d9;
   /* Royal blue (ink) and white are the brand colours. One warm gold accent, taken from the hero photo. Fill with ink text on top;
      use accent-deep when the accent itself is text on white. */
   --color-accent: #e9b43c;
@@ -191,7 +194,7 @@
   }
   body {
     background: var(--color-paper);
-    color: var(--color-ink);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -210,7 +213,7 @@
     outline-color: var(--color-paper);
   }
   dialog::backdrop {
-    background: rgb(27 58 154 / 0.5);
+    background: rgb(18 26 51 / 0.5);
     backdrop-filter: blur(3px);
   }
 }
@@ -231,14 +234,14 @@
   display: none;
 }
 .hero-field__dots {
-  background-image: radial-gradient(rgb(27 58 154 / 0.14) 1.1px, transparent 1.4px);
+  background-image: radial-gradient(rgb(18 26 51 / 0.14) 1.1px, transparent 1.4px);
 }
 
 /* The same dot texture as a quiet backdrop elsewhere; each use sets its own fade. */
 .dot-field {
   position: absolute;
   pointer-events: none;
-  background-image: radial-gradient(rgb(27 58 154 / 0.12) 1.1px, transparent 1.4px);
+  background-image: radial-gradient(rgb(18 26 51 / 0.12) 1.1px, transparent 1.4px);
   background-size: 22px 22px;
 }
 

@@ -73,7 +73,7 @@ export function FeaturedRoles() {
                       <MapPin aria-hidden className="size-3.5" />
                       {job.location}
                     </span>
-                    {job.salary && <span className="block font-medium text-ink">{formatSalary(job.salary)}</span>}
+                    {job.salary && <span className="block font-medium text-fg">{formatSalary(job.salary)}</span>}
                   </p>
                   <span
                     aria-hidden

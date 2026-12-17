@@ -35,7 +35,7 @@ export function StatTile({
     <div
       className={cn(
         "flex flex-col gap-3 rounded-[1.25rem] p-5",
-        tone === "ink" ? "on-ink bg-ink text-paper" : "bg-surface text-ink",
+        tone === "ink" ? "on-ink bg-ink text-paper" : "bg-surface text-fg",
       )}
     >
       <div className="flex items-center justify-between gap-2">
@@ -111,7 +111,7 @@ export function OpeningStatusChip({ status }: { status: OpeningStatus }) {
 export function EmptyPanel({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-[1.5rem] border border-dashed border-line-strong px-6 py-12 text-center">
-      <span className="grid size-12 place-items-center rounded-full bg-surface text-ink">
+      <span className="grid size-12 place-items-center rounded-full bg-surface text-fg">
         <Icon aria-hidden className="size-5" />
       </span>
       <p className="font-display text-lg font-medium tracking-[-0.02em]">{title}</p>
@@ -158,7 +158,7 @@ export function Tabs<T extends string>({
             onClick={() => onChange(t.id)}
             className={cn(
               "inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium transition-colors",
-              active ? "bg-ink text-paper" : "text-ink-soft hover:bg-surface hover:text-ink",
+              active ? "bg-ink text-paper" : "text-ink-soft hover:bg-surface hover:text-fg",
             )}
           >
             {t.label}

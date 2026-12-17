@@ -39,7 +39,7 @@ export function OpeningCard({
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-start gap-4 rounded-[1.5rem] p-5 text-left sm:p-6"
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-surface text-ink">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-surface text-fg">
           <CategoryIcon category={opening.field} className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
@@ -63,11 +63,11 @@ export function OpeningCard({
         <span className="hidden shrink-0 flex-col items-end gap-1 text-right text-[14px] text-ink-soft sm:flex">
           {(opening.status === "open" || opening.status === "paused") && (
             <span>
-              <strong className="font-semibold text-ink tabular-nums">{counts.waiting + counts.offered}</strong> in line
+              <strong className="font-semibold text-fg tabular-nums">{counts.waiting + counts.offered}</strong> in line
             </span>
           )}
           <span>
-            <strong className="font-semibold text-ink tabular-nums">{counts.accepted}</strong> said yes
+            <strong className="font-semibold text-fg tabular-nums">{counts.accepted}</strong> said yes
           </span>
           <span className="text-mute">Posted {timeAgo(opening.posted)}</span>
         </span>
@@ -77,7 +77,7 @@ export function OpeningCard({
       {open && (
         <div id={panelId} className="animate-rise border-t border-line px-5 pt-5 pb-6 sm:px-6">
           <p className="mb-5 leading-relaxed text-ink-soft">{opening.summary}</p>
-          <h3 className="mb-3 font-medium text-ink">The rotation</h3>
+          <h3 className="mb-3 font-medium text-fg">The rotation</h3>
           <RotationLine opening={opening} members={members} view={view} />
           <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
             {opening.status === "open" && (

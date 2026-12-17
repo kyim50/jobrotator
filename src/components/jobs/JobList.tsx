@@ -38,7 +38,7 @@ export function JobList({ jobs, selectedId, saved, onToggleSave, hrefFor }: Prop
               <span
                 className={cn(
                   "grid size-11 shrink-0 place-items-center rounded-2xl transition-colors",
-                  selected ? "bg-ink text-paper" : "bg-surface text-ink",
+                  selected ? "bg-ink text-paper" : "bg-surface text-fg",
                 )}
               >
                 <CategoryIcon category={job.category} className="size-5" />
@@ -53,8 +53,8 @@ export function JobList({ jobs, selectedId, saved, onToggleSave, hrefFor }: Prop
                     <MapPin aria-hidden className="size-3.5 text-mute" />
                     {job.location}
                   </span>
-                  <span className="rounded-full border border-line px-2 py-0.5 font-medium text-ink">{job.type}</span>
-                  {job.salary && <span className="font-medium text-ink">{formatSalary(job.salary)}</span>}
+                  <span className="rounded-full border border-line px-2 py-0.5 font-medium text-fg">{job.type}</span>
+                  {job.salary && <span className="font-medium text-fg">{formatSalary(job.salary)}</span>}
                 </span>
                 <span className="mt-2 block text-xs text-mute">Posted {formatDate(job.posted)}</span>
               </span>

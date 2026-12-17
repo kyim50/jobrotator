@@ -81,7 +81,7 @@ export function JoinWizard() {
         {STEPS.map((s, i) => (
           <li key={s.title} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
             <span className={cn("h-1.5 rounded-full transition-colors duration-500", i <= step ? "bg-ink" : "bg-line")} />
-            <span className={cn("hidden text-[13px] font-medium sm:flex sm:items-center sm:gap-1", i === step ? "text-ink" : "text-mute")}>
+            <span className={cn("hidden text-[13px] font-medium sm:flex sm:items-center sm:gap-1", i === step ? "text-fg" : "text-mute")}>
               {i < step && <Check aria-hidden className="size-3.5" />}
               {s.title}
             </span>

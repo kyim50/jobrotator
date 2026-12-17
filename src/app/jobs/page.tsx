@@ -59,9 +59,9 @@ export default function JobsPage() {
         <div className="hidden flex-col gap-3 sm:flex sm:flex-row sm:items-center lg:flex-col lg:items-end">
           <AdvertiseButton />
         <p className="inline-flex items-start gap-2 self-start rounded-2xl bg-surface px-4 py-3 text-sm text-ink-soft lg:max-w-xs lg:self-auto">
-          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-ink" />
+          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-fg" />
           <span>
-            <strong className="font-semibold text-ink">Sample listings.</strong> These roles and
+            <strong className="font-semibold text-fg">Sample listings.</strong> These roles and
             companies are examples for demonstration.
           </span>
         </p>

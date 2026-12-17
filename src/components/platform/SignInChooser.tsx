@@ -47,7 +47,7 @@ export function SignInChooser() {
     <div className="mt-8 flex flex-col gap-6">
       {signedIn && who && (
         <div role="status" className="flex flex-col gap-3 rounded-[1.25rem] bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-ink">
+          <p className="text-fg">
             You are signed in as <strong className="font-semibold">{who}</strong>.
           </p>
           <div className="flex gap-2">

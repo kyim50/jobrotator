@@ -130,13 +130,13 @@ export function SkillsSection({ value, onChange, errors }: SectionProps) {
                 aria-hidden
                 className={cn(
                   "grid size-8 shrink-0 place-items-center rounded-full font-display text-sm font-medium",
-                  i === 0 ? "bg-ink text-paper" : "bg-surface text-ink",
+                  i === 0 ? "bg-ink text-paper" : "bg-surface text-fg",
                 )}
               >
                 {i + 1}
               </span>
               <div>
-                <p className="font-medium text-ink">{SKILL_NAMES[i]}</p>
+                <p className="font-medium text-fg">{SKILL_NAMES[i]}</p>
                 <p className="text-[14px] text-mute">{SKILL_HINTS[i]}</p>
               </div>
             </div>
@@ -145,7 +145,7 @@ export function SkillsSection({ value, onChange, errors }: SectionProps) {
                 type="button"
                 onClick={() => onChange({ skills: skills.filter((_, j) => j !== i) })}
                 aria-label={`Remove ${SKILL_NAMES[i].toLowerCase()}`}
-                className="grid size-9 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-surface hover:text-ink"
+                className="grid size-9 shrink-0 place-items-center rounded-full text-ink-soft transition-colors hover:bg-surface hover:text-fg"
               >
                 <X aria-hidden className="size-4" />
               </button>
@@ -190,7 +190,7 @@ export function SkillsSection({ value, onChange, errors }: SectionProps) {
         <button
           type="button"
           onClick={() => onChange({ skills: [...skills, { field: "", title: "", years: "" }] })}
-          className="flex items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-line-strong px-4 py-4 font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
+          className="flex items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-line-strong px-4 py-4 font-medium text-fg transition-colors hover:border-ink hover:bg-surface"
         >
           <Plus aria-hidden className="size-4" />
           Add a {skills.length === 1 ? "second" : "third"} skill
@@ -293,7 +293,7 @@ export function PlanSection({ value, onChange, errors }: SectionProps) {
       </fieldset>
       {errors.plan && <p className="text-[14px] font-medium text-danger">{errors.plan}</p>}
       <div className="rounded-[1.25rem] bg-surface p-5">
-        <p className="font-medium text-ink">Every plan includes</p>
+        <p className="font-medium text-fg">Every plan includes</p>
         <ul className="mt-2 grid gap-1.5 text-[15px] text-ink-soft sm:grid-cols-2">
           {MEMBERSHIP_FEATURES.map((f) => (
             <li key={f} className="flex items-start gap-2">

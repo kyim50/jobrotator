@@ -44,7 +44,7 @@ export function NicheStrip({
       <ul className="flex snap-x gap-1 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
         <li className="snap-start">
           <Niche label="All fields" count={jobs.length} pressed={!active} onClick={() => onPick(null)}>
-            <span className="grid size-full place-items-center bg-surface text-ink">
+            <span className="grid size-full place-items-center bg-surface text-fg">
               <LayoutGrid aria-hidden className="size-5" />
             </span>
           </Niche>
@@ -94,7 +94,7 @@ function Niche({
       >
         {children}
       </span>
-      <span className={cn("text-[13px] leading-tight", pressed ? "font-semibold text-ink" : "font-medium text-ink-soft")}>
+      <span className={cn("text-[13px] leading-tight", pressed ? "font-semibold text-fg" : "font-medium text-ink-soft")}>
         {label}
         <span className="block text-[12px] font-normal text-mute">
           {count} {count === 1 ? "role" : "roles"}

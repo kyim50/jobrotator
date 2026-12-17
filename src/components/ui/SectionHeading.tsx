@@ -19,14 +19,14 @@ export function Eyebrow({
       className={cn(
         "inline-flex items-center gap-2 rounded-full border py-1 pr-3.5 text-[13px] font-medium",
         index ? "pl-1" : "pl-3.5",
-        tone === "dark" ? "border-white/40 text-white" : "border-line-strong bg-paper text-ink",
+        tone === "dark" ? "border-white/40 text-white" : "border-line-strong bg-paper text-fg",
       )}
     >
       {index && (
         <span
           className={cn(
             "rounded-full px-2 py-0.5 text-[12px] tabular-nums",
-            tone === "dark" ? "bg-white text-ink" : "bg-ink text-paper",
+            tone === "dark" ? "bg-white text-fg" : "bg-ink text-paper",
           )}
         >
           {index}

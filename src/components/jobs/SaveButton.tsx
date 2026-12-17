@@ -27,7 +27,7 @@ export function SaveButton({
         withLabel ? "h-11 px-5 text-base" : "size-10",
         saved
           ? "border-ink bg-ink text-paper"
-          : "border-line bg-paper text-ink-soft hover:border-ink hover:text-ink",
+          : "border-line bg-paper text-ink-soft hover:border-ink hover:text-fg",
         className,
       )}
     >

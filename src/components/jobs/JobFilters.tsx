@@ -39,7 +39,7 @@ function Toggle({
         "inline-flex h-12 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition-colors",
         pressed
           ? "border-ink bg-ink text-paper"
-          : "border-line bg-paper text-ink-soft hover:border-line-strong hover:text-ink",
+          : "border-line bg-paper text-ink-soft hover:border-line-strong hover:text-fg",
       )}
     >
       {children}
@@ -91,14 +91,14 @@ export function JobFilters({ query, update, savedCount, resultCount }: Props) {
             }
           }}
           placeholder="Title, company or keyword"
-          className="h-14 w-full rounded-full border border-line bg-paper pr-14 pl-13 text-base font-medium text-ink placeholder:text-ink-soft transition-[border-color,box-shadow] hover:border-line-strong focus-visible:border-ink focus-visible:ring-4 focus-visible:ring-ink/10 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-14 w-full rounded-full border border-line bg-paper pr-14 pl-13 text-base font-medium text-fg placeholder:text-ink-soft transition-[border-color,box-shadow] hover:border-line-strong focus-visible:border-ink focus-visible:ring-4 focus-visible:ring-ink/10 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {text && (
           <button
             type="button"
             onClick={clearSearch}
             aria-label="Clear search"
-            className="absolute top-1/2 right-3 grid size-9 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-paper hover:text-ink"
+            className="absolute top-1/2 right-3 grid size-9 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-paper hover:text-fg"
           >
             <X aria-hidden className="size-4" />
           </button>
@@ -157,7 +157,7 @@ export function JobFilters({ query, update, savedCount, resultCount }: Props) {
           aria-haspopup="dialog"
           className={cn(
             "inline-flex h-12 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition-colors",
-            activeFilters ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink hover:border-line-strong",
+            activeFilters ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-line-strong",
           )}
         >
           <SlidersHorizontal aria-hidden className="size-4" />

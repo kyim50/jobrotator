@@ -37,7 +37,7 @@ function ChipContent({ job }: { job: Job }) {
         <CategoryIcon category={job.category} className="size-3.5" />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-[14px] leading-tight font-semibold text-ink">{chipTitle(job.title)}</span>
+        <span className="block truncate text-[14px] leading-tight font-semibold text-fg">{chipTitle(job.title)}</span>
         <span className="block truncate text-[12px] leading-tight text-ink-soft">{job.company}</span>
       </span>
     </span>

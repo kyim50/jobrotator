@@ -4,11 +4,12 @@ import { BellRing, Building2, CircleCheck, DollarSign, LogOut, Plus, RefreshCw, 
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/format";
-import { shortDate } from "@/lib/platform/format";
+import { shortDate, timeLeft } from "@/lib/platform/format";
 import { getMembership } from "@/lib/platform/membership";
 import { queueCounts } from "@/lib/platform/rotation";
 import { platform } from "@/lib/platform/store";
 import { GROUP_LABELS, type Member, type OpeningStatus, type PlatformState } from "@/lib/platform/types";
+import { ActivityFeed } from "./ActivityFeed";
 import { OpeningCard } from "./OpeningCard";
 import { OpeningForm } from "./OpeningForm";
 import { PlatformShell } from "./PlatformShell";
@@ -78,29 +79,71 @@ function Dashboard({ state }: { state: PlatformState }) {
               <StatTile icon={BellRing} label="Offers out" value={offers} hint="Waiting on an answer" />
               <StatTile icon={CircleCheck} label="Filled" value={state.openings.filter((o) => o.status === "filled").length} />
             </div>
-            <div className="grid gap-4 lg:grid-cols-2">
-              <Panel>
-                <PanelTitle>Members by plan</PanelTitle>
-                <Bars
-                  rows={(["standard", "student", "senior", "volunteer"] as const).map((p) => ({
-                    label: getMembership(p).name,
-                    value: state.members.filter((m) => m.plan === p).length,
-                  }))}
-                />
-              </Panel>
-              <Panel>
-                <PanelTitle>Members by primary field</PanelTitle>
-                <Bars
-                  rows={Object.entries(
-                    state.members.reduce<Record<string, number>>((acc, m) => {
-                      const f = m.skills[0]?.field;
-                      if (f) acc[f] = (acc[f] ?? 0) + 1;
-                      return acc;
-                    }, {}),
-                  )
-                    .sort((a, b) => b[1] - a[1])
-                    .map(([label, value]) => ({ label, value }))}
-                />
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem]">
+              <div className="flex min-w-0 flex-col gap-4">
+                <Panel>
+                  <PanelTitle
+                    action={
+                      <Button size="sm" variant="outline" onClick={() => setTab("openings")}>
+                        See every opening
+                      </Button>
+                    }
+                  >
+                    Rotating now
+                  </PanelTitle>
+                  <ul className="flex flex-col divide-y divide-line">
+                    {open.map((o) => {
+                      const c = queueCounts(o);
+                      const offer = o.queue.find((e) => e.state === "offered");
+                      return (
+                        <li key={o.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3.5 first:pt-0 last:pb-0">
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate font-medium text-fg">{o.title}</p>
+                            <p className="text-[14px] text-mute">{employerNames.get(o.employerId)}</p>
+                          </div>
+                          <span className="text-[14px] text-ink-soft tabular-nums">{c.waiting + c.offered} in line</span>
+                          {offer?.respondBy ? (
+                            <Chip tone="accent">Answer due {timeLeft(offer.respondBy)}</Chip>
+                          ) : (
+                            <Chip tone="danger">Line is empty</Chip>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Panel>
+                <Panel>
+                  <PanelTitle>Members</PanelTitle>
+                  <div className="grid gap-8 md:grid-cols-2">
+                    <div>
+                      <h3 className="mb-3 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">By plan</h3>
+                      <Bars
+                        rows={(["standard", "student", "senior", "volunteer"] as const).map((p) => ({
+                          label: getMembership(p).name,
+                          value: state.members.filter((m) => m.plan === p).length,
+                        }))}
+                      />
+                    </div>
+                    <div>
+                      <h3 className="mb-3 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">By primary field</h3>
+                      <Bars
+                        rows={Object.entries(
+                          state.members.reduce<Record<string, number>>((acc, m) => {
+                            const f = m.skills[0]?.field;
+                            if (f) acc[f] = (acc[f] ?? 0) + 1;
+                            return acc;
+                          }, {}),
+                        )
+                          .sort((a, b) => b[1] - a[1])
+                          .map(([label, value]) => ({ label, value }))}
+                      />
+                    </div>
+                  </div>
+                </Panel>
+              </div>
+              <Panel className="p-5 sm:p-6 lg:sticky lg:top-24">
+                <h2 className="mb-5 font-display text-lg font-medium tracking-[-0.02em]">Recent activity</h2>
+                <ActivityFeed state={state} openings={state.openings} view="admin" limit={11} />
               </Panel>
             </div>
           </div>
@@ -123,7 +166,7 @@ function Dashboard({ state }: { state: PlatformState }) {
               <tbody className="divide-y divide-line">
                 {state.employers.map((e) => (
                   <tr key={e.id}>
-                    <th scope="row" className="px-5 py-3.5 font-medium text-ink">
+                    <th scope="row" className="px-5 py-3.5 font-medium text-fg">
                       {e.name}
                     </th>
                     <td className="px-5 py-3.5 text-ink-soft">
@@ -168,7 +211,7 @@ function Bars({ rows }: { rows: { label: string; value: number }[] }) {
   return (
     <ul className="flex flex-col gap-3">
       {rows.map((r) => (
-        <li key={r.label} className="grid grid-cols-[8.5rem_1fr_2rem] items-center gap-3 text-[15px]">
+        <li key={r.label} className="grid grid-cols-[7.5rem_1fr_1.5rem] items-center gap-3 text-[15px]">
           <span className="truncate text-ink-soft">{r.label}</span>
           <span className="h-3 overflow-hidden rounded-full bg-surface">
             <span
@@ -176,7 +219,7 @@ function Bars({ rows }: { rows: { label: string; value: number }[] }) {
               style={{ width: `${(r.value / max) * 100}%` }}
             />
           </span>
-          <span className="text-right font-medium text-ink tabular-nums">{r.value}</span>
+          <span className="text-right font-medium text-fg tabular-nums">{r.value}</span>
         </li>
       ))}
     </ul>
@@ -213,7 +256,7 @@ function OpeningsList({
             onClick={() => setFilter(f.id)}
             className={cn(
               "h-9 rounded-full border px-3.5 text-[14px] font-medium transition-colors",
-              filter === f.id ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:border-ink hover:text-ink",
+              filter === f.id ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:border-ink hover:text-fg",
             )}
           >
             {f.label}
@@ -249,7 +292,7 @@ function MembersTable({ members }: { members: Member[] }) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search by name, city or skill"
-          className="w-full bg-transparent text-base text-ink placeholder:text-mute focus:outline-none"
+          className="w-full bg-transparent text-base text-fg placeholder:text-mute focus:outline-none"
         />
       </label>
       <Panel className="overflow-x-auto p-0 sm:p-0">
@@ -266,7 +309,7 @@ function MembersTable({ members }: { members: Member[] }) {
           <tbody className="divide-y divide-line">
             {list.map((m) => (
               <tr key={m.id} className="align-top">
-                <th scope="row" className="px-5 py-3.5 font-medium text-ink">
+                <th scope="row" className="px-5 py-3.5 font-medium text-fg">
                   {m.name}
                   <span className="block text-[13px] font-normal text-mute">
                     {m.location}

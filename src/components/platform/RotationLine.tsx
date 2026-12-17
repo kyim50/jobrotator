@@ -68,7 +68,7 @@ export function RotationLine({
                 {i + 1}
               </span>
               <div className="min-w-0 flex-1">
-                <p className={cn("font-medium", done ? "text-mute line-through decoration-1" : "text-ink")}>
+                <p className={cn("font-medium", done ? "text-mute line-through decoration-1" : "text-fg")}>
                   {reveal && m ? m.name : `Candidate ${i + 1}`}
                 </p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[14px] text-ink-soft">
@@ -86,7 +86,7 @@ export function RotationLine({
                   )}
                 </p>
                 {entry.state === "accepted" && m && (
-                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-ink">
+                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-fg">
                     <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
                       <Mail aria-hidden className="size-3.5" />
                       {m.email}
@@ -109,7 +109,7 @@ export function RotationLine({
         <button
           type="button"
           onClick={() => setAll((v) => !v)}
-          className="mt-3 text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+          className="mt-3 text-[15px] font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-ink"
         >
           {all ? "Show fewer" : `Show all ${queue.length} in line`}
         </button>

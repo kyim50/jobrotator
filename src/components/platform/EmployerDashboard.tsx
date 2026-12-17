@@ -10,6 +10,7 @@ import { queueCounts } from "@/lib/platform/rotation";
 import { employerSchema, issues } from "@/lib/platform/schemas";
 import { currentEmployer, platform } from "@/lib/platform/store";
 import type { Opening, PlatformState } from "@/lib/platform/types";
+import { ActivityFeed } from "./ActivityFeed";
 import { OpeningCard } from "./OpeningCard";
 import { OpeningForm } from "./OpeningForm";
 import { demoSession, PlatformShell } from "./PlatformShell";
@@ -29,6 +30,7 @@ function Dashboard({ state }: { state: PlatformState }) {
   const employer = currentEmployer(state);
   const [tab, setTab] = useState<Tab>("openings");
   const [justPosted, setJustPosted] = useState<string | null>(null);
+  const [coverToday, setCoverToday] = useState(false);
   const members = useMemo(() => new Map(state.members.map((m) => [m.id, m])), [state.members]);
   if (!employer) return null;
 
@@ -44,6 +46,7 @@ function Dashboard({ state }: { state: PlatformState }) {
   );
 
   function posted(o: Opening) {
+    setCoverToday(false);
     setJustPosted(o.id);
     setTab("openings");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -59,7 +62,12 @@ function Dashboard({ state }: { state: PlatformState }) {
           </h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setTab("post")}>
+          <Button
+            onClick={() => {
+              setCoverToday(false);
+              setTab("post");
+            }}
+          >
             <Plus aria-hidden className="size-4" />
             Post an opening
           </Button>
@@ -89,7 +97,8 @@ function Dashboard({ state }: { state: PlatformState }) {
         />
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0">
         {tab === "openings" ? (
           <div className="flex flex-col gap-3">
             {justPosted && (
@@ -128,12 +137,41 @@ function Dashboard({ state }: { state: PlatformState }) {
           <Panel>
             <PanelTitle>Post an opening</PanelTitle>
             <OpeningForm
+              key={coverToday ? "cover" : "blank"}
               employer={employer}
+              coverToday={coverToday}
               onCancel={() => setTab("openings")}
               onSubmit={(input) => posted(platform.postOpening(input))}
             />
           </Panel>
         )}
+        </div>
+
+        <aside aria-label="Activity and shortcuts" className="flex flex-col gap-4 lg:sticky lg:top-24">
+          <div className="on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper">
+            <span className="grid size-11 place-items-center rounded-full bg-accent text-fg">
+              <Siren aria-hidden className="size-5" />
+            </span>
+            <p className="mt-4 font-display text-xl font-medium tracking-[-0.03em]">Someone called in sick?</p>
+            <p className="mt-1.5 text-[15px] text-white/80">
+              Post same-day cover and the first person in line gets it within minutes. Their job stays theirs.
+            </p>
+            <Button
+              variant="light"
+              className="mt-5 w-full"
+              onClick={() => {
+                setCoverToday(true);
+                setTab("post");
+              }}
+            >
+              Need cover today
+            </Button>
+          </div>
+          <Panel className="p-5 sm:p-6">
+            <h2 className="mb-5 font-display text-lg font-medium tracking-[-0.02em]">Recent activity</h2>
+            <ActivityFeed state={state} openings={mine} view="employer" limit={7} />
+          </Panel>
+        </aside>
       </div>
     </div>
   );

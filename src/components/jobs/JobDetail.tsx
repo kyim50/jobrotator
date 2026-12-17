@@ -67,7 +67,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
   return (
     <article key={job.id} className="animate-rise p-6 sm:p-8" aria-labelledby={`job-title-${job.id}`}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-medium text-ink">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-medium text-fg">
           <CategoryIcon category={job.category} className="size-3.5" />
           {job.category}
         </span>
@@ -90,7 +90,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
         {facts.map((f) => (
           <div key={f.label} className="bg-surface p-4">
             <dt className="text-xs font-semibold text-mute">{f.label}</dt>
-            <dd className="mt-1 text-sm font-semibold text-ink">{f.value}</dd>
+            <dd className="mt-1 text-sm font-semibold text-fg">{f.value}</dd>
           </div>
         ))}
       </dl>
@@ -104,7 +104,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
         <button
           type="button"
           onClick={copyLink}
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-base font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-base font-medium text-ink-soft transition-colors hover:border-ink hover:text-fg"
         >
           {copied ? <Check aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}
           <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>

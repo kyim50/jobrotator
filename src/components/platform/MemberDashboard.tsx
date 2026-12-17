@@ -116,6 +116,8 @@ function Dashboard({ state }: { state: PlatformState }) {
               <StatTile icon={Award} label="Placements" value={member.placements.length} hint={`${references} ${references === 1 ? "reference" : "references"}`} />
             </div>
 
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+            <div className="flex min-w-0 flex-col gap-6">
             {offers.length > 0 && (
               <section aria-labelledby="offers-title">
                 <h2 id="offers-title" className="mb-3 font-display text-2xl font-medium tracking-[-0.03em]">
@@ -149,12 +151,118 @@ function Dashboard({ state }: { state: PlatformState }) {
                 ahead by hand, and your plan never changes your place.
               </p>
             </Panel>
+            </div>
+            <aside aria-label="Your profile at a glance" className="flex flex-col gap-4 lg:sticky lg:top-24">
+              <ProfileCard member={member} onEdit={() => setTab("profile")} />
+              <HowTheLineWorks />
+            </aside>
+            </div>
           </div>
         )}
         {tab === "profile" && <ProfileEditor member={member} />}
         {tab === "record" && <Record member={member} />}
         {tab === "membership" && <Membership member={member} />}
       </div>
+    </div>
+  );
+}
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void }) {
+  const plan = getMembership(member.plan);
+  return (
+    <div className="overflow-hidden rounded-[1.5rem] border border-line bg-paper">
+      <div className="on-ink relative bg-ink px-6 pt-6 pb-14 text-paper">
+        <p className="text-[14px] text-white/75">{plan.name} member</p>
+        <p className="mt-0.5 font-display text-xl font-medium tracking-[-0.03em]">{member.name}</p>
+        {member.headline && <p className="mt-1 text-[15px] text-white/80">{member.headline}</p>}
+      </div>
+      <div className="relative px-6 pb-6">
+        <span className="absolute -top-9 right-6 grid size-[4.5rem] place-items-center rounded-full border-4 border-paper bg-accent font-display text-2xl font-medium text-fg">
+          {initials(member.name)}
+        </span>
+        <p className="flex items-center gap-1.5 pt-4 text-[15px] text-ink-soft">
+          <MapPin aria-hidden className="size-4" />
+          {member.location}
+          {member.anyLocation && ", will travel"}
+        </p>
+        <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Your three skills</h3>
+        <ol className="mt-2.5 flex flex-col gap-2">
+          {member.skills.map((sk, i) => (
+            <li key={i} className="flex items-center gap-3 rounded-2xl bg-surface px-3 py-2.5">
+              <span
+                className={cn(
+                  "grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-semibold",
+                  i === 0 ? "bg-ink text-paper" : "bg-paper text-ink",
+                )}
+              >
+                {i + 1}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate font-medium text-fg">{sk.title}</span>
+                <span className="block text-[13px] text-mute">
+                  {sk.field} · {sk.years} {sk.years === 1 ? "year" : "years"}
+                </span>
+              </span>
+            </li>
+          ))}
+          {member.skills.length < 3 && (
+            <li>
+              <button
+                type="button"
+                onClick={onEdit}
+                className="flex w-full items-center gap-3 rounded-2xl border border-dashed border-line-strong px-3 py-2.5 text-left text-[15px] font-medium text-ink transition-colors hover:border-ink"
+              >
+                <span className="grid size-7 place-items-center rounded-full bg-surface">+</span>
+                Add a {member.skills.length === 1 ? "second" : "third"} skill to join more lines
+              </button>
+            </li>
+          )}
+        </ol>
+        <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Open to</h3>
+        <p className="mt-2 flex flex-wrap gap-1.5">
+          {member.kinds.map((k) => (
+            <KindChip key={k} kind={k} />
+          ))}
+        </p>
+        <Button variant="outline" className="mt-6 w-full" onClick={onEdit}>
+          Edit profile
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function HowTheLineWorks() {
+  const steps = [
+    ["An opening matches a skill", "You join its line in order: skill match, city, then longest wait."],
+    ["Your turn comes", "You get the offer and a set time to answer."],
+    ["Yes or pass", "Say yes to start, or pass it on with no penalty."],
+  ];
+  return (
+    <div className="rounded-[1.5rem] bg-surface p-6">
+      <h3 className="font-display text-lg font-medium tracking-[-0.02em]">How your line works</h3>
+      <ol className="mt-4 flex flex-col gap-4">
+        {steps.map(([t, b], i) => (
+          <li key={t} className="flex gap-3">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-paper font-display text-[14px] font-medium text-ink">
+              {i + 1}
+            </span>
+            <span>
+              <span className="block font-medium text-fg">{t}</span>
+              <span className="block text-[15px] text-ink-soft">{b}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -171,13 +279,13 @@ function StatusBar({ member }: { member: Member }) {
         <span
           className={cn(
             "grid size-10 shrink-0 place-items-center rounded-full",
-            member.status === "available" ? "bg-[#e6f4ec] text-success" : "bg-surface text-ink",
+            member.status === "available" ? "bg-[#e6f4ec] text-success" : "bg-surface text-fg",
           )}
         >
           <copy.icon aria-hidden className="size-5" />
         </span>
         <div>
-          <p className="font-medium text-ink">{copy.label}</p>
+          <p className="font-medium text-fg">{copy.label}</p>
           <p className="text-[15px] text-ink-soft">{copy.body}</p>
         </div>
       </div>
@@ -202,7 +310,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
   return (
     <article className="overflow-hidden rounded-[1.5rem] border-2 border-accent bg-paper">
       <div className="flex flex-wrap items-center justify-between gap-2 bg-accent-soft px-5 py-3 sm:px-6">
-        <p className="flex items-center gap-2 font-medium text-ink">
+        <p className="flex items-center gap-2 font-medium text-fg">
           <Clock aria-hidden className="size-4 text-accent-deep" />
           Answer {entry.respondBy ? timeLeft(entry.respondBy) : "soon"}
         </p>
@@ -227,7 +335,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
         <p className="mt-5 leading-relaxed text-ink-soft">{opening.summary}</p>
         {opening.coverReason && (
           <p className="mt-3 text-[15px] text-ink-soft">
-            <strong className="font-medium text-ink">Cover for:</strong> {opening.coverReason.toLowerCase()}. The
+            <strong className="font-medium text-fg">Cover for:</strong> {opening.coverReason.toLowerCase()}. The
             regular person keeps their job and returns when this ends.
           </p>
         )}
@@ -247,7 +355,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
           </Button>
           {confirmPass ? (
             <div className="flex flex-col gap-2 rounded-2xl bg-surface p-3 sm:flex-row sm:items-center">
-              <p className="text-[15px] text-ink">Pass this to the next person in line?</p>
+              <p className="text-[15px] text-fg">Pass this to the next person in line?</p>
               <div className="flex gap-2">
                 <Button size="sm" variant="primary" onClick={() => platform.respondToOffer(opening.id, member.id, false)}>
                   Yes, pass
@@ -278,7 +386,7 @@ function Fact({ icon: Icon, label, value }: { icon: typeof Clock; label: string;
         <Icon aria-hidden className="size-3.5" />
         {label}
       </dt>
-      <dd className="mt-0.5 font-medium text-ink">{value}</dd>
+      <dd className="mt-0.5 font-medium text-fg">{value}</dd>
     </div>
   );
 }
@@ -293,7 +401,7 @@ function LineRow({ opening, place, member, state }: { opening: Opening; place: n
         <span className="mt-1 text-[12px] text-mute">in line</span>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="font-medium text-ink">{opening.title}</p>
+        <p className="font-medium text-fg">{opening.title}</p>
         <p className="mt-0.5 text-[15px] text-ink-soft">
           {employerName(state, opening.employerId)} · {opening.location} · {dateRange(opening.start, opening.end)}
         </p>
@@ -390,7 +498,7 @@ function Record({ member }: { member: Member }) {
             {[...member.placements].reverse().map((p) => (
               <li key={p.id} className="relative">
                 <span aria-hidden className="absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-paper bg-ink ring-2 ring-line" />
-                <p className="font-medium text-ink">{p.title}</p>
+                <p className="font-medium text-fg">{p.title}</p>
                 <p className="text-[15px] text-ink-soft">
                   {p.employer} · {p.start === p.end ? shortDate(p.start, true) : `${shortDate(p.start, true)} to ${p.end ? shortDate(p.end, true) : "now"}`}
                 </p>

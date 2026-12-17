@@ -17,9 +17,51 @@ const POINTS = [
   "Cover roles build experience and references, two months at a time",
 ];
 
+/** A small picture of what members see once they join: their place in a line. */
+function LinePreview() {
+  const rows = [
+    { n: 1, label: "Candidate 1", meta: "Primary skill · Offer out", state: "offer" },
+    { n: 2, label: "You", meta: "Second skill · Same city", state: "you" },
+    { n: 3, label: "Candidate 3", meta: "Third skill · Will travel", state: "wait" },
+  ];
+  return (
+    <figure aria-label="Example: you are second in line for a banquet server role" className="mt-10 hidden rounded-[1.5rem] border border-line bg-paper p-5 shadow-[0_30px_60px_-40px_rgb(20_26_46/0.35)] lg:block">
+      <figcaption className="flex items-center justify-between gap-3">
+        <span>
+          <span className="block font-medium text-fg">Banquet Server</span>
+          <span className="block text-[14px] text-mute">Example line</span>
+        </span>
+        <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-medium text-paper">You are 2nd</span>
+      </figcaption>
+      <ol aria-hidden className="mt-4 flex flex-col gap-2">
+        {rows.map((r) => (
+          <li
+            key={r.n}
+            className={
+              r.state === "you"
+                ? "flex items-center gap-3 rounded-2xl border-2 border-ink bg-surface px-3 py-2.5"
+                : r.state === "offer"
+                  ? "flex items-center gap-3 rounded-2xl border border-accent bg-accent-soft/50 px-3 py-2.5"
+                  : "flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5"
+            }
+          >
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-medium text-paper">
+              {r.n}
+            </span>
+            <span>
+              <span className="block font-medium text-fg">{r.label}</span>
+              <span className="block text-[13px] text-mute">{r.meta}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
 export default function JoinPage() {
   return (
-    <Container className="pt-10 pb-20 sm:pt-16">
+    <Container className="pt-10 pb-12 sm:pt-16">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Create your profile</Eyebrow>
@@ -31,7 +73,7 @@ export default function JoinPage() {
           </p>
           <ul className="mt-8 flex flex-col gap-3">
             {POINTS.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-ink">
+              <li key={p} className="flex items-start gap-3 text-fg">
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink text-paper">
                   <Check aria-hidden className="size-3.5" strokeWidth={3} />
                 </span>
@@ -39,6 +81,7 @@ export default function JoinPage() {
               </li>
             ))}
           </ul>
+          <LinePreview />
         </div>
         <JoinWizard />
       </div>

@@ -31,7 +31,7 @@ export function Hero() {
               </span>{" "}
             </span>
           ))}
-          <span aria-hidden className="inline-block animate-word-rise whitespace-nowrap [animation-delay:330ms]">
+          <span aria-hidden className="inline-block animate-word-rise whitespace-nowrap text-ink [animation-delay:330ms]">
             Opportunity.
           </span>
         </h1>
@@ -53,7 +53,7 @@ export function Hero() {
           Not sure where to start?{" "}
           <Link
             href="/jobs?tool=quiz"
-            className="inline-flex items-center gap-1 font-medium text-ink underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-ink"
+            className="inline-flex items-center gap-1 font-medium text-fg underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-ink"
           >
             Take the 2-minute work style quiz
             <ArrowUpRight aria-hidden className="size-3.5" />
@@ -84,7 +84,7 @@ function HeroSearch() {
             name="q"
             type="search"
             placeholder="Job title or keyword"
-            className="w-full bg-transparent text-sm font-medium text-ink placeholder:text-ink-soft focus:outline-none"
+            className="w-full bg-transparent text-sm font-medium text-fg placeholder:text-ink-soft focus:outline-none"
           />
         </span>
       </label>
@@ -95,7 +95,7 @@ function HeroSearch() {
           <select
             name="location"
             defaultValue=""
-            className="w-full cursor-pointer appearance-none bg-transparent text-sm font-medium text-ink focus:outline-none"
+            className="w-full cursor-pointer appearance-none bg-transparent text-sm font-medium text-fg focus:outline-none"
           >
             <option value="">Any location</option>
             {LOCATIONS.map((l) => (

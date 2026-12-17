@@ -42,7 +42,7 @@ export function ChoiceCards<T extends string>({
 
   return (
     <fieldset aria-describedby={error ? `${name}-error` : hint ? `${name}-hint` : undefined}>
-      <legend className="text-sm font-medium text-ink">{legend}</legend>
+      <legend className="text-sm font-medium text-fg">{legend}</legend>
       {hint && (
         <p id={`${name}-hint`} className="mt-1 text-[14px] text-mute">
           {hint}
@@ -85,7 +85,7 @@ export function ChoiceCards<T extends string>({
                 {on && <Check className="size-3.5" strokeWidth={3} />}
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="flex items-center gap-2 font-medium text-ink">
+                <span className="flex items-center gap-2 font-medium text-fg">
                   {c.icon}
                   {c.label}
                 </span>

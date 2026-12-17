@@ -56,7 +56,7 @@ export function HeroBubbles() {
 
 function Tag({ text }: { text: string }) {
   return (
-    <span aria-hidden className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-[13px] font-medium text-ink shadow-[0_8px_20px_-14px_rgb(0_0_0/0.4)] transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+    <span aria-hidden className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-[13px] font-medium text-fg shadow-[0_8px_20px_-14px_rgb(0_0_0/0.4)] transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
       <span className="size-1.5 rounded-full bg-accent" />
       {text}
     </span>

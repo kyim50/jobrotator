@@ -107,7 +107,7 @@ export function WorkStyleQuiz() {
           onClick={() => setAnswers((a) => a.slice(0, -1))}
           disabled={step === 0}
           aria-label="Previous question"
-          className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink disabled:opacity-30"
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-fg transition-colors hover:border-ink disabled:opacity-30"
         >
           <ArrowLeft aria-hidden className="size-4" />
         </button>
@@ -152,7 +152,7 @@ export function WorkStyleQuiz() {
                 <span
                   className={cn(
                     "grid size-12 shrink-0 place-items-center rounded-2xl transition-colors",
-                    isPicked ? "bg-ink text-paper" : "bg-surface text-ink group-hover:bg-paper",
+                    isPicked ? "bg-ink text-paper" : "bg-surface text-fg group-hover:bg-paper",
                   )}
                 >
                   <Icon aria-hidden className="size-5" />

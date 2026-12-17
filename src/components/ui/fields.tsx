@@ -30,7 +30,7 @@ export function Field({ id, label, error, hint, optional, tone = "light", classN
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label
         htmlFor={id}
-        className={cn("text-sm font-medium", tone === "dark" ? "text-paper" : "text-ink")}
+        className={cn("text-sm font-medium", tone === "dark" ? "text-paper" : "text-fg")}
       >
         {label}
         {optional && (
@@ -67,7 +67,7 @@ function controlClass(tone: Tone, error?: string) {
     "w-full rounded-xl border text-base transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-4",
     tone === "dark"
       ? "border-white/15 bg-white/[0.06] text-paper placeholder:text-white/50 hover:border-white/35 focus-visible:border-white focus-visible:ring-white/15"
-      : "border-line bg-paper text-ink placeholder:text-mute hover:border-line-strong focus-visible:border-ink focus-visible:ring-ink/10",
+      : "border-line bg-paper text-fg placeholder:text-mute hover:border-line-strong focus-visible:border-ink focus-visible:ring-ink/10",
     error && (tone === "dark" ? "border-[#ffb4a8]" : "border-danger"),
   );
 }
@@ -241,11 +241,11 @@ export function FileInput({
             fileName ? "bg-tint" : "bg-paper",
           )}
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-ink">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-fg">
             {fileName ? <FileCheck2 aria-hidden className="size-5" /> : <FileUp aria-hidden className="size-5" />}
           </span>
           <span className="min-w-0 text-sm">
-            <span className="block truncate font-medium text-ink">{fileName ?? "Choose a file or drop it here"}</span>
+            <span className="block truncate font-medium text-fg">{fileName ?? "Choose a file or drop it here"}</span>
             <span className="block text-mute">{fileName ? "Click to replace" : "PDF or DOCX, up to 5 MB"}</span>
           </span>
         </div>

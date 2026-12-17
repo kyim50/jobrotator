@@ -64,14 +64,19 @@ export function OpeningForm({
   employers,
   onSubmit,
   onCancel,
+  coverToday: startAsCover = false,
 }: {
+  /** Start with the same-day sick cover preset filled in. */
+  coverToday?: boolean;
   employer: Employer | null;
   /** Admin only: the employers to post for. */
   employers?: Employer[];
   onSubmit: (opening: NewOpening) => void;
   onCancel?: () => void;
 }) {
-  const [d, setD] = useState<Draft>(() => blank(employer));
+  const [d, setD] = useState<Draft>(() =>
+    startAsCover ? { ...blank(employer), kind: "cover", coverReason: "Sick day", end: today() } : blank(employer),
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setD((prev) => ({ ...prev, [key]: value }));
 
@@ -116,11 +121,11 @@ export function OpeningForm({
         onClick={coverToday}
         className="flex items-center gap-3 rounded-2xl border border-accent bg-accent-soft/60 px-4 py-3 text-left transition-colors hover:bg-accent-soft"
       >
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-ink">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-fg">
           <Siren aria-hidden className="size-5" />
         </span>
         <span>
-          <span className="block font-medium text-ink">Need cover today?</span>
+          <span className="block font-medium text-fg">Need cover today?</span>
           <span className="block text-[14px] text-ink-soft">
             Someone called in sick. Fill in the role and we offer it to the first person in line right away.
           </span>
