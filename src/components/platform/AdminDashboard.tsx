@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeCheck, BellRing, Building2, CircleCheck, DollarSign, LogOut, Plus, RefreshCw, Search, Users } from "lucide-react";
+import { BadgeCheck, Building2, CircleCheck, DollarSign, LogOut, Plus, RefreshCw, Search, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/format";
@@ -13,7 +13,7 @@ import { ActivityFeed } from "./ActivityFeed";
 import { OpeningCard } from "./OpeningCard";
 import { OpeningForm } from "./OpeningForm";
 import { PlatformShell } from "./PlatformShell";
-import { Chip, EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
+import { Chip, DashboardHero, EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
 
 type Tab = "overview" | "openings" | "members" | "employers" | "buyouts" | "post";
 
@@ -34,24 +34,31 @@ function Dashboard({ state }: { state: PlatformState }) {
 
   return (
     <div className="mt-8">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-ink-soft">Admin</p>
-          <h1 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-[1] font-medium tracking-[-0.045em]">
-            Job Rotator at a glance.
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setTab("post")}>
-            <Plus aria-hidden className="size-4" />
-            Add an opening
-          </Button>
-          <Button variant="outline" onClick={() => platform.signOut()}>
-            <LogOut aria-hidden className="size-4" />
-            Sign out
-          </Button>
-        </div>
-      </div>
+      <DashboardHero
+        initials="JR"
+        eyebrow="Admin"
+        title="Job Rotator at a glance"
+        subtitle="Every opening, member, employer and buyout in one place."
+        actions={
+          <>
+            <Button variant="light" size="sm" onClick={() => setTab("post")}>
+              <Plus aria-hidden className="size-4" />
+              Add an opening
+            </Button>
+            <Button variant="outline-light" size="sm" onClick={() => platform.signOut()}>
+              <LogOut aria-hidden className="size-4" />
+              Sign out
+            </Button>
+          </>
+        }
+        stats={[
+          { label: "Memberships / mo", value: `$${revenue}`, hint: "sample", icon: DollarSign },
+          { label: "Members", value: state.members.length, hint: `${state.members.filter((m) => m.status === "available").length} available`, icon: Users },
+          { label: "Employers", value: state.employers.length, icon: Building2 },
+          { label: "Rotating", value: open.length, hint: `${offers} offers out`, icon: RefreshCw },
+          { label: "Filled", value: state.openings.filter((o) => o.status === "filled").length, hint: `${state.buyouts.filter((b) => b.status === "accepted" || b.status === "paid").length} hired`, icon: CircleCheck },
+        ]}
+      />
 
       <div className="mt-6">
         <Tabs<Tab>
@@ -72,14 +79,6 @@ function Dashboard({ state }: { state: PlatformState }) {
       <div key={tab} className="content-in mt-6">
         {tab === "overview" && (
           <div className="flex flex-col gap-6">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <StatTile tone="ink" icon={DollarSign} label="Monthly memberships" value={`$${revenue}`} hint="Sample prices, active members" />
-              <StatTile icon={Users} label="Members" value={state.members.length} hint={`${state.members.filter((m) => m.status === "available").length} available now`} />
-              <StatTile icon={Building2} label="Employers" value={state.employers.length} />
-              <StatTile icon={RefreshCw} label="Openings rotating" value={open.length} />
-              <StatTile icon={BellRing} label="Offers out" value={offers} hint="Waiting on an answer" />
-              <StatTile icon={CircleCheck} label="Filled" value={state.openings.filter((o) => o.status === "filled").length} hint={`${state.buyouts.filter((b) => b.status === "accepted" || b.status === "paid").length} hired permanently`} />
-            </div>
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem]">
               <div className="flex min-w-0 flex-col gap-4">
                 <Panel>

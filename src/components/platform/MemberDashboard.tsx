@@ -14,7 +14,7 @@ import {
   MapPin,
   PartyPopper,
   Pause,
-  Play,
+
   Sparkles,
   Users,
 } from "lucide-react";
@@ -48,7 +48,7 @@ import {
   type MemberDraft,
 } from "./MemberFields";
 import { PlatformShell } from "./PlatformShell";
-import { Chip, EmptyPanel, KindChip, Panel, PanelTitle, StatTile, Tabs } from "./ui";
+import { Chip, DashboardHero, EmptyPanel, initialsOf, KindChip, Panel, PanelTitle, StatTile, Tabs } from "./ui";
 
 type Tab = "overview" | "profile" | "record" | "membership";
 
@@ -93,18 +93,33 @@ function Dashboard({ state }: { state: PlatformState }) {
         </div>
       )}
 
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-ink-soft">Your profile</p>
-          <h1 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-[1] font-medium tracking-[-0.045em]">
-            Hi, {member.name.split(" ")[0]}.
-          </h1>
-        </div>
-        <Button variant="outline" size="sm" onClick={() => platform.signOut()}>
-          <LogOut aria-hidden className="size-4" />
-          Sign out
-        </Button>
-      </div>
+      <DashboardHero
+        initials={initialsOf(member.name)}
+        eyebrow={`${greeting()}, welcome back`}
+        title={member.name.split(" ")[0]}
+        subtitle={
+          member.status === "available"
+            ? `You are in line for ${inLine.length} ${inLine.length === 1 ? "opening" : "openings"}${offers.length ? ` and have ${offers.length} ${offers.length === 1 ? "offer" : "offers"} to answer` : ""}. We tell you the moment one is yours.`
+            : member.status === "placed"
+              ? "You are on a placement, so you are out of the lines until it ends."
+              : member.status === "hired"
+                ? "You were hired permanently. You are out of the lines, and welcome back any time."
+                : "You are paused, so nothing is offered to you until you switch back on."
+        }
+        actions={
+          <Button variant="outline-light" size="sm" onClick={() => platform.signOut()}>
+            <LogOut aria-hidden className="size-4" />
+            Sign out
+          </Button>
+        }
+        stats={[
+          { label: "Offers to answer", value: offers.length, hint: offers.length ? "answer soon" : undefined, icon: BellRing },
+          { label: "In line for", value: inLine.length, hint: inLine.length === 1 ? "opening" : "openings", icon: Users },
+          { label: "Placements", value: member.placements.length, hint: `${references} ${references === 1 ? "reference" : "references"}`, icon: Award },
+        ]}
+      >
+        <AvailabilitySwitch member={member} />
+      </DashboardHero>
 
       <div className="mt-6">
         <Tabs<Tab>
@@ -123,13 +138,6 @@ function Dashboard({ state }: { state: PlatformState }) {
       <div key={tab} className="content-in mt-6">
         {tab === "overview" && (
           <div className="flex flex-col gap-6">
-            <StatusBar member={member} />
-            <div className="grid gap-3 sm:grid-cols-3">
-              <StatTile tone="ink" icon={BellRing} label="Offers to answer" value={offers.length} hint={offers.length ? "Answer before the time runs out" : "We will let you know"} />
-              <StatTile icon={Users} label="In line for" value={inLine.length} hint={inLine.length === 1 ? "opening" : "openings"} />
-              <StatTile icon={Award} label="Placements" value={member.placements.length} hint={`${references} ${references === 1 ? "reference" : "references"}`} />
-            </div>
-
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
             <div className="flex min-w-0 flex-col gap-6">
             {myBuyouts.map((b) => (
@@ -338,43 +346,53 @@ function HowTheLineWorks() {
   );
 }
 
-function StatusBar({ member }: { member: Member }) {
-  const copy = {
-    available: { label: "Available for offers", body: "You are in line for every opening that fits.", icon: CircleCheck },
-    placed: { label: "On a placement", body: "You are out of the lines until it ends. Good luck!", icon: Briefcase },
-    paused: { label: "Paused", body: "You are out of every line, and nobody is offered anything for you.", icon: Pause },
-    hired: { label: "Hired permanently", body: "Congratulations! You are out of the lines. Come back any time.", icon: PartyPopper },
-  }[member.status];
-  return (
-    <div className="flex flex-col gap-4 rounded-[1.25rem] border border-line p-5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-3">
-        <span
-          className={cn(
-            "grid size-10 shrink-0 place-items-center rounded-full",
-            member.status === "available" || member.status === "hired" ? "bg-[#e6f4ec] text-success" : "bg-surface text-fg",
-          )}
-        >
-          <copy.icon aria-hidden className="size-5" />
-        </span>
-        <div>
-          <p className="font-medium text-fg">{copy.label}</p>
-          <p className="text-[15px] text-ink-soft">{copy.body}</p>
-        </div>
-      </div>
-      {member.status === "available" ? (
-        <Button variant="outline" onClick={() => platform.setMemberStatus(member.id, "paused")}>
-          <Pause aria-hidden className="size-4" />
-          Pause for now
-        </Button>
-      ) : (
-        <Button
-          variant={member.status === "hired" ? "outline" : "primary"}
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+}
+
+/** Available or paused, right in the header. Placed and hired members see their state instead. */
+function AvailabilitySwitch({ member }: { member: Member }) {
+  if (member.status === "placed" || member.status === "hired") {
+    return (
+      <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[14px] font-medium">
+        {member.status === "placed" ? <Briefcase aria-hidden className="size-4" /> : <PartyPopper aria-hidden className="size-4" />}
+        {member.status === "placed" ? "On a placement" : "Hired permanently"}
+        <button
+          type="button"
           onClick={() => platform.setMemberStatus(member.id, "available")}
+          className="ml-1 underline underline-offset-4 hover:text-white"
         >
-          <Play aria-hidden className="size-4" />
           {member.status === "hired" ? "I am looking again" : "I am available again"}
-        </Button>
-      )}
+        </button>
+      </span>
+    );
+  }
+  const options = [
+    { id: "available", label: "Available", icon: CircleCheck },
+    { id: "paused", label: "Paused", icon: Pause },
+  ] as const;
+  return (
+    <div role="radiogroup" aria-label="Your availability" className="inline-flex rounded-full bg-white/10 p-1 ring-1 ring-white/15">
+      {options.map((o) => {
+        const on = member.status === o.id;
+        return (
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => platform.setMemberStatus(member.id, o.id)}
+            className={cn(
+              "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors",
+              on ? "bg-paper text-ink" : "text-white/80 hover:text-white",
+            )}
+          >
+            <o.icon aria-hidden className="size-4" />
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { ActivityFeed } from "./ActivityFeed";
 import { OpeningCard } from "./OpeningCard";
 import { OpeningForm } from "./OpeningForm";
 import { PlatformShell } from "./PlatformShell";
-import { Chip, EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
+import { Chip, DashboardHero, EmptyPanel, initialsOf, Panel, PanelTitle, Tabs } from "./ui";
 
 type Tab = "openings" | "post";
 
@@ -33,6 +33,7 @@ function Dashboard({ state }: { state: PlatformState }) {
 
   const mine = state.openings.filter((o) => o.employerId === employer.id);
   const myBuyouts = state.buyouts.filter((b) => b.employerId === employer.id);
+  const hiredCount = myBuyouts.filter((b) => b.status === "accepted" || b.status === "paid").length;
   const live = mine.filter((o) => o.status === "open" || o.status === "paused");
   const past = mine.filter((o) => o.status === "filled" || o.status === "closed");
   const totals = live.reduce(
@@ -52,36 +53,37 @@ function Dashboard({ state }: { state: PlatformState }) {
 
   return (
     <div className="mt-8">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-ink-soft">Hiring for {employer.name}</p>
-          <h1 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-[1] font-medium tracking-[-0.045em]">
-            Your openings.
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            onClick={() => {
-              setCoverToday(false);
-              setTab("post");
-            }}
-          >
-            <Plus aria-hidden className="size-4" />
-            Post an opening
-          </Button>
-          <Button variant="outline" onClick={() => platform.signOut()}>
-            <LogOut aria-hidden className="size-4" />
-            Sign out
-          </Button>
-        </div>
-      </div>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile tone="ink" icon={RefreshCw} label="Rotating now" value={live.filter((o) => o.status === "open").length} />
-        <StatTile icon={Users} label="People in line" value={totals.line} />
-        <StatTile icon={BellRing} label="Offers out" value={totals.offers} hint="Waiting on an answer" />
-        <StatTile icon={CircleCheck} label="Filled" value={past.filter((o) => o.status === "filled").length} />
-      </div>
+      <DashboardHero
+        initials={initialsOf(employer.name)}
+        eyebrow="Hiring dashboard"
+        title={employer.name}
+        subtitle={`${employer.contact} · ${employer.location}. Post once and the rotation offers it in order.`}
+        actions={
+          <>
+            <Button
+              variant="light"
+              size="sm"
+              onClick={() => {
+                setCoverToday(false);
+                setTab("post");
+              }}
+            >
+              <Plus aria-hidden className="size-4" />
+              Post an opening
+            </Button>
+            <Button variant="outline-light" size="sm" onClick={() => platform.signOut()}>
+              <LogOut aria-hidden className="size-4" />
+              Sign out
+            </Button>
+          </>
+        }
+        stats={[
+          { label: "Rotating now", value: live.filter((o) => o.status === "open").length, icon: RefreshCw },
+          { label: "People in line", value: totals.line, icon: Users },
+          { label: "Offers out", value: totals.offers, hint: totals.offers ? "waiting" : undefined, icon: BellRing },
+          { label: "Filled", value: past.filter((o) => o.status === "filled").length, hint: hiredCount ? `${hiredCount} hired` : undefined, icon: CircleCheck },
+        ]}
+      />
 
       <div className="mt-8">
         <Tabs<Tab>

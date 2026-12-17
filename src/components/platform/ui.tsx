@@ -136,7 +136,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="-mx-5 flex gap-1 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+      className="flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-line bg-surface/80 p-1 [scrollbar-width:none] sm:inline-flex [&::-webkit-scrollbar]:hidden"
       onKeyDown={(e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         const i = tabs.findIndex((t) => t.id === value);
@@ -157,8 +157,8 @@ export function Tabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.id)}
             className={cn(
-              "inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium transition-colors",
-              active ? "bg-ink text-paper" : "text-ink-soft hover:bg-surface hover:text-fg",
+              "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium transition-[background-color,color,box-shadow] duration-200",
+              active ? "bg-paper text-ink shadow-soft" : "text-fg/75 hover:bg-paper/70 hover:text-fg",
             )}
           >
             {t.label}
@@ -166,7 +166,7 @@ export function Tabs<T extends string>({
               <span
                 className={cn(
                   "rounded-full px-1.5 text-[12px] tabular-nums",
-                  active ? "bg-white/20 text-paper" : "bg-surface text-ink-soft",
+                  active ? "bg-ink text-paper" : "bg-line text-ink-soft",
                 )}
               >
                 {t.count}
@@ -177,4 +177,85 @@ export function Tabs<T extends string>({
       })}
     </div>
   );
+}
+
+export type HeroStat = { label: string; value: ReactNode; hint?: string; icon?: LucideIcon };
+
+/**
+ * The royal blue header every dashboard opens with: who you are, your status,
+ * your main actions and your key numbers, all in one card.
+ */
+export function DashboardHero({
+  initials,
+  eyebrow,
+  title,
+  subtitle,
+  actions,
+  stats,
+  children,
+}: {
+  initials: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: ReactNode;
+  actions?: ReactNode;
+  stats: HeroStat[];
+  /** Extra controls under the subtitle, such as a status switch. */
+  children?: ReactNode;
+}) {
+  return (
+    <section className="on-ink relative overflow-hidden rounded-[2rem] bg-ink p-6 text-paper sm:p-8">
+      <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 size-80 rounded-full border-[28px] border-white/[0.05]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full border-[22px] border-white/[0.04]" />
+      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex items-start gap-4">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/15 font-display text-xl font-medium tracking-[-0.03em] ring-1 ring-white/20 sm:size-16 sm:text-2xl">
+            {initials}
+          </span>
+          <div className="min-w-0">
+            <p className="text-[15px] text-white/75">{eyebrow}</p>
+            <h1 className="mt-0.5 font-display text-[clamp(1.9rem,4vw,2.75rem)] leading-[1.02] font-medium tracking-[-0.045em]">
+              {title}
+            </h1>
+            {subtitle && <p className="mt-2 max-w-xl text-white/80">{subtitle}</p>}
+            {children && <div className="mt-4">{children}</div>}
+          </div>
+        </div>
+        {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+      </div>
+      <dl
+        className={cn(
+          "relative mt-6 grid gap-2 sm:mt-7 sm:gap-2.5",
+          stats.length >= 4 && "max-sm:[&>*:last-child:nth-child(odd)]:col-span-2",
+          stats.length === 3 && "grid-cols-3",
+          stats.length === 4 && "grid-cols-2 lg:grid-cols-4",
+          stats.length >= 5 && "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
+        )}
+      >
+        {stats.map((st) => (
+          <div key={st.label} className="min-w-0 rounded-2xl bg-white/[0.09] px-3 py-3 ring-1 ring-white/10 sm:px-4 sm:py-3.5">
+            <dt className="flex min-h-[2lh] items-start justify-between gap-2 text-[13px] leading-tight text-white/75 sm:min-h-0 sm:items-center sm:text-[14px]">
+              <span className="sm:truncate">{st.label}</span>
+              {st.icon && <st.icon aria-hidden className="hidden size-4 shrink-0 text-white/60 sm:block" />}
+            </dt>
+            <dd className="mt-1.5 flex items-baseline gap-2">
+              <span className="font-display text-2xl font-medium tracking-[-0.04em] tabular-nums sm:text-3xl">{st.value}</span>
+              {st.hint && <span className="hidden truncate text-[13px] text-white/65 sm:inline">{st.hint}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function initialsOf(name: string) {
+  return name
+    .replace(/[^\p{L}\s]/gu, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 }
