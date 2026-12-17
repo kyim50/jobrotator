@@ -8,6 +8,7 @@ import { FeaturedRoles } from "@/components/home/FeaturedRoles";
 import { ForEmployers } from "@/components/home/ForEmployers";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { PageTransition } from "@/components/ui/PageTransition";
 
 export const metadata: Metadata = {
   title: { absolute: "Job Rotator | Connecting Talent with Opportunity" },
@@ -24,17 +25,19 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <HowItWorks />
-      <FeaturedRoles />
-      <EveryoneWelcome />
-      <ForEmployers />
-      <About />
-      <Contact />
-      <Suspense fallback={null}>
-        <CheckoutNotice />
-      </Suspense>
-    </>
+    <PageTransition>
+      <>
+        <Hero />
+        <HowItWorks />
+        <FeaturedRoles />
+        <EveryoneWelcome />
+        <ForEmployers />
+        <About />
+        <Contact />
+        <Suspense fallback={null}>
+          <CheckoutNotice />
+        </Suspense>
+      </>
+    </PageTransition>
   );
 }

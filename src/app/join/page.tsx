@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import { JoinWizard } from "@/components/platform/JoinWizard";
 import { Container, Eyebrow } from "@/components/ui/SectionHeading";
+import { PageTransition } from "@/components/ui/PageTransition";
 
 export const metadata: Metadata = {
   title: "Create your profile",
@@ -20,18 +21,33 @@ const POINTS = [
 /** A small picture of what members see once they join: their place in a line. */
 function LinePreview() {
   const rows = [
-    { n: 1, label: "Candidate 1", meta: "Primary skill · Offer out", state: "offer" },
+    {
+      n: 1,
+      label: "Candidate 1",
+      meta: "Primary skill · Offer out",
+      state: "offer",
+    },
     { n: 2, label: "You", meta: "Second skill · Same city", state: "you" },
-    { n: 3, label: "Candidate 3", meta: "Third skill · Will travel", state: "wait" },
+    {
+      n: 3,
+      label: "Candidate 3",
+      meta: "Third skill · Will travel",
+      state: "wait",
+    },
   ];
   return (
-    <figure aria-label="Example: you are second in line for a banquet server role" className="mt-10 hidden rounded-[1.5rem] border border-line bg-paper p-5 shadow-[0_30px_60px_-40px_rgb(20_26_46/0.35)] lg:block">
+    <figure
+      aria-label="Example: you are second in line for a banquet server role"
+      className="mt-10 hidden rounded-[1.5rem] border border-line bg-paper p-5 shadow-[0_30px_60px_-40px_rgb(20_26_46/0.35)] lg:block"
+    >
       <figcaption className="flex items-center justify-between gap-3">
         <span>
           <span className="block font-medium text-fg">Banquet Server</span>
           <span className="block text-[14px] text-mute">Example line</span>
         </span>
-        <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-medium text-paper">You are 2nd</span>
+        <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-medium text-paper">
+          You are 2nd
+        </span>
       </figcaption>
       <ol aria-hidden className="mt-4 flex flex-col gap-2">
         {rows.map((r) => (
@@ -61,30 +77,33 @@ function LinePreview() {
 
 export default function JoinPage() {
   return (
-    <Container className="pt-10 pb-12 sm:pt-16">
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow>Create your profile</Eyebrow>
-          <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.045em]">
-            Multiple talents. Multiple opportunities.
-          </h1>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
-            Tell us what you can do and when you can work. We put you in line for everything that fits.
-          </p>
-          <ul className="mt-8 flex flex-col gap-3">
-            {POINTS.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-fg">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink text-paper">
-                  <Check aria-hidden className="size-3.5" strokeWidth={3} />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
-          <LinePreview />
+    <PageTransition>
+      <Container className="pt-10 pb-12 sm:pt-16">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Eyebrow>Create your profile</Eyebrow>
+            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.045em]">
+              Multiple talents. Multiple opportunities.
+            </h1>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
+              Tell us what you can do and when you can work. We put you in line
+              for everything that fits.
+            </p>
+            <ul className="mt-8 flex flex-col gap-3">
+              {POINTS.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-fg">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink text-paper">
+                    <Check aria-hidden className="size-3.5" strokeWidth={3} />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <LinePreview />
+          </div>
+          <JoinWizard />
         </div>
-        <JoinWizard />
-      </div>
-    </Container>
+      </Container>
+    </PageTransition>
   );
 }

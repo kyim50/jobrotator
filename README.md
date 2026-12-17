@@ -55,7 +55,11 @@ so every flow can be tried before the backend exists.
   not names, until someone says yes. Posted openings appear on `/jobs` at once.
 - **Admin (`/admin`)**: platform stats, every opening and its line, members,
   employers, and openings added on an employer's behalf.
-- **Sign in (`/signin`)**: demo sign-in as a sample member, employer or admin.
+- **Accounts (`/signin`, `/signup`, `/register`)**: email and password sign in
+  for members, employers and the admin, with a choose-your-path sign up page
+  and employer registration. Passwords are hashed (SHA-256) before they are
+  stored. Sample accounts use the password `demo1234` and can be filled in
+  with one tap on the sign in page.
 
 ### How the rotation works (`src/lib/platform/rotation.ts`)
 

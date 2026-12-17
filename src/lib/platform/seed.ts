@@ -6,7 +6,12 @@
 import { advance, buildQueue, respond } from "./rotation";
 import type { Credential, Employer, Member, Opening, PlatformState, Skill } from "./types";
 
-export const STATE_VERSION = 2;
+export const STATE_VERSION = 3;
+/** Every sample account uses this password in the demo. */
+export const DEMO_PASSWORD = "demo1234";
+export const ADMIN_EMAIL = "admin@jobrotator.demo";
+/** Marks a sample account whose password is DEMO_PASSWORD (real accounts store a hash). */
+export const SAMPLE_HASH = "sample";
 export const DEMO_MEMBER_ID = "m-alex";
 export const DEMO_EMPLOYER_ID = "e-lumen";
 
@@ -268,5 +273,11 @@ export function seedState(now = new Date()): PlatformState {
       : m,
   );
 
-  return { version: STATE_VERSION, members: withHistory, employers, openings, session: null };
+  const accounts: PlatformState["accounts"] = [
+    ...withHistory.map((m) => ({ role: "member" as const, memberId: m.id, passwordHash: SAMPLE_HASH })),
+    ...employers.map((e) => ({ role: "employer" as const, employerId: e.id, passwordHash: SAMPLE_HASH })),
+    { role: "admin", email: ADMIN_EMAIL, passwordHash: SAMPLE_HASH },
+  ];
+
+  return { version: STATE_VERSION, accounts, members: withHistory, employers, openings, session: null };
 }

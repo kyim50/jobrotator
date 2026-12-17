@@ -1,12 +1,13 @@
 "use client";
 
-import { ChevronDown, CircleAlert, FileUp, FileCheck2 } from "lucide-react";
+import { Check, ChevronDown, CircleAlert, FileUp, FileCheck2 } from "lucide-react";
 import {
+  useEffect,
   useId,
+  useRef,
   useState,
   type InputHTMLAttributes,
   type ReactNode,
-  type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
 import { cn } from "@/lib/format";
@@ -16,6 +17,7 @@ type Tone = "light" | "dark";
 
 type FieldProps = {
   id: string;
+  labelId?: string;
   label: string;
   error?: string;
   hint?: string;
@@ -25,10 +27,11 @@ type FieldProps = {
   children: ReactNode;
 };
 
-export function Field({ id, label, error, hint, optional, tone = "light", className, children }: FieldProps) {
+export function Field({ id, labelId, label, error, hint, optional, tone = "light", className, children }: FieldProps) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label
+        id={labelId}
         htmlFor={id}
         className={cn("text-sm font-medium", tone === "dark" ? "text-paper" : "text-fg")}
       >
@@ -129,7 +132,28 @@ export function Textarea({
 
 type Option = { value: string; label: string };
 
-/** A styled native select. Pass `label` to render it as a labelled field. */
+type SelectProps = Shared & {
+  options: Option[];
+  hideLabel?: boolean;
+  value?: string;
+  defaultValue?: string;
+  /** Same shape as a native select's change event, so callers read e.target.value. */
+  onChange?: (e: { target: { value: string } }) => void;
+  /** Submitted with the form through a hidden input. */
+  name?: string;
+  id?: string;
+  className?: string;
+  disabled?: boolean;
+  /** No border or padding: for dropdowns sitting inside another control, like the hero search. */
+  bare?: boolean;
+};
+
+/**
+ * A custom dropdown that looks the same on every device. It follows the
+ * ARIA "select-only combobox" pattern: arrow keys, Home and End, typing a
+ * letter to jump, Enter or Space to choose and Escape to close. It opens
+ * upwards when there is no room below.
+ */
 export function Select({
   label,
   hideLabel,
@@ -140,37 +164,193 @@ export function Select({
   fieldClassName,
   className,
   options,
-  ...props
-}: Shared & { options: Option[]; hideLabel?: boolean } & SelectHTMLAttributes<HTMLSelectElement>) {
+  value: controlled,
+  defaultValue,
+  onChange,
+  name,
+  disabled,
+  bare = false,
+}: SelectProps) {
   const id = useId();
+  const listId = `${id}-list`;
+  const labelId = `${id}-label`;
+  const [own, setOwn] = useState(defaultValue ?? options[0]?.value ?? "");
+  const value = controlled ?? own;
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [up, setUp] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const typed = useRef({ text: "", at: 0 });
+
+  const selectedIndex = Math.max(0, options.findIndex((o) => o.value === value));
+  const selected = options[selectedIndex];
+
+  function show() {
+    if (disabled) return;
+    const rect = buttonRef.current?.getBoundingClientRect();
+    const room = rect ? window.innerHeight - rect.bottom : 999;
+    setUp(room < Math.min(300, options.length * 44 + 16) && (rect?.top ?? 0) > room);
+    setActive(selectedIndex);
+    setOpen(true);
+  }
+
+  function choose(i: number) {
+    const o = options[i];
+    if (!o) return;
+    if (controlled === undefined) setOwn(o.value);
+    if (o.value !== value) onChange?.({ target: { value: o.value } });
+    setOpen(false);
+    buttonRef.current?.focus();
+  }
+
+  // Close on outside click.
+  useEffect(() => {
+    if (!open) return;
+    function onDown(e: PointerEvent) {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+
+  // Keep the active option in view.
+  useEffect(() => {
+    if (!open) return;
+    listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    const last = options.length - 1;
+    if (!open) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        show();
+      }
+      return;
+    }
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        setActive((i) => Math.min(last, i + 1));
+        return;
+      case "ArrowUp":
+        e.preventDefault();
+        setActive((i) => Math.max(0, i - 1));
+        return;
+      case "Home":
+        e.preventDefault();
+        setActive(0);
+        return;
+      case "End":
+        e.preventDefault();
+        setActive(last);
+        return;
+      case "Enter":
+      case " ":
+        e.preventDefault();
+        choose(active);
+        return;
+      case "Escape":
+        e.preventDefault();
+        setOpen(false);
+        return;
+      case "Tab":
+        setOpen(false);
+        return;
+    }
+    if (e.key.length === 1 && /\S/.test(e.key)) {
+      const now = Date.now();
+      typed.current = { text: (now - typed.current.at > 600 ? "" : typed.current.text) + e.key.toLowerCase(), at: now };
+      const match = options.findIndex((o) => o.label.toLowerCase().startsWith(typed.current.text));
+      if (match >= 0) setActive(match);
+    }
+  }
+
+  const dark = tone === "dark";
   const control = (
-    <div className="relative">
-      <select
+    <div ref={rootRef} className="relative">
+      {name && <input type="hidden" name={name} value={value} />}
+      <button
+        ref={buttonRef}
         id={id}
-        aria-label={hideLabel ? label : undefined}
+        type="button"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-activedescendant={open ? `${id}-opt-${active}` : undefined}
+        aria-labelledby={hideLabel ? undefined : labelId}
+        aria-label={hideLabel ? `${label}: ${selected?.label ?? ""}` : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={cn(controlClass(tone, error), "h-12 cursor-pointer appearance-none pr-10 pl-4", className)}
-        {...props}
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        aria-hidden
+        disabled={disabled}
+        onClick={() => (open ? setOpen(false) : show())}
+        onKeyDown={onKeyDown}
         className={cn(
-          "pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2",
-          tone === "dark" ? "text-white/60" : "text-ink-soft",
+          bare
+            ? "flex w-full cursor-pointer items-center justify-between gap-2 bg-transparent text-left text-fg focus-visible:outline-none"
+            : cn(
+                controlClass(tone, error),
+                "flex h-12 cursor-pointer items-center justify-between gap-2 pr-3.5 pl-4 text-left",
+                open && (dark ? "border-white ring-4 ring-white/15" : "border-ink ring-4 ring-ink/10"),
+              ),
+          className,
         )}
-      />
+      >
+        <span className="min-w-0 truncate">{selected?.label}</span>
+        <ChevronDown
+          aria-hidden
+          className={cn(
+            "size-4 shrink-0 transition-transform duration-200",
+            open && "rotate-180",
+            dark ? "text-white/60" : "text-ink-soft",
+          )}
+        />
+      </button>
+      <ul
+        ref={listRef}
+        id={listId}
+        role="listbox"
+        aria-labelledby={hideLabel ? undefined : labelId}
+        aria-label={hideLabel ? label : undefined}
+        tabIndex={-1}
+        className={cn(
+          "absolute right-0 left-0 z-50 max-h-72 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-paper p-1.5 shadow-[0_24px_60px_-20px_rgb(20_26_46/0.35)]",
+          up ? "bottom-full mb-2 origin-bottom" : "top-full mt-2 origin-top",
+          open ? "block animate-[menu-in_160ms_cubic-bezier(0.22,1,0.36,1)_both]" : "hidden",
+        )}
+      >
+        {options.map((o, i) => {
+          const isSelected = o.value === value;
+          return (
+            <li
+              key={o.value}
+              id={`${id}-opt-${i}`}
+              data-index={i}
+              role="option"
+              aria-selected={isSelected}
+              onPointerEnter={() => setActive(i)}
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={() => choose(i)}
+              className={cn(
+                "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[15px] text-fg transition-colors",
+                i === active && "bg-surface",
+                isSelected && "font-medium text-ink",
+              )}
+            >
+              {o.label}
+              {isSelected && <Check aria-hidden className="size-4 shrink-0 text-ink" strokeWidth={2.5} />}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
   if (hideLabel) return <div className={fieldClassName}>{control}</div>;
   return (
-    <Field id={id} label={label} error={error} hint={hint} optional={optional} tone={tone} className={fieldClassName}>
+    <Field id={id} labelId={labelId} label={label} error={error} hint={hint} optional={optional} tone={tone} className={fieldClassName}>
       {control}
     </Field>
   );

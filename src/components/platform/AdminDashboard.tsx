@@ -68,7 +68,7 @@ function Dashboard({ state }: { state: PlatformState }) {
         />
       </div>
 
-      <div className="mt-6">
+      <div key={tab} className="content-in mt-6">
         {tab === "overview" && (
           <div className="flex flex-col gap-6">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

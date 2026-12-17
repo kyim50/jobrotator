@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MemberDashboard } from "@/components/platform/MemberDashboard";
+import { PlatformSkeleton } from "@/components/platform/PlatformShell";
+import { PageTransition } from "@/components/ui/PageTransition";
 
 export const metadata: Metadata = {
   title: "My profile",
@@ -9,8 +11,10 @@ export const metadata: Metadata = {
 
 export default function AccountPage() {
   return (
-    <Suspense fallback={null}>
-      <MemberDashboard />
-    </Suspense>
+    <PageTransition>
+      <Suspense fallback={<PlatformSkeleton role="member" />}>
+        <MemberDashboard />
+      </Suspense>
+    </PageTransition>
   );
 }

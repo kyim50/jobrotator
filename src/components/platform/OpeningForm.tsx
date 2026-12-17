@@ -110,7 +110,7 @@ export function OpeningForm({
       const found = issues(parsed.error);
       setErrors(found);
       const first = Object.keys(found)[0];
-      document.querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select, [data-field="${first}"] textarea`)?.focus();
+      document.querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select, [data-field="${first}"] button, [data-field="${first}"] textarea`)?.focus();
       return;
     }
     setErrors({});

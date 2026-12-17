@@ -3,36 +3,29 @@
 import { FlaskConical, LogIn, RotateCcw } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { Container } from "@/components/ui/SectionHeading";
-import { DEMO_EMPLOYER_ID, DEMO_MEMBER_ID } from "@/lib/platform/seed";
 import { platform, usePlatform } from "@/lib/platform/store";
 import type { PlatformState, Role } from "@/lib/platform/types";
 
-const ROLE_COPY: Record<Role, { title: string; body: string; demo: string }> = {
+const ROLE_COPY: Record<Role, { title: string; body: string; signup?: { href: string; label: string } }> = {
   member: {
     title: "Sign in to your profile",
-    body: "See your place in line, answer offers and keep your skills up to date.",
-    demo: "Continue as Alex, a sample member",
+    body: "See your place in line, answer offers and keep your skills and certificates up to date.",
+    signup: { href: "/join", label: "Create your profile" },
   },
   employer: {
     title: "Sign in to hire",
     body: "Post openings, request cover and watch the rotation fill your roles.",
-    demo: "Continue as Lumen & Pine, a sample employer",
+    signup: { href: "/register", label: "Register your company" },
   },
   admin: {
     title: "Admin sign in",
     body: "Run the platform: every opening, member and employer in one place.",
-    demo: "Continue as the Job Rotator admin",
   },
 };
 
-export function demoSession(role: Role) {
-  return role === "member"
-    ? ({ role, memberId: DEMO_MEMBER_ID } as const)
-    : role === "employer"
-      ? ({ role, employerId: DEMO_EMPLOYER_ID } as const)
-      : ({ role } as const);
-}
+const ROLE_PATH: Record<Role, string> = { member: "/account", employer: "/hire", admin: "/admin" };
 
 /** Keeps offers moving while a dashboard is open: expired offers pass to the next person. */
 export function useRotationClock() {
@@ -65,17 +58,9 @@ export function PlatformShell({
     <Container className="pt-6 pb-12 sm:pt-10">
       <DemoNotice />
       {!state ? (
-        <div aria-hidden className="mt-8 flex flex-col gap-4">
-          <div className="h-12 w-2/3 animate-pulse rounded-2xl bg-line/60" />
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="h-28 animate-pulse rounded-[1.25rem] bg-line/40" />
-            ))}
-          </div>
-          <div className="h-80 animate-pulse rounded-[1.5rem] bg-line/40" />
-        </div>
+        <DashboardSkeleton role={role} />
       ) : state.session?.role === role ? (
-        children(state)
+        <div className="content-in">{children(state)}</div>
       ) : (
         (signedOut ?? <SignInCard role={role} />)
       )}
@@ -86,18 +71,69 @@ export function PlatformShell({
 export function SignInCard({ role }: { role: Role }) {
   const copy = ROLE_COPY[role];
   return (
-    <div className="mx-auto mt-10 max-w-lg rounded-[1.75rem] border border-line bg-paper p-7 text-center sm:p-10">
+    <div className="mx-auto mt-10 max-w-lg animate-rise rounded-[1.75rem] border border-line bg-paper p-7 text-center sm:p-10">
       <span className="mx-auto grid size-14 place-items-center rounded-full bg-ink text-paper">
         <LogIn aria-hidden className="size-6" />
       </span>
       <h1 className="mt-6 font-display text-3xl font-medium tracking-[-0.04em]">{copy.title}</h1>
       <p className="mt-3 text-ink-soft">{copy.body}</p>
-      <Button size="lg" className="mt-7 h-auto min-h-12 w-full py-3 text-center whitespace-normal!" onClick={() => platform.signIn(demoSession(role))}>
-        {copy.demo}
-      </Button>
-      <p className="mt-4 text-[14px] text-mute">
-        Real accounts with email sign-in arrive with the backend.
-      </p>
+      <div className="mt-7 flex flex-col gap-2">
+        <Button size="lg" href={`/signin?next=${ROLE_PATH[role]}`} className="w-full">
+          Sign in
+        </Button>
+        {copy.signup && (
+          <Button size="lg" variant="outline" href={copy.signup.href} className="w-full">
+            {copy.signup.label}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** The whole page while it loads: used as a Suspense fallback. */
+export function PlatformSkeleton({ role }: { role: Role }) {
+  return (
+    <Container className="pt-6 pb-12 sm:pt-10">
+      <Skeleton className="h-14 w-full" />
+      <DashboardSkeleton role={role} />
+    </Container>
+  );
+}
+
+/** A placeholder shaped like the dashboard that is about to appear. */
+export function DashboardSkeleton({ role }: { role: Role }) {
+  return (
+    <div role="status" aria-label="Loading" className="mt-8">
+      <Skeleton className="h-5 w-32 rounded-full" />
+      <Skeleton className="mt-3 h-12 w-2/3 max-w-md" />
+      <div className="mt-6 flex gap-2">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-10 w-28 rounded-full" />
+        ))}
+      </div>
+      {role === "member" && <Skeleton className="mt-6 h-20 w-full" />}
+      <div className={role === "admin" ? "mt-6 grid gap-3 sm:grid-cols-3" : role === "employer" ? "mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "mt-6 grid gap-3 sm:grid-cols-3"}>
+        {Array.from({ length: role === "employer" ? 4 : role === "admin" ? 6 : 3 }, (_, i) => (
+          <Skeleton key={i} className="h-32" />
+        ))}
+      </div>
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="flex flex-col gap-3">
+          {role === "member" ? (
+            <>
+              <Skeleton className="h-[26rem]" />
+              <Skeleton className="h-40" />
+            </>
+          ) : (
+            [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)
+          )}
+        </div>
+        <div className="hidden flex-col gap-4 lg:flex">
+          <Skeleton className={role === "member" ? "h-[30rem]" : "h-52"} />
+          <Skeleton className="h-72" />
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EmployerDashboard } from "@/components/platform/EmployerDashboard";
+import { PageTransition } from "@/components/ui/PageTransition";
 
 export const metadata: Metadata = {
   title: "Hire with the rotation",
@@ -9,5 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function HirePage() {
-  return <EmployerDashboard />;
+  return (
+    <PageTransition>
+      <EmployerDashboard />
+    </PageTransition>
+  );
 }

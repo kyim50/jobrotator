@@ -21,15 +21,16 @@ const COLUMNS = [
       { href: "/jobs?remote=1", label: "Remote roles" },
       { href: "/jobs?tool=quiz", label: "Work style quiz" },
       { href: "/jobs?tool=cv", label: "CV builder" },
-      { href: "/jobs?saved=1", label: "Saved jobs" },
+      { href: "/join", label: "Create your profile" },
+      { href: "/signin", label: "Sign in" },
     ],
   },
   {
     title: "Employers",
     links: [
+      { href: "/hire", label: "Post an opening" },
       { href: "/#employers-form", label: "Request talent" },
       { href: "/#employers", label: "Our services" },
-      { href: "/jobs?type=Contract", label: "Contract staffing" },
       { href: "/#contact", label: "Talk to us" },
     ],
   },
@@ -61,7 +62,7 @@ export function Footer() {
                 Find a Job
                 <ArrowUpRight aria-hidden className="size-4" />
               </Button>
-              <Button href="/#employers" variant="outline">
+              <Button href="/hire" variant="outline">
                 Hire talent
                 <ArrowUpRight aria-hidden className="size-4" />
               </Button>
@@ -107,28 +108,36 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* The tagline, looping slowly across the card like a rotation. */}
-        <div aria-hidden className="mt-10 overflow-hidden py-2 select-none [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:mt-14">
-          <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
-            {[0, 1].map((half) => (
-              <div key={half} className="flex shrink-0">
-                {[0, 1, 2].map((i) => (
-                  <span
-                    key={i}
-                    className="flex items-center gap-[0.35em] pr-[0.35em] font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[1.1] font-medium tracking-[-0.05em] whitespace-nowrap"
-                  >
-                    <span>Connecting Talent with</span>
-                    {/* Drawn with CSS content: purely decorative, so it is not read or contrast-checked as text. */}
-                    <span className="text-accent before:content-['Opportunity']" />
-                    <LogoMark spin className="size-[0.62em] shrink-0 text-accent" />
-                  </span>
-                ))}
+        {/* Brand band: the mark, the promise and a way in for each audience. */}
+        <div className="on-ink relative mx-3 mt-10 overflow-hidden rounded-[1.5rem] bg-ink px-6 py-6 text-paper sm:mx-4 sm:mt-12 sm:px-8">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full border-[18px] border-white/[0.06]"
+          />
+          <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-center gap-4">
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10">
+                <LogoMark spin className="size-8 text-accent" />
+              </span>
+              <div>
+                <p className="font-display text-[clamp(1.35rem,2.4vw,1.85rem)] leading-tight font-medium tracking-[-0.035em]">
+                  Multiple talents. Multiple opportunities.
+                </p>
+                <p className="mt-0.5 text-[15px] text-white/75">Connecting talent with opportunity, one rotation at a time.</p>
               </div>
-            ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button href="/join" variant="light" size="sm">
+                Create your profile
+              </Button>
+              <Button href="/hire" variant="outline-light" size="sm">
+                Post an opening
+              </Button>
+            </div>
           </div>
         </div>
 
-        <div className="mx-6 mt-8 flex flex-col gap-3 border-t border-line-strong/70 py-5 text-[14px] text-ink-soft sm:mx-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-6 mt-2 flex flex-col gap-3 py-5 text-[14px] text-ink-soft sm:mx-10 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 Job Rotator. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>Designed and developed by Kimani McLeish</p>

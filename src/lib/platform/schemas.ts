@@ -60,6 +60,17 @@ export const memberPlanSchema = z.object({
   plan: z.enum(["student", "standard", "senior", "volunteer"], { error: "Choose a membership." }),
 });
 
+export const passwordSchema = z
+  .string()
+  .min(8, "Use at least 8 characters.")
+  .max(100)
+  .refine((v) => /[a-zA-Z]/.test(v) && /\d/.test(v), "Use at least one letter and one number.");
+
+export const signInSchema = z.object({
+  email: z.email({ error: "Enter the email you signed up with." }),
+  password: z.string().min(1, "Enter your password."),
+});
+
 export const employerSchema = z.object({
   name: required("Add your company name."),
   contact: required("Add your name."),

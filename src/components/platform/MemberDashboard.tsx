@@ -116,7 +116,7 @@ function Dashboard({ state }: { state: PlatformState }) {
         />
       </div>
 
-      <div className="mt-6">
+      <div key={tab} className="content-in mt-6">
         {tab === "overview" && (
           <div className="flex flex-col gap-6">
             <StatusBar member={member} />
@@ -516,7 +516,7 @@ function ProfileEditor({ member }: { member: Member }) {
     setErrors(found);
     if (Object.keys(found).length) {
       const first = Object.keys(found)[0];
-      document.querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select`)?.focus();
+      document.querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select, [data-field="${first}"] button`)?.focus();
       return;
     }
     const { plan: _plan, ...rest } = input as unknown as Member;

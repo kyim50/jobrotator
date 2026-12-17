@@ -191,8 +191,19 @@ export type Session =
   | { role: "admin" }
   | null;
 
+/**
+ * A sign-in. Members and employers sign in with the email on their profile;
+ * the admin has its own. Passwords are stored as SHA-256 hashes, never as
+ * typed. (In the demo, sample accounts share the password "demo1234".)
+ */
+export type Account =
+  | { role: "member"; memberId: string; passwordHash: string }
+  | { role: "employer"; employerId: string; passwordHash: string }
+  | { role: "admin"; email: string; passwordHash: string };
+
 export type PlatformState = {
   version: number;
+  accounts: Account[];
   members: Member[];
   employers: Employer[];
   openings: Opening[];

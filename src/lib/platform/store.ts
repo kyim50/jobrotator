@@ -11,14 +11,16 @@
  */
 import { useSyncExternalStore } from "react";
 import { advance, buildQueue, respond } from "./rotation";
-import { seedState, STATE_VERSION } from "./seed";
+import { DEMO_PASSWORD, SAMPLE_HASH, seedState, STATE_VERSION } from "./seed";
 import type {
+  Account,
   Employer,
   Member,
   MemberStatus,
   Opening,
   OpeningStatus,
   PlatformState,
+  Role,
   Session,
 } from "./types";
 
@@ -98,6 +100,31 @@ function update(fn: (s: PlatformState) => PlatformState) {
   commit(fn(read()));
 }
 
+/* ---------- accounts ---------- */
+
+async function hashPassword(email: string, password: string) {
+  const data = new TextEncoder().encode(`jobrotator:${email.trim().toLowerCase()}:${password}`);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function accountEmail(s: PlatformState, a: Account) {
+  if (a.role === "member") return s.members.find((m) => m.id === a.memberId)?.email ?? "";
+  if (a.role === "employer") return s.employers.find((e) => e.id === a.employerId)?.email ?? "";
+  return a.email;
+}
+
+function findAccount(s: PlatformState, email: string) {
+  const want = email.trim().toLowerCase();
+  return s.accounts.find((a) => accountEmail(s, a).toLowerCase() === want) ?? null;
+}
+
+function sessionFor(a: Account): Session {
+  if (a.role === "member") return { role: "member", memberId: a.memberId };
+  if (a.role === "employer") return { role: "employer", employerId: a.employerId };
+  return { role: "admin" };
+}
+
 /* ---------- inputs ---------- */
 
 export type NewMember = Omit<Member, "id" | "status" | "joined" | "lastPlaced" | "placements">;
@@ -108,6 +135,26 @@ export type NewOpening = Omit<Opening, "id" | "status" | "posted" | "queue" | "o
 /* ---------- the API every screen uses ---------- */
 
 export const platform = {
+  /** Checks an email and password and starts a session. */
+  async signInWithPassword(
+    email: string,
+    password: string,
+  ): Promise<{ ok: true; role: Role } | { ok: false; error: string }> {
+    const s = read();
+    const account = findAccount(s, email);
+    const hash = account ? await hashPassword(email, password) : "";
+    const ok =
+      account !== null &&
+      (account.passwordHash === SAMPLE_HASH ? password === DEMO_PASSWORD : account.passwordHash === hash);
+    if (!ok) return { ok: false, error: "That email and password do not match. Check them and try again." };
+    update((x) => ({ ...x, session: sessionFor(account) }));
+    return { ok: true, role: account.role };
+  },
+
+  emailTaken(email: string) {
+    return findAccount(read(), email) !== null;
+  },
+
   signIn(session: Session) {
     update((s) => ({ ...s, session }));
   },
@@ -133,7 +180,8 @@ export const platform = {
     if (changed || JSON.stringify(next.openings) !== JSON.stringify(s.openings)) commit(next);
   },
 
-  joinAsMember(input: NewMember): Member {
+  async joinAsMember(input: NewMember, password: string): Promise<Member> {
+    const passwordHash = await hashPassword(input.email, password);
     const member: Member = {
       ...input,
       id: newId("m"),
@@ -143,7 +191,12 @@ export const platform = {
       placements: [],
     };
     update((s) =>
-      rerun({ ...s, members: [...s.members, member], session: { role: "member", memberId: member.id } }),
+      rerun({
+        ...s,
+        members: [...s.members, member],
+        accounts: [...s.accounts, { role: "member", memberId: member.id, passwordHash }],
+        session: { role: "member", memberId: member.id },
+      }),
     );
     return member;
   },
@@ -208,11 +261,13 @@ export const platform = {
     });
   },
 
-  registerEmployer(input: NewEmployer): Employer {
+  async registerEmployer(input: NewEmployer, password: string): Promise<Employer> {
+    const passwordHash = await hashPassword(input.email, password);
     const employer: Employer = { ...input, id: newId("e"), joined: new Date().toISOString() };
     update((s) => ({
       ...s,
       employers: [...s.employers, employer],
+      accounts: [...s.accounts, { role: "employer", employerId: employer.id, passwordHash }],
       session: { role: "employer", employerId: employer.id },
     }));
     return employer;

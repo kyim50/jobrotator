@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, LoaderCircle } from "lucide-react";
+import Link from "next/link";
+import { PasswordInput } from "@/components/auth/PasswordInput";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import type { z } from "zod";
@@ -13,6 +15,7 @@ import {
   memberCredentialsSchema,
   memberPlanSchema,
   memberSkillsSchema,
+  passwordSchema,
 } from "@/lib/platform/schemas";
 import { platform } from "@/lib/platform/store";
 import {
@@ -48,6 +51,8 @@ export function JoinWizard() {
   const [draft, setDraft] = useState<MemberDraft>(emptyDraft);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const current = STEPS[step];
   const last = step === STEPS.length - 1;
@@ -61,22 +66,29 @@ export function JoinWizard() {
     });
   }
 
-  function next(e: FormEvent) {
+  async function next(e: FormEvent) {
     e.preventDefault();
     const parsed = current.schema.safeParse(draftToInput(draft));
-    if (!parsed.success) {
-      const found = issues(parsed.error);
+    const extra: Record<string, string> = {};
+    if (step === 0) {
+      const pw = passwordSchema.safeParse(password);
+      if (!pw.success) extra.password = pw.error.issues[0].message;
+      if (parsed.success && platform.emailTaken(draft.email)) extra.email = "An account already uses this email. Sign in instead.";
+    }
+    if (!parsed.success || Object.keys(extra).length) {
+      const found = { ...(parsed.success ? {} : issues(parsed.error)), ...extra };
       setErrors(found);
       const first = Object.keys(found)[0];
       document
-        .querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select`)
+        .querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select, [data-field="${first}"] button`)
         ?.focus();
       return;
     }
     if (!last) return go(step + 1);
 
     const input = draftToInput(draft) as unknown as Parameters<typeof platform.joinAsMember>[0];
-    platform.joinAsMember(input);
+    setBusy(true);
+    await platform.joinAsMember(input, password);
     router.push("/account?welcome=1");
   }
 
@@ -106,7 +118,21 @@ export function JoinWizard() {
         <p className="mt-2 mb-7 text-ink-soft">{current.intro}</p>
 
         <div key={step} className="animate-rise">
-          {step === 0 && <BasicsSection {...props} />}
+          {step === 0 && (
+            <>
+              <BasicsSection {...props} />
+              <div data-field="password" className="mt-4">
+                <PasswordInput
+                  label="Create a password"
+                  autoComplete="new-password"
+                  hint="At least 8 characters, with a letter and a number. You will use it to sign in."
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  error={errors.password}
+                />
+              </div>
+            </>
+          )}
           {step === 1 && <SkillsSection {...props} />}
           {step === 2 && <CredentialsSection {...props} />}
           {step === 3 && <AvailabilitySection {...props} />}
@@ -129,12 +155,19 @@ export function JoinWizard() {
           ) : (
             <span />
           )}
-          <Button type="submit" size="lg">
-            {last ? "Join and see my place in line" : "Continue"}
-            <ArrowRight aria-hidden className="size-4" />
+          <Button type="submit" size="lg" disabled={busy}>
+            {busy && <LoaderCircle aria-hidden className="size-4 animate-spin" />}
+            {busy ? "Creating your profile" : last ? "Join and see my place in line" : "Continue"}
+            {!busy && <ArrowRight aria-hidden className="size-4" />}
           </Button>
         </div>
       </form>
+      <p className="mt-6 text-center text-[15px] text-ink-soft">
+        Already have an account?{" "}
+        <Link href="/signin?next=/account" className="font-medium text-ink underline underline-offset-4">
+          Sign in
+        </Link>
+      </p>
     </div>
   );
 }

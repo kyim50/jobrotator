@@ -2,6 +2,7 @@ import { ArrowUpRight, MapPin, Search } from "lucide-react";
 import Form from "next/form";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/fields";
 import { Container } from "@/components/ui/SectionHeading";
 import { LOCATIONS } from "@/data/jobs";
 import { HeroBubbles } from "./HeroBubbles";
@@ -88,24 +89,21 @@ function HeroSearch() {
           />
         </span>
       </label>
-      <label className="flex items-center gap-3 rounded-full px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
+      <div className="flex items-center gap-3 rounded-full px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
         <MapPin aria-hidden className="size-4 shrink-0 text-ink-soft" />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[12px] font-medium text-mute">Location</span>
-          <select
+          <span aria-hidden className="text-[12px] font-medium text-mute">Location</span>
+          <Select
+            bare
+            hideLabel
+            label="Location"
             name="location"
             defaultValue=""
-            className="w-full cursor-pointer appearance-none bg-transparent text-sm font-medium text-fg focus:outline-none"
-          >
-            <option value="">Any location</option>
-            {LOCATIONS.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
+            className="text-sm font-medium"
+            options={[{ value: "", label: "Any location" }, ...LOCATIONS.map((l) => ({ value: l, label: l }))]}
+          />
         </span>
-      </label>
+      </div>
       <button
         type="submit"
         className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-[background-color,transform] hover:bg-ink-3 active:scale-[0.97] sm:size-12 sm:px-0"

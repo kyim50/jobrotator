@@ -129,7 +129,7 @@ export function Header() {
             ))}
             {[
               { href: account.href, label: account.label, tag: "Account" },
-              ...(session ? [] : [{ href: "/join", label: "Create your profile", tag: "Free to start" }]),
+              ...(session ? [] : [{ href: "/signup", label: "Create an account", tag: "Free to start" }]),
               { href: "/hire", label: "Post an opening", tag: "Employers" },
             ].map((item) => (
               <li key={item.href} className="border-b border-line">

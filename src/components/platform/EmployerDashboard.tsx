@@ -2,25 +2,22 @@
 
 import { BellRing, Briefcase, CircleCheck, LogOut, Plus, RefreshCw, Siren, Users } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Input, Select } from "@/components/ui/fields";
-import { LOCATIONS, type Location } from "@/data/jobs";
 import { queueCounts } from "@/lib/platform/rotation";
-import { employerSchema, issues } from "@/lib/platform/schemas";
 import { currentEmployer, platform } from "@/lib/platform/store";
 import type { Opening, PlatformState } from "@/lib/platform/types";
 import { ActivityFeed } from "./ActivityFeed";
 import { OpeningCard } from "./OpeningCard";
 import { OpeningForm } from "./OpeningForm";
-import { demoSession, PlatformShell } from "./PlatformShell";
+import { PlatformShell } from "./PlatformShell";
 import { EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
 
 type Tab = "openings" | "post";
 
 export function EmployerDashboard() {
   return (
-    <PlatformShell role="employer" signedOut={<RegisterEmployer />}>
+    <PlatformShell role="employer">
       {(state) => <Dashboard state={state} />}
     </PlatformShell>
   );
@@ -98,7 +95,7 @@ function Dashboard({ state }: { state: PlatformState }) {
       </div>
 
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0">
+        <div key={tab} className="content-in min-w-0">
         {tab === "openings" ? (
           <div className="flex flex-col gap-3">
             {justPosted && (
@@ -172,75 +169,6 @@ function Dashboard({ state }: { state: PlatformState }) {
             <ActivityFeed state={state} openings={mine} view="employer" limit={7} />
           </Panel>
         </aside>
-      </div>
-    </div>
-  );
-}
-
-function RegisterEmployer() {
-  const [d, setD] = useState({ name: "", contact: "", email: "", location: "" as Location | "" });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    const parsed = employerSchema.safeParse({ ...d, location: d.location || undefined });
-    if (!parsed.success) return setErrors(issues(parsed.error));
-    platform.registerEmployer(parsed.data);
-  }
-
-  return (
-    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <div className="on-ink flex flex-col justify-between gap-10 rounded-[1.75rem] bg-ink p-7 text-paper sm:p-10">
-        <div>
-          <p className="text-white/75">For HR managers</p>
-          <h1 className="mt-2 font-display text-[clamp(2.2rem,4.5vw,3.4rem)] leading-[1] font-medium tracking-[-0.045em]">
-            Post it once. The rotation does the rest.
-          </h1>
-          <p className="mt-5 max-w-md leading-relaxed text-white/80">
-            Your opening goes to the best-matched person in line. If they say no, it moves to the next
-            person automatically, with no favourites and no chasing.
-          </p>
-        </div>
-        <ul className="flex flex-col gap-3 text-white/90">
-          {[
-            ["Cover when someone is away", "Sick days, vacation, family care, sabbaticals. They keep their job."],
-            ["Matched on three skills", "Primary skill first, then second and third, so the line rarely runs dry."],
-            ["Fair by design", "You see each match, not the name, until someone says yes."],
-          ].map(([t, b]) => (
-            <li key={t} className="flex items-start gap-3">
-              <Siren aria-hidden className="mt-1 size-4 shrink-0 text-accent" />
-              <span>
-                <strong className="font-semibold text-paper">{t}.</strong> {b}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="rounded-[1.75rem] border border-line bg-paper p-6 sm:p-9">
-        <h2 className="font-display text-2xl font-medium tracking-[-0.03em]">Register your company</h2>
-        <p className="mt-2 text-ink-soft">Free to register. You can post your first opening right after.</p>
-        <form noValidate onSubmit={submit} className="mt-6 grid gap-4">
-          <Input label="Company name" value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} error={errors.name} autoComplete="organization" />
-          <Input label="Your name" value={d.contact} onChange={(e) => setD({ ...d, contact: e.target.value })} error={errors.contact} autoComplete="name" />
-          <Input label="Work email" type="email" value={d.email} onChange={(e) => setD({ ...d, email: e.target.value })} error={errors.email} autoComplete="email" />
-          <Select
-            label="Main location"
-            value={d.location}
-            onChange={(e) => setD({ ...d, location: e.target.value as Location })}
-            error={errors.location}
-            options={[{ value: "", label: "Choose a location" }, ...LOCATIONS.map((l) => ({ value: l, label: l }))]}
-          />
-          <Button type="submit" size="lg" className="mt-2">
-            Register and start hiring
-          </Button>
-        </form>
-        <div className="mt-6 border-t border-line pt-6 text-center">
-          <p className="text-[15px] text-ink-soft">Just looking around?</p>
-          <Button variant="outline" className="mt-3 h-auto min-h-11 py-2.5 text-center whitespace-normal!" onClick={() => platform.signIn(demoSession("employer"))}>
-            Explore as Lumen &amp; Pine, a sample employer
-          </Button>
-        </div>
       </div>
     </div>
   );

@@ -7,5 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/jobs`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/join`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/hire`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/signup`, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/register`, changeFrequency: "yearly", priority: 0.5 },
   ];
 }
