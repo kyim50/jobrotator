@@ -69,10 +69,6 @@ export function EveryoneWelcome() {
               Create your profile
               <ArrowUpRight aria-hidden className="size-4" />
             </Button>
-            <Button href="/jobs" variant="outline">
-              Browse every field
-              <ArrowUpRight aria-hidden className="size-4" />
-            </Button>
           </div>
         </div>
 

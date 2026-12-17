@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { LOCATIONS } from "@/data/jobs";
@@ -8,21 +8,19 @@ const COLUMNS = [
   {
     title: "Explore",
     links: [
-      { href: "/jobs", label: "Jobs" },
-      { href: "/#employers", label: "For Employers" },
-      { href: "/#about", label: "About" },
+      { href: "/jobs", label: "Job board" },
+      { href: "/#about", label: "About us" },
       { href: "/#contact", label: "Contact" },
+      { href: "/signin", label: "Sign in" },
     ],
   },
   {
     title: "Candidates",
     links: [
-      { href: "/jobs", label: "Browse roles" },
+      { href: "/join", label: "Create your profile" },
       { href: "/jobs?remote=1", label: "Remote roles" },
       { href: "/jobs?tool=quiz", label: "Work style quiz" },
       { href: "/jobs?tool=cv", label: "CV builder" },
-      { href: "/join", label: "Create your profile" },
-      { href: "/signin", label: "Sign in" },
     ],
   },
   {
@@ -31,7 +29,6 @@ const COLUMNS = [
       { href: "/hire", label: "Post an opening" },
       { href: "/#employers-form", label: "Request talent" },
       { href: "/#employers", label: "Our services" },
-      { href: "/#contact", label: "Talk to us" },
     ],
   },
 ];
@@ -57,16 +54,6 @@ export function Footer() {
               Whether you are looking for work or looking for people, we are here to make the
               connection.
             </p>
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              <Button href="/jobs">
-                Find a Job
-                <ArrowUpRight aria-hidden className="size-4" />
-              </Button>
-              <Button href="/hire" variant="outline">
-                Hire talent
-                <ArrowUpRight aria-hidden className="size-4" />
-              </Button>
-            </div>
           </div>
 
           {/* Link columns */}

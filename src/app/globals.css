@@ -408,3 +408,10 @@ a:hover > .lucide-chevron-right {
     transform: scale(0.97) translateY(-4px);
   }
 }
+
+/* Quiz result bars grow in from the left. */
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

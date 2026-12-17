@@ -40,11 +40,11 @@ export function Hero() {
           Find work that fits your life, or find the people who will move your business forward.
         </p>
         <div className="mt-8 flex animate-rise flex-wrap justify-center gap-2.5 [animation-delay:160ms]">
-          <Button href="/jobs">
+          <Button href="/join">
             I&apos;m looking for work
             <ArrowUpRight aria-hidden className="size-4" />
           </Button>
-          <Button href="#employers" variant="outline">
+          <Button href="/register" variant="outline">
             I&apos;m hiring
             <ArrowUpRight aria-hidden className="size-4" />
           </Button>

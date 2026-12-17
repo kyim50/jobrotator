@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Bookmark, CircleUserRound, Menu, Search } from "lucide-react";
+import { ArrowUpRight, Bookmark, CircleUserRound, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -52,11 +52,6 @@ export function Header() {
               );
             })}
           </ul>
-          <span aria-hidden className="h-5 w-px bg-line-strong" />
-          <Button href="/jobs" size="sm">
-            Find a Job
-            <ArrowUpRight aria-hidden className="size-3.5" />
-          </Button>
         </nav>
 
         <div className="flex items-center justify-end gap-2">
@@ -76,13 +71,6 @@ export function Header() {
               </span>
             )}
           </Link>
-          <Link
-            href="/jobs"
-            aria-label="Search jobs"
-            className="hidden size-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-ink sm:grid"
-          >
-            <Search aria-hidden className="size-4" />
-          </Link>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
@@ -93,21 +81,34 @@ export function Header() {
             Menu
             <Menu aria-hidden className="size-4" />
           </button>
-          <Link
-            href="/hire"
-            className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap text-fg transition-colors hover:border-ink xl:inline-flex"
-          >
-            Hire talent
-            <ArrowUpRight aria-hidden className="size-3.5" />
-          </Link>
-          <Link
-            href={account.href}
-            aria-current={pathname === account.href ? "page" : undefined}
-            className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
-          >
-            <CircleUserRound aria-hidden className="size-4" />
-            {account.label}
-          </Link>
+          {session ? (
+            <Link
+              href={account.href}
+              aria-current={pathname === account.href ? "page" : undefined}
+              className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
+            >
+              <CircleUserRound aria-hidden className="size-4" />
+              {account.label}
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/signin"
+                aria-current={pathname === "/signin" ? "page" : undefined}
+                className="hidden h-10 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap text-fg transition-colors hover:bg-surface sm:inline-flex"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/signup"
+                aria-current={pathname === "/signup" ? "page" : undefined}
+                className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
+              >
+                Join free
+                <ArrowUpRight aria-hidden className="size-3.5" />
+              </Link>
+            </>
+          )}
         </div>
       </div>
 
@@ -129,7 +130,7 @@ export function Header() {
             ))}
             {[
               { href: account.href, label: account.label, tag: "Account" },
-              ...(session ? [] : [{ href: "/signup", label: "Create an account", tag: "Free to start" }]),
+
               { href: "/hire", label: "Post an opening", tag: "Employers" },
             ].map((item) => (
               <li key={item.href} className="border-b border-line">
@@ -175,8 +176,8 @@ export function Header() {
               </Link>
             </li>
           </ul>
-          <Button href="/jobs" size="lg" onClick={() => setMenuOpen(false)} className="w-full">
-            Find a Job
+          <Button href={session ? account.href : "/signup"} size="lg" onClick={() => setMenuOpen(false)} className="w-full">
+            {session ? "My dashboard" : "Join free"}
             <ArrowUpRight aria-hidden className="size-4" />
           </Button>
         </nav>
