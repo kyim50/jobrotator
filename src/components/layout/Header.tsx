@@ -33,7 +33,7 @@ export function Header() {
         <Logo intro />
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1">
             {NAV_LINKS.map((link) => {
               const active = link.href === pathname;
               return (
@@ -42,8 +42,8 @@ export function Header() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "block rounded-full px-3 py-2 text-[14px] font-medium transition-colors",
-                      active ? "text-fg underline decoration-1 underline-offset-[6px]" : "text-ink-soft hover:text-fg",
+                      "block rounded-full px-4 py-1.5 text-[14px] font-medium transition-[background-color,color,box-shadow] duration-200",
+                      active ? "bg-paper text-ink shadow-soft" : "text-fg/80 hover:bg-paper/70 hover:text-fg",
                     )}
                   >
                     {link.label}
