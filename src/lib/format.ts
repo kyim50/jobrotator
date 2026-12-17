@@ -20,6 +20,7 @@ function money(value: number, compact: boolean) {
 export function formatSalary(salary: Salary | undefined, compact = true) {
   if (!salary) return null;
   const unit = salary.period === "hour" ? "an hour" : "a year";
+  if (salary.min === salary.max) return `${money(salary.min, compact)} ${unit}`;
   return `${money(salary.min, compact)} to ${money(salary.max, compact)} ${unit}`;
 }
 

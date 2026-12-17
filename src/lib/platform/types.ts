@@ -1,0 +1,154 @@
+/**
+ * The Job Rotator platform model: members (candidates), employers, openings
+ * and the rotation queue behind each opening.
+ *
+ * These are the shapes the backend will store. The front end talks to them
+ * through `PlatformApi` (store.ts), so swapping the demo store for real API
+ * calls does not touch any screen.
+ */
+import type { Category, Location } from "@/data/jobs";
+
+export type Role = "member" | "employer" | "admin";
+
+export type Skill = {
+  field: Category;
+  /** What they actually do, in their words: "Line cook", "Payroll". */
+  title: string;
+  years: number;
+};
+
+/** The kinds of work someone is open to. */
+export const WORK_KINDS = ["cover", "temporary", "contract", "permanent"] as const;
+export type WorkKind = (typeof WORK_KINDS)[number];
+
+export const WORK_KIND_LABELS: Record<WorkKind, { label: string; hint: string }> = {
+  cover: { label: "Cover", hint: "A day to a few weeks, while someone is away" },
+  temporary: { label: "Temporary", hint: "One to six months" },
+  contract: { label: "Contract", hint: "A fixed term, often six months or more" },
+  permanent: { label: "Permanent", hint: "An ongoing role" },
+};
+
+/**
+ * Optional, private groups a member can choose to share. Used only to show
+ * relevant programmes; never shown to employers and never used to rank.
+ */
+export const GROUPS = ["student", "senior", "volunteer", "fair-chance"] as const;
+export type Group = (typeof GROUPS)[number];
+
+export const GROUP_LABELS: Record<Group, string> = {
+  student: "Student or new graduate",
+  senior: "Senior or retiree",
+  volunteer: "Interested in volunteering",
+  "fair-chance": "Looking for a fair chance after a past record",
+};
+
+export type Placement = {
+  id: string;
+  openingId: string;
+  title: string;
+  employer: string;
+  start: string;
+  end: string | null;
+  reference: boolean;
+};
+
+export type MemberStatus = "available" | "placed" | "paused";
+
+export type Member = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  location: Location;
+  /** Willing to work outside their own city. */
+  anyLocation: boolean;
+  headline: string;
+  about: string;
+  /** Primary, second and third skill, in that order. The third is optional. */
+  skills: Skill[];
+  kinds: WorkKind[];
+  hours: "full" | "part" | "either";
+  availableFrom: string;
+  groups: Group[];
+  plan: MembershipId;
+  status: MemberStatus;
+  joined: string;
+  /** Last time they started a placement. Longest wait goes first in a tie. */
+  lastPlaced: string | null;
+  placements: Placement[];
+};
+
+export type Employer = {
+  id: string;
+  name: string;
+  contact: string;
+  email: string;
+  location: Location;
+  joined: string;
+};
+
+export const COVER_REASONS = [
+  "Sick day",
+  "Vacation",
+  "Family care",
+  "Parental leave",
+  "Sabbatical",
+  "Bereavement",
+  "Other",
+] as const;
+export type CoverReason = (typeof COVER_REASONS)[number];
+
+export type OpeningStatus = "open" | "filled" | "paused" | "closed";
+
+export type QueueState = "waiting" | "offered" | "accepted" | "declined" | "expired";
+
+export type QueueEntry = {
+  memberId: string;
+  /** 0 = matched on their primary skill, 1 = second, 2 = third. */
+  tier: 0 | 1 | 2;
+  sameCity: boolean;
+  state: QueueState;
+  offeredAt: string | null;
+  respondBy: string | null;
+  respondedAt: string | null;
+};
+
+export type Opening = {
+  id: string;
+  employerId: string;
+  title: string;
+  field: Category;
+  kind: WorkKind;
+  /** Only for cover: why the regular person is stepping away. */
+  coverReason: CoverReason | null;
+  location: Location;
+  workplace: "On-site" | "Hybrid" | "Remote";
+  hours: "full" | "part";
+  start: string;
+  end: string | null;
+  pay: { amount: number; period: "hour" | "year" } | null;
+  summary: string;
+  requirements: string[];
+  spots: number;
+  status: OpeningStatus;
+  posted: string;
+  /** "posted" openings were added through the site and also show on the job board. */
+  origin: "seed" | "posted";
+  queue: QueueEntry[];
+};
+
+export type MembershipId = "student" | "standard" | "senior" | "volunteer";
+
+export type Session =
+  | { role: "member"; memberId: string }
+  | { role: "employer"; employerId: string }
+  | { role: "admin" }
+  | null;
+
+export type PlatformState = {
+  version: number;
+  members: Member[];
+  employers: Employer[];
+  openings: Opening[];
+  session: Session;
+};

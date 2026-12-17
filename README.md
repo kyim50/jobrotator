@@ -37,6 +37,43 @@ The hero's signature piece (desktop): ten people sit on a ring shaped like the l
 - **Stripe Checkout**: the server creates the session, the visitor pays on Stripe's hosted page, and on return the site confirms the session server-side before showing a confirmation
 - Packages and prices are sample values for demonstration only
 
+## The platform (front end, demo data)
+
+The full Job Rotator product, built front end first. It runs on a demo store
+in the browser (`src/lib/platform/store.ts`) with sample people and companies,
+so every flow can be tried before the backend exists.
+
+- **Create your profile (`/join`)**: four steps with a primary, second and third
+  skill, the kinds of work you want (cover, temporary, contract, permanent),
+  availability, optional private groups (student, senior, volunteer,
+  fair-chance) and a membership priced by stage of life.
+- **Member dashboard (`/account`)**: offers to accept or pass with a countdown,
+  your exact place in line for every matching opening, pause or resume,
+  profile editing, a record of placements and references, and membership.
+- **Employers (`/hire`)**: register a company, post openings or one-tap
+  "Need cover today", and watch each rotation line. Employers see matches,
+  not names, until someone says yes. Posted openings appear on `/jobs` at once.
+- **Admin (`/admin`)**: platform stats, every opening and its line, members,
+  employers, and openings added on an employer's behalf.
+- **Sign in (`/signin`)**: demo sign-in as a sample member, employer or admin.
+
+### How the rotation works (`src/lib/platform/rotation.ts`)
+
+Pure functions, ready to run on the server unchanged. The line for an opening
+is ordered by skill match (primary, then second, then third), then same city,
+then who has waited longest since their last placement, then join date. The
+membership plan never changes a place. The first people in line are offered
+the role; a pass or an unanswered offer moves it to the next person. The
+answer window fits the urgency: two days for later starts, two hours for
+same-day cover. Unpaid roles only go to members who chose volunteering.
+
+### For the backend
+
+Screens only call the `platform` API and `usePlatform()`. Replacing those
+with API calls (same names and arguments), plus the zod schemas in
+`src/lib/platform/schemas.ts` for validation and Stripe subscriptions for
+memberships, connects everything without touching the screens.
+
 ## Highlights
 - **Validation on both sides.** The client and the API route handlers share the same zod schemas, so the browser and server always agree on what is valid. Every form has a hidden honeypot field for spam.
 - **Accessibility.** Semantic landmarks, labelled fields, visible focus states, `aria-live` form results, native `<dialog>` modals and full keyboard support. Lighthouse accessibility scores 100.

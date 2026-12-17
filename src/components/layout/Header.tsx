@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Bookmark, Menu, Search } from "lucide-react";
+import { ArrowUpRight, Bookmark, CircleUserRound, Menu, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/dialog";
 import { cn } from "@/lib/format";
 import { useSavedJobs } from "@/lib/hooks";
+import { usePlatform } from "@/lib/platform/store";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "./nav";
 
@@ -15,6 +16,10 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const { saved } = useSavedJobs();
+  const session = usePlatform()?.session ?? null;
+  const account = session
+    ? { href: session.role === "member" ? "/account" : session.role === "employer" ? "/hire" : "/admin", label: "My dashboard" }
+    : { href: "/signin", label: "Sign in" };
 
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-md">
@@ -89,11 +94,19 @@ export function Header() {
             <Menu aria-hidden className="size-4" />
           </button>
           <Link
-            href="/#employers"
+            href="/hire"
             className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:border-ink xl:inline-flex"
           >
             Hire talent
             <ArrowUpRight aria-hidden className="size-3.5" />
+          </Link>
+          <Link
+            href={account.href}
+            aria-current={pathname === account.href ? "page" : undefined}
+            className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
+          >
+            <CircleUserRound aria-hidden className="size-4" />
+            {account.label}
           </Link>
         </div>
       </div>
@@ -111,6 +124,24 @@ export function Header() {
                 >
                   {link.label}
                   <ArrowUpRight aria-hidden className="size-5 text-mute" />
+                </Link>
+              </li>
+            ))}
+            {[
+              { href: account.href, label: account.label, tag: "Account" },
+              ...(session ? [] : [{ href: "/join", label: "Create your profile", tag: "Free to start" }]),
+              { href: "/hire", label: "Post an opening", tag: "Employers" },
+            ].map((item) => (
+              <li key={item.href} className="border-b border-line">
+                <Link
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between gap-3 py-4 font-display text-2xl font-medium tracking-[-0.03em]"
+                >
+                  {item.label}
+                  <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 font-sans text-[12px] font-medium text-ink-soft">
+                    {item.tag}
+                  </span>
                 </Link>
               </li>
             ))}

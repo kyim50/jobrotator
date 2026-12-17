@@ -1,0 +1,132 @@
+"use client";
+
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useRef, useState, type FormEvent } from "react";
+import type { z } from "zod";
+import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/format";
+import {
+  issues,
+  memberAvailabilitySchema,
+  memberBasicsSchema,
+  memberPlanSchema,
+  memberSkillsSchema,
+} from "@/lib/platform/schemas";
+import { platform } from "@/lib/platform/store";
+import {
+  AvailabilitySection,
+  BasicsSection,
+  draftToInput,
+  emptyDraft,
+  PlanSection,
+  SkillsSection,
+  type MemberDraft,
+} from "./MemberFields";
+
+const STEPS: { title: string; intro: string; schema: z.ZodType }[] = [
+  { title: "About you", intro: "The basics, so employers can reach you once you say yes.", schema: memberBasicsSchema },
+  {
+    title: "Your skills",
+    intro: "Most agencies ask for one. We ask for up to three, so more doors can open for you.",
+    schema: memberSkillsSchema,
+  },
+  { title: "When you can work", intro: "Tell us what fits your life right now. You can change it any time.", schema: memberAvailabilitySchema },
+  { title: "Your membership", intro: "Priced by stage of life. Every plan gets the same place in line.", schema: memberPlanSchema },
+];
+
+export function JoinWizard() {
+  const router = useRouter();
+  const [step, setStep] = useState(0);
+  const [draft, setDraft] = useState<MemberDraft>(emptyDraft);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  const current = STEPS[step];
+  const last = step === STEPS.length - 1;
+
+  function go(to: number) {
+    setErrors({});
+    setStep(to);
+    requestAnimationFrame(() => {
+      headingRef.current?.focus();
+      headingRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }
+
+  function next(e: FormEvent) {
+    e.preventDefault();
+    const parsed = current.schema.safeParse(draftToInput(draft));
+    if (!parsed.success) {
+      const found = issues(parsed.error);
+      setErrors(found);
+      const first = Object.keys(found)[0];
+      document
+        .querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select`)
+        ?.focus();
+      return;
+    }
+    if (!last) return go(step + 1);
+
+    const input = draftToInput(draft) as unknown as Parameters<typeof platform.joinAsMember>[0];
+    platform.joinAsMember(input);
+    router.push("/account?welcome=1");
+  }
+
+  const props = { value: draft, onChange: (p: Partial<MemberDraft>) => setDraft((d) => ({ ...d, ...p })), errors };
+
+  return (
+    <div className="rounded-[1.75rem] border border-line bg-paper p-5 sm:p-8">
+      <ol aria-label="Steps" className="grid grid-cols-4 gap-2">
+        {STEPS.map((s, i) => (
+          <li key={s.title} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
+            <span className={cn("h-1.5 rounded-full transition-colors duration-500", i <= step ? "bg-ink" : "bg-line")} />
+            <span className={cn("hidden text-[13px] font-medium sm:flex sm:items-center sm:gap-1", i === step ? "text-ink" : "text-mute")}>
+              {i < step && <Check aria-hidden className="size-3.5" />}
+              {s.title}
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <form noValidate onSubmit={next} className="mt-8">
+        <p className="text-[14px] font-medium text-mute">
+          Step {step + 1} of {STEPS.length}
+        </p>
+        <h2 ref={headingRef} tabIndex={-1} className="mt-1 font-display text-3xl font-medium tracking-[-0.04em] outline-none">
+          {current.title}
+        </h2>
+        <p className="mt-2 mb-7 text-ink-soft">{current.intro}</p>
+
+        <div key={step} className="animate-rise">
+          {step === 0 && <BasicsSection {...props} />}
+          {step === 1 && <SkillsSection {...props} />}
+          {step === 2 && <AvailabilitySection {...props} />}
+          {step === 3 && <PlanSection {...props} />}
+        </div>
+
+        {last && (
+          <p className="mt-6 text-[14px] text-mute">
+            In the demo your membership starts straight away. When the backend is live, this step takes
+            the monthly payment securely with Stripe.
+          </p>
+        )}
+
+        <div className="mt-8 flex flex-col-reverse gap-2 border-t border-line pt-6 sm:flex-row sm:justify-between">
+          {step > 0 ? (
+            <Button variant="outline" size="lg" onClick={() => go(step - 1)}>
+              <ArrowLeft aria-hidden className="size-4" />
+              Back
+            </Button>
+          ) : (
+            <span />
+          )}
+          <Button type="submit" size="lg">
+            {last ? "Join and see my place in line" : "Continue"}
+            <ArrowRight aria-hidden className="size-4" />
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
+}

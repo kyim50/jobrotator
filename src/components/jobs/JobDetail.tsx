@@ -155,6 +155,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
 }
 
 function DetailList({ title, items }: { title: string; items: string[] }) {
+  if (items.length === 0) return null;
   return (
     <section>
       <h3 className="font-display text-lg font-medium tracking-[-0.03em]">{title}</h3>

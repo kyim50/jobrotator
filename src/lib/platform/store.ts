@@ -1,0 +1,270 @@
+"use client";
+
+/**
+ * The demo platform store. It keeps everything in this browser's
+ * localStorage so the whole product can be tried with no backend.
+ *
+ * Screens only use `platform` (the PlatformApi below) and `usePlatform()`.
+ * When the backend lands, each action becomes an API call with the same
+ * name and arguments, and the rotation rules in rotation.ts move to the
+ * server unchanged.
+ */
+import { useSyncExternalStore } from "react";
+import { advance, buildQueue, respond } from "./rotation";
+import { seedState, STATE_VERSION } from "./seed";
+import type {
+  Employer,
+  Member,
+  MemberStatus,
+  Opening,
+  OpeningStatus,
+  PlatformState,
+  Session,
+} from "./types";
+
+const KEY = "jobrotator:platform";
+const listeners = new Set<() => void>();
+let cache: { raw: string | null; state: PlatformState } | null = null;
+
+function newId(prefix: string) {
+  return `${prefix}-${Math.random().toString(36).slice(2, 9)}`;
+}
+
+function today() {
+  return new Date().toLocaleDateString("en-CA");
+}
+
+function read(): PlatformState {
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(KEY);
+  } catch {
+    // Storage blocked: fall back to an in-memory demo for this visit.
+  }
+  if (cache && cache.raw === raw) return cache.state;
+  let state: PlatformState | null = null;
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw) as PlatformState;
+      if (parsed?.version === STATE_VERSION && Array.isArray(parsed.members)) state = parsed;
+    } catch {
+      state = null;
+    }
+  }
+  if (!state) {
+    state = seedState();
+    raw = write(state);
+  }
+  cache = { raw, state };
+  return state;
+}
+
+function write(state: PlatformState) {
+  const raw = JSON.stringify(state);
+  try {
+    window.localStorage.setItem(KEY, raw);
+  } catch {
+    // Ignore: the in-memory cache still holds the state for this visit.
+  }
+  return raw;
+}
+
+function commit(next: PlatformState) {
+  cache = { raw: write(next), state: next };
+  listeners.forEach((l) => l());
+}
+
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  const onStorage = (e: StorageEvent) => e.key === KEY && onChange();
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+/** Re-runs the rotation for every open opening against the current members. */
+function rerun(state: PlatformState, now = new Date()): PlatformState {
+  return {
+    ...state,
+    openings: state.openings.map((o) =>
+      o.status === "open" ? advance({ ...o, queue: buildQueue(o, state.members) }, now) : o,
+    ),
+  };
+}
+
+function update(fn: (s: PlatformState) => PlatformState) {
+  commit(fn(read()));
+}
+
+/* ---------- inputs ---------- */
+
+export type NewMember = Omit<Member, "id" | "status" | "joined" | "lastPlaced" | "placements">;
+export type MemberPatch = Partial<Omit<Member, "id" | "joined" | "placements">>;
+export type NewEmployer = Omit<Employer, "id" | "joined">;
+export type NewOpening = Omit<Opening, "id" | "status" | "posted" | "queue" | "origin">;
+
+/* ---------- the API every screen uses ---------- */
+
+export const platform = {
+  signIn(session: Session) {
+    update((s) => ({ ...s, session }));
+  },
+
+  signOut() {
+    update((s) => ({ ...s, session: null }));
+  },
+
+  /** Expires unanswered offers and frees members whose placement has ended. */
+  tick() {
+    const s = read();
+    const t = today();
+    let changed = false;
+    const members = s.members.map((m) => {
+      const last = m.placements.at(-1);
+      if (m.status === "placed" && last?.end && last.end < t) {
+        changed = true;
+        return { ...m, status: "available" as const };
+      }
+      return m;
+    });
+    const next = rerun({ ...s, members });
+    if (changed || JSON.stringify(next.openings) !== JSON.stringify(s.openings)) commit(next);
+  },
+
+  joinAsMember(input: NewMember): Member {
+    const member: Member = {
+      ...input,
+      id: newId("m"),
+      status: "available",
+      joined: new Date().toISOString(),
+      lastPlaced: null,
+      placements: [],
+    };
+    update((s) =>
+      rerun({ ...s, members: [...s.members, member], session: { role: "member", memberId: member.id } }),
+    );
+    return member;
+  },
+
+  updateMember(id: string, patch: MemberPatch) {
+    update((s) => rerun({ ...s, members: s.members.map((m) => (m.id === id ? { ...m, ...patch } : m)) }));
+  },
+
+  setMemberStatus(id: string, status: MemberStatus) {
+    platform.updateMember(id, { status });
+  },
+
+  /** A member says yes or no to an offer. Saying yes withdraws their other offers. */
+  respondToOffer(openingId: string, memberId: string, accept: boolean) {
+    update((s) => {
+      const now = new Date();
+      let openings = s.openings.map((o) => (o.id === openingId ? respond(o, memberId, accept, now) : o));
+      let members = s.members;
+      if (accept) {
+        const o = openings.find((x) => x.id === openingId)!;
+        const employer = s.employers.find((e) => e.id === o.employerId);
+        openings = openings.map((x) =>
+          x.id !== openingId && x.queue.some((e) => e.memberId === memberId && e.state === "offered")
+            ? respond(x, memberId, false, now)
+            : x,
+        );
+        members = members.map((m) =>
+          m.id === memberId
+            ? {
+                ...m,
+                status: "placed" as const,
+                lastPlaced: now.toISOString(),
+                placements: [
+                  ...m.placements,
+                  {
+                    id: newId("p"),
+                    openingId,
+                    title: o.title,
+                    employer: employer?.name ?? "Employer",
+                    start: o.start,
+                    end: o.end,
+                    reference: false,
+                  },
+                ],
+              }
+            : m,
+        );
+      }
+      return rerun({ ...s, openings, members }, now);
+    });
+  },
+
+  registerEmployer(input: NewEmployer): Employer {
+    const employer: Employer = { ...input, id: newId("e"), joined: new Date().toISOString() };
+    update((s) => ({
+      ...s,
+      employers: [...s.employers, employer],
+      session: { role: "employer", employerId: employer.id },
+    }));
+    return employer;
+  },
+
+  /** Posts an opening; it goes live at once and the first offers go out. */
+  postOpening(input: NewOpening): Opening {
+    const draft: Opening = {
+      ...input,
+      id: newId("o"),
+      status: "open",
+      posted: new Date().toISOString(),
+      origin: "posted",
+      queue: [],
+    };
+    let created = draft;
+    update((s) => {
+      created = advance({ ...draft, queue: buildQueue(draft, s.members) }, new Date());
+      return { ...s, openings: [created, ...s.openings] };
+    });
+    return created;
+  },
+
+  setOpeningStatus(id: string, status: OpeningStatus) {
+    update((s) =>
+      rerun({
+        ...s,
+        openings: s.openings.map((o) => {
+          if (o.id !== id) return o;
+          // Pausing or closing withdraws open offers so nobody is left hanging.
+          const queue =
+            status === "open"
+              ? o.queue
+              : o.queue.map((e) => (e.state === "offered" ? { ...e, state: "waiting" as const, offeredAt: null, respondBy: null } : e));
+          return { ...o, status, queue };
+        }),
+      }),
+    );
+  },
+
+  resetDemo() {
+    commit(seedState());
+  },
+};
+
+export type PlatformApi = typeof platform;
+
+/** The platform state, or null during the server render and first paint. */
+export function usePlatform(): PlatformState | null {
+  return useSyncExternalStore(subscribe, read, () => null);
+}
+
+/* ---------- small selectors ---------- */
+
+export function currentMember(s: PlatformState) {
+  const session = s.session;
+  return session?.role === "member" ? (s.members.find((m) => m.id === session.memberId) ?? null) : null;
+}
+
+export function currentEmployer(s: PlatformState) {
+  const session = s.session;
+  return session?.role === "employer" ? (s.employers.find((e) => e.id === session.employerId) ?? null) : null;
+}
+
+export function employerName(s: PlatformState, id: string) {
+  return s.employers.find((e) => e.id === id)?.name ?? "Employer";
+}

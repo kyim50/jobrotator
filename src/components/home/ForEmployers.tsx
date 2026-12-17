@@ -46,7 +46,7 @@ const SERVICES: Service[] = [
     tag: "Rotation",
     title: "Workforce rotation and temporary staffing",
     body: "Flexible crews for seasonal peaks, projects and cover, rotated as your needs change.",
-    href: "/jobs?type=Rotational",
+    href: "/hire",
     photo: { src: hospitality, position: "object-[66%_78%]" },
   },
 ];

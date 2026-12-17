@@ -1,0 +1,91 @@
+/**
+ * Validation for the platform forms. The same schemas will validate the
+ * backend's API input, so the rules live in one place.
+ */
+import { z } from "zod";
+import { CATEGORIES, LOCATIONS } from "@/data/jobs";
+import { COVER_REASONS, GROUPS, WORK_KINDS } from "./types";
+
+const text = (max: number) => z.string().trim().max(max);
+const required = (msg: string, max = 120) => z.string().trim().min(1, msg).max(max);
+
+export const skillSchema = z.object({
+  field: z.enum(CATEGORIES, { error: "Choose a field." }),
+  title: required("Say what you do, for example Line cook.", 60),
+  years: z.number({ error: "Add years of experience." }).int().min(0).max(60),
+});
+
+export const memberBasicsSchema = z.object({
+  name: required("Add your full name.", 80).refine((v) => v.length >= 2, "Add your full name."),
+  email: z.email({ error: "Enter a valid email address." }).max(120),
+  phone: text(30),
+  location: z.enum(LOCATIONS, { error: "Choose where you live." }),
+  anyLocation: z.boolean(),
+  headline: text(100),
+  about: text(800),
+});
+
+export const memberSkillsSchema = z.object({
+  skills: z
+    .array(skillSchema)
+    .min(1, "Add your primary skill.")
+    .max(3)
+    .refine((list) => new Set(list.map((s) => s.field)).size === list.length, {
+      message: "Pick a different field for each skill.",
+    }),
+});
+
+export const memberAvailabilitySchema = z.object({
+  kinds: z.array(z.enum(WORK_KINDS)).min(1, "Choose at least one kind of work."),
+  hours: z.enum(["full", "part", "either"]),
+  availableFrom: z.iso.date({ error: "Choose a start date." }),
+  groups: z.array(z.enum(GROUPS)),
+});
+
+export const memberPlanSchema = z.object({
+  plan: z.enum(["student", "standard", "senior", "volunteer"], { error: "Choose a membership." }),
+});
+
+export const employerSchema = z.object({
+  name: required("Add your company name."),
+  contact: required("Add your name."),
+  email: z.email({ error: "Enter a valid email address." }).max(120),
+  location: z.enum(LOCATIONS, { error: "Choose a location." }),
+});
+
+export const openingSchema = z
+  .object({
+    employerId: required("Choose an employer."),
+    title: required("Add a job title.", 100),
+    field: z.enum(CATEGORIES, { error: "Choose a field." }),
+    kind: z.enum(WORK_KINDS),
+    coverReason: z.enum(COVER_REASONS).nullable(),
+    location: z.enum(LOCATIONS, { error: "Choose a location." }),
+    workplace: z.enum(["On-site", "Hybrid", "Remote"]),
+    hours: z.enum(["full", "part"]),
+    start: z.iso.date({ error: "Choose a start date." }),
+    end: z.iso.date().nullable(),
+    pay: z.object({ amount: z.number().positive("Pay must be above zero."), period: z.enum(["hour", "year"]) }).nullable(),
+    summary: required("Describe the work in a sentence or two.", 600),
+    requirements: z.array(text(140)).max(8),
+    spots: z.number().int().min(1, "At least one person.").max(50),
+  })
+  .refine((o) => o.kind !== "cover" || o.coverReason !== null, {
+    message: "Choose why cover is needed.",
+    path: ["coverReason"],
+  })
+  .refine((o) => o.kind === "permanent" || o.end !== null, {
+    message: "Add an end date.",
+    path: ["end"],
+  })
+  .refine((o) => !o.end || o.end >= o.start, { message: "The end date is before the start.", path: ["end"] });
+
+/** Flattens zod issues into { "skills.0.title": "message" } for the form. */
+export function issues(error: z.ZodError) {
+  const out: Record<string, string> = {};
+  for (const issue of error.issues) {
+    const key = issue.path.join(".");
+    if (!out[key]) out[key] = issue.message;
+  }
+  return out;
+}

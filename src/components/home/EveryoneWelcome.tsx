@@ -57,10 +57,16 @@ export function EveryoneWelcome() {
             title="Multiple talents. Multiple opportunities."
             intro="Most agencies match one person to one job. Job Rotator matches every talent you have to every opportunity that fits, at every stage of life."
           />
-          <Button href="/jobs" variant="outline" className="self-start lg:self-auto">
-            Browse every field
-            <ArrowUpRight aria-hidden className="size-4" />
-          </Button>
+          <div className="flex flex-wrap gap-2 self-start lg:self-auto">
+            <Button href="/join">
+              Create your profile
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Button>
+            <Button href="/jobs" variant="outline">
+              Browse every field
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Button>
+          </div>
         </div>
 
         <ul className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowUpRight,
   CalendarCheck,
   ClipboardList,
   FileSearch,
@@ -13,6 +14,7 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import colleagues from "@/assets/colleagues.jpg";
 import workers from "@/assets/workers.jpg";
+import { Button } from "@/components/ui/Button";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/format";
 
@@ -26,6 +28,7 @@ type Tab = {
   alt: string;
   position: string;
   steps: Step[];
+  cta: { href: string; label: string };
 };
 
 const TABS: Tab[] = [
@@ -36,21 +39,22 @@ const TABS: Tab[] = [
     photo: workers,
     alt: "Two smiling workers in blue hi-vis coveralls standing on a work site",
     position: "object-[50%_35%]",
+    cta: { href: "/join", label: "Create your profile" },
     steps: [
       {
         icon: UserRoundSearch,
-        title: "Tell us what you want",
-        body: "Search open roles or share your CV and preferences: the work, the hours and the places that suit you.",
+        title: "Create your profile",
+        body: "Add up to three skills, the kind of work you want and when you can start. More skills means more doors.",
       },
       {
         icon: CalendarCheck,
-        title: "Meet the right employers",
-        body: "We match you with roles that fit and help you prepare, so every interview is one worth your time.",
+        title: "See your place in line",
+        body: "Every opening that fits puts you in line. You can see exactly where you stand, with no favourites.",
       },
       {
         icon: RefreshCw,
-        title: "Start, then keep moving",
-        body: "We check in after your first day, and when you are ready for something new, we line up the next opportunity.",
+        title: "Say yes, then keep moving",
+        body: "When it is your turn, accept or pass to the next person. Each placement adds experience and a reference.",
       },
     ],
   },
@@ -61,21 +65,22 @@ const TABS: Tab[] = [
     photo: colleagues,
     alt: "Three colleagues reviewing a tablet together outside an office building",
     position: "object-[45%_35%]",
+    cta: { href: "/hire", label: "Post an opening" },
     steps: [
       {
         icon: ClipboardList,
-        title: "Share the brief",
-        body: "Tell us about the role, the team and the timeline. One conversation gives us what we need to start.",
+        title: "Post an opening or ask for cover",
+        body: "A new role, a seasonal crew or cover while someone is sick, on leave or taking a break.",
       },
       {
         icon: FileSearch,
-        title: "Review a shortlist",
-        body: "We source and screen candidates, then send you a focused shortlist of people ready to interview.",
+        title: "The rotation offers it",
+        body: "The best-matched person in line gets the offer first. If they pass, it moves to the next, automatically.",
       },
       {
         icon: Handshake,
-        title: "Place and rotate",
-        body: "We support onboarding and can rotate temporary or seasonal staff as your demand changes.",
+        title: "Plug in, plug out",
+        body: "Your cover starts on time and leaves when your person returns. Nobody loses their job for taking a break.",
       },
     ],
   },
@@ -231,6 +236,10 @@ export function HowItWorks() {
                 </li>
               ))}
             </ol>
+            <Button href={tab.cta.href} size="lg" className="mt-4 w-full sm:w-auto">
+              {tab.cta.label}
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Button>
           </div>
         </div>
       </Container>

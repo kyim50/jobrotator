@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, ViewTransition } from "react";
 import { Sheet } from "@/components/ui/dialog";
 import { jobs, type Job } from "@/data/jobs";
 import { useMediaQuery, useSavedJobs } from "@/lib/hooks";
+import { usePostedJobs } from "@/lib/platform/postedJobs";
 import { filterJobs, useJobQuery } from "@/lib/useJobQuery";
 import { ApplyModal } from "./ApplyModal";
 import { EmptyState } from "./EmptyState";
@@ -20,8 +21,11 @@ export function JobBoard() {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const [applyJob, setApplyJob] = useState<Job | null>(null);
 
-  const results = useMemo(() => filterJobs(jobs, query, saved), [query, saved]);
-  const linked = query.id ? (jobs.find((j) => j.id === query.id) ?? null) : null;
+  // Openings posted through the dashboards join the sample listings instantly.
+  const posted = usePostedJobs();
+  const all = useMemo(() => [...posted, ...jobs], [posted]);
+  const results = useMemo(() => filterJobs(all, query, saved), [all, query, saved]);
+  const linked = query.id ? (all.find((j) => j.id === query.id) ?? null) : null;
   // On desktop the detail pane always shows something: the linked job, else the first result.
   const selected = linked ?? (isDesktop ? (results[0] ?? null) : null);
   // Filters crossfade the list; picking a job (id) does not.
