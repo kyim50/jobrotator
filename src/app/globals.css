@@ -415,3 +415,24 @@ a:hover > .lucide-chevron-right {
     transform: scaleX(0);
   }
 }
+
+/* Sign-in photo wall: each column loops vertically; the middle one runs the other way. */
+@keyframes rotate-col {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+.rotate-col {
+  animation: rotate-col 50s linear infinite;
+}
+.rotate-col--down {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotate-col {
+    animation: none;
+  }
+}

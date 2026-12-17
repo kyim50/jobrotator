@@ -6,29 +6,37 @@ import graduate from "@/assets/collage-graduate.jpg";
 import nurse from "@/assets/collage-nurse.jpg";
 import senior from "@/assets/collage-senior.jpg";
 import volunteer from "@/assets/collage-volunteer.jpg";
+import chef from "@/assets/collage-chef.jpg";
+import foodbank from "@/assets/collage-foodbank.jpg";
+import office from "@/assets/collage-office.jpg";
 import { LogoMark } from "@/components/layout/Logo";
 
-type Tile = { src: StaticImageData; alt: string; tag: string };
+type Tile = { src: StaticImageData; alt: string };
 
+// Three columns of people, each scrolled slowly in turn: the rotation, made visible.
 const COLUMNS: Tile[][] = [
   [
-    { src: builder, alt: "A construction worker in a yellow hard hat", tag: "Construction" },
-    { src: senior, alt: "A smiling senior woman holding a folder", tag: "Administrative" },
+    { src: builder, alt: "A construction worker in a yellow hard hat" },
+    { src: chef, alt: "A chef plating food in a restaurant kitchen" },
+    { src: senior, alt: "A smiling senior woman holding a folder" },
   ],
   [
-    { src: graduate, alt: "A graduate in a cap and gown", tag: "New graduate" },
-    { src: forklift, alt: "A warehouse worker on a forklift", tag: "Warehouse" },
+    { src: graduate, alt: "A graduate in a cap and gown" },
+    { src: forklift, alt: "A warehouse worker on a forklift" },
+    { src: office, alt: "A smiling woman in a blazer at her office" },
   ],
   [
-    { src: nurse, alt: "A nurse in blue scrubs", tag: "Healthcare" },
-    { src: volunteer, alt: "A volunteer handing out food", tag: "Volunteer" },
+    { src: nurse, alt: "A nurse in blue scrubs" },
+    { src: foodbank, alt: "Volunteers beside a food supplies van" },
+    { src: volunteer, alt: "A volunteer handing out food" },
   ],
 ];
 
 /**
- * Split layout for sign in and sign up: the form on the left, and on the
- * right a royal blue panel with a collage of the people Job Rotator is for.
- * It fills the screen height so the page never ends in empty space.
+ * Split layout for sign in and sign up: the form on the left and, on wide
+ * screens, a full-bleed wall of the people Job Rotator is for, slowly
+ * rotating, with the message set over a royal blue fade. It fills the
+ * screen height so the page never ends in empty space.
  */
 export function AuthLayout({
   children,
@@ -45,66 +53,52 @@ export function AuthLayout({
         <div className="mx-auto w-full max-w-md">{children}</div>
       </div>
 
-      <aside className="on-ink relative hidden animate-rise flex-col overflow-hidden rounded-[2rem] bg-ink text-paper [animation-delay:80ms] lg:flex">
-        <div className="relative z-10 p-9 pb-6">
-          <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-xl bg-white/10">
-              <LogoMark spin className="size-6 text-accent" />
-            </span>
-            <span className="font-display text-lg font-medium tracking-[-0.03em]">Job Rotator</span>
-          </div>
-          <p className="mt-7 max-w-md font-display text-[clamp(1.9rem,2.8vw,2.6rem)] leading-[1.02] font-medium tracking-[-0.045em]">
-            {panelTitle}
-          </p>
-          <p className="mt-3 max-w-sm text-white/75">{panelBody}</p>
-        </div>
-
-        {/* The collage: a tidy bento of the people the platform serves. */}
-        <div className="grid min-h-[20rem] flex-1 grid-cols-3 gap-3 px-6">
+      <aside className="relative hidden min-h-[36rem] animate-rise overflow-hidden rounded-[2rem] bg-ink [animation-delay:80ms] lg:block">
+        {/* The wall: columns slide past each other, alternating direction. */}
+        <div aria-hidden className="absolute -inset-y-8 inset-x-0 grid grid-cols-3 gap-2.5 px-2.5">
           {COLUMNS.map((col, c) => (
-            <div key={c} className="flex min-h-0 flex-col gap-3">
-              {col.map((t, i) => (
-                <figure
-                  key={t.tag}
-                  className={`group relative min-h-0 overflow-hidden rounded-[1.25rem] ${
-                    (c === 1 ? i === 0 : i === 1) ? "flex-[1.35]" : "flex-1"
-                  }`}
-                >
-                  <Image
-                    src={t.src}
-                    alt={t.alt}
-                    placeholder="blur"
-                    sizes="220px"
-                    className="absolute inset-0 size-full object-cover object-[50%_30%] transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
-                  <figcaption className="absolute bottom-2.5 left-3 text-[13px] font-medium text-white">
-                    {t.tag}
-                  </figcaption>
-                </figure>
-              ))}
+            <div key={c} className="relative overflow-hidden">
+              <div
+                className={c === 1 ? "rotate-col rotate-col--down" : "rotate-col"}
+                style={{ animationDuration: `${[46, 54, 50][c]}s` }}
+              >
+                {[...col, ...col].map((t, i) => (
+                  <div key={i} className="relative mb-2.5 aspect-[3/4] overflow-hidden rounded-[1.25rem]">
+                    <Image src={t.src} alt="" placeholder="blur" sizes="240px" className="absolute inset-0 size-full object-cover" />
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
 
-        <div aria-hidden className="m-6 mt-4 flex items-center gap-4 rounded-[1.25rem] bg-white/10 p-4 ring-1 ring-white/15">
-          <div className="flex -space-x-2">
-            {[1, 2, 3, 4].map((n) => (
-              <span
-                key={n}
-                className={
-                  n === 1
-                    ? "z-10 grid size-9 place-items-center rounded-full bg-accent text-[14px] font-semibold text-fg ring-2 ring-ink"
-                    : "grid size-9 place-items-center rounded-full bg-white/15 text-[14px] text-white/80 ring-2 ring-ink"
-                }
-              >
-                {n}
-              </span>
-            ))}
-          </div>
-          <p className="min-w-0 text-[15px] leading-snug">
-            <span className="block font-medium">Offered in order, never by favourites</span>
-            <span className="block text-white/70">Number 1 says yes or passes, then it moves to 2.</span>
+        {/* Royal blue fade that carries the message. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(27_58_154)_8%,rgb(27_58_154/0.92)_30%,rgb(27_58_154/0.25)_62%,transparent_80%)]"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink/50 to-transparent" />
+
+        <div className="absolute top-6 right-6 flex items-center gap-2.5 rounded-full bg-white/95 py-1.5 pr-4 pl-1.5 text-[14px] text-fg shadow-[0_16px_40px_-16px_rgb(0_0_0/0.5)]">
+          <span className="grid size-7 place-items-center rounded-full bg-accent text-[13px] font-semibold">1</span>
+          <span>
+            <span className="font-medium">1st in line</span>
+            <span className="text-ink-soft"> · Line Cook cover</span>
+          </span>
+        </div>
+
+        <div className="on-ink absolute inset-x-0 bottom-0 p-10 text-paper">
+          <span className="inline-flex items-center gap-2 font-display text-[15px] font-medium tracking-[-0.02em]">
+            <LogoMark spin className="size-5 text-accent" />
+            Job Rotator
+          </span>
+          <p className="mt-4 max-w-md font-display text-[clamp(2rem,3vw,2.75rem)] leading-[1.02] font-medium tracking-[-0.045em]">
+            {panelTitle}
+          </p>
+          <p className="mt-3 max-w-sm text-white/80">{panelBody}</p>
+          <p className="mt-6 flex items-center gap-2 text-[14px] text-white/75">
+            <span className="h-px w-8 bg-accent" />
+            Offered in order. Never by favourites.
           </p>
         </div>
       </aside>
