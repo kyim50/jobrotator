@@ -122,7 +122,7 @@ export function OpeningForm({
       <button
         type="button"
         onClick={coverToday}
-        className="flex items-center gap-3 rounded-2xl border border-accent bg-accent-soft/60 px-4 py-3 text-left transition-colors hover:bg-accent-soft"
+        className="flex items-center gap-3 rounded-xl border border-accent bg-accent-soft/60 px-4 py-3 text-left transition-colors hover:bg-accent-soft"
       >
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-fg">
           <Siren aria-hidden className="size-5" />
@@ -321,8 +321,8 @@ function RequiredCredentials({ value, onChange }: { value: string[]; onChange: (
                 onClick={() => toggle(name)}
                 className={
                   on
-                    ? "inline-flex h-9 items-center gap-1.5 rounded-full border border-ink bg-ink px-3.5 text-[14px] font-medium text-paper"
-                    : "inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink"
+                    ? "inline-flex h-9 items-center gap-1.5 rounded-xl border border-ink bg-ink px-3.5 text-[14px] font-medium text-paper"
+                    : "inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink"
                 }
               >
                 {on ? <Check aria-hidden className="size-3.5" /> : <Plus aria-hidden className="size-3.5" />}

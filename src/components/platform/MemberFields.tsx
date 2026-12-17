@@ -1,6 +1,7 @@
 "use client";
 
-import { BadgeCheck, GraduationCap, IdCard, Lock, Plus, X } from "lucide-react";
+import { BadgeCheck, FileCheck2, GraduationCap, IdCard, Lock, Plus, Upload, X } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import { Checkbox, Input, Select, Textarea } from "@/components/ui/fields";
 import { CATEGORIES, LOCATIONS, type Category, type Location } from "@/data/jobs";
 import { cn } from "@/lib/format";
@@ -137,7 +138,7 @@ export function SkillsSection({ value, onChange, errors }: SectionProps) {
   return (
     <div className="flex flex-col gap-4">
       {skills.map((s, i) => (
-        <fieldset key={i} className="relative rounded-[1.25rem] border border-line p-4 sm:p-5">
+        <fieldset key={i} className="relative rounded-[0.875rem] border border-line p-4 sm:p-5">
           <legend className="sr-only">{SKILL_NAMES[i]}</legend>
           <div className="mb-4 flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
@@ -205,7 +206,7 @@ export function SkillsSection({ value, onChange, errors }: SectionProps) {
         <button
           type="button"
           onClick={() => onChange({ skills: [...skills, { field: "", title: "", years: "" }] })}
-          className="flex items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-line-strong px-4 py-4 font-medium text-fg transition-colors hover:border-ink hover:bg-surface"
+          className="flex items-center justify-center gap-2 rounded-[0.875rem] border border-dashed border-line-strong px-4 py-4 font-medium text-fg transition-colors hover:border-ink hover:bg-surface"
         >
           <Plus aria-hidden className="size-4" />
           Add a {skills.length === 1 ? "second" : "third"} skill
@@ -281,7 +282,7 @@ export function PlanSection({ value, onChange, errors }: SectionProps) {
               <label
                 key={m.id}
                 className={cn(
-                  "flex cursor-pointer flex-col gap-1 rounded-[1.25rem] border p-5 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
+                  "flex cursor-pointer flex-col gap-1 rounded-[0.875rem] border p-5 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
                   on ? "border-ink bg-ink text-paper" : "border-line hover:border-line-strong",
                 )}
               >
@@ -307,7 +308,7 @@ export function PlanSection({ value, onChange, errors }: SectionProps) {
         </div>
       </fieldset>
       {errors.plan && <p className="text-[14px] font-medium text-danger">{errors.plan}</p>}
-      <div className="rounded-[1.25rem] bg-surface p-5">
+      <div className="rounded-[0.875rem] bg-surface p-5">
         <p className="font-medium text-fg">Every plan includes</p>
         <ul className="mt-2 grid gap-1.5 text-[15px] text-ink-soft sm:grid-cols-2">
           {MEMBERSHIP_FEATURES.map((f) => (
@@ -341,6 +342,7 @@ function newCredential(kind: CredentialKind, name = ""): Credential {
     year: "",
     expires: null,
     verified: false,
+    proof: null,
   };
 }
 
@@ -365,7 +367,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
       </datalist>
 
       {list.length === 0 && (
-        <p className="rounded-[1.25rem] bg-surface px-4 py-4 text-ink-soft">
+        <p className="rounded-[0.875rem] bg-surface px-4 py-4 text-ink-soft">
           No degrees or certificates yet. That is fine: plenty of roles need neither. Add any you have
           and they open more doors.
         </p>
@@ -375,7 +377,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
         const Icon = KIND_ICONS[c.kind];
         const renewable = c.kind === "certificate" || c.kind === "licence";
         return (
-          <fieldset key={c.id} className="rounded-[1.25rem] border border-line p-4 sm:p-5">
+          <fieldset key={c.id} className="rounded-[0.875rem] border border-line p-4 sm:p-5">
             <legend className="sr-only">{c.name || CREDENTIAL_KIND_LABELS[c.kind]}</legend>
             <div className="mb-4 flex items-center justify-between gap-3">
               <span className="flex items-center gap-2.5 font-medium text-fg">
@@ -440,6 +442,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
                 )}
               </div>
             </div>
+            <ProofUpload credential={c} onChange={(proof) => set(c.id, { proof })} />
           </fieldset>
         );
       })}
@@ -448,7 +451,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
         <button
           type="button"
           onClick={() => onChange({ credentials: [...list, newCredential("degree")] })}
-          className="flex items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-line-strong px-4 py-4 font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
+          className="flex items-center justify-center gap-2 rounded-[0.875rem] border border-dashed border-line-strong px-4 py-4 font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
         >
           <GraduationCap aria-hidden className="size-4" />
           Add a degree or diploma
@@ -456,7 +459,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
         <button
           type="button"
           onClick={() => onChange({ credentials: [...list, newCredential("certificate")] })}
-          className="flex items-center justify-center gap-2 rounded-[1.25rem] border border-dashed border-line-strong px-4 py-4 font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
+          className="flex items-center justify-center gap-2 rounded-[0.875rem] border border-dashed border-line-strong px-4 py-4 font-medium text-ink transition-colors hover:border-ink hover:bg-surface"
         >
           <BadgeCheck aria-hidden className="size-4" />
           Add a certificate or licence
@@ -476,7 +479,7 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
                       credentials: [...list, newCredential(name.toLowerCase().includes("licence") ? "licence" : "certificate", name)],
                     })
                   }
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink hover:text-ink"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3.5 text-[14px] font-medium text-fg transition-colors hover:border-ink hover:text-ink"
                 >
                   <Plus aria-hidden className="size-3.5" />
                   {name}
@@ -489,6 +492,88 @@ export function CredentialsSection({ value, onChange, errors }: SectionProps) {
       <p className="text-[14px] text-mute">
         The Job Rotator team checks certificates before your first placement. Checked ones show a tick.
       </p>
+    </div>
+  );
+}
+
+const PROOF_TYPES = ["application/pdf", "image/jpeg", "image/png"];
+const PROOF_MAX = 5 * 1024 * 1024;
+
+function fileSize(bytes: number) {
+  return bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+/**
+ * Upload proof of a degree or certificate: a PDF or a photo, up to 5 MB.
+ * The demo keeps the file's details; the backend will store the file itself
+ * for the Job Rotator team to check.
+ */
+function ProofUpload({
+  credential,
+  onChange,
+}: {
+  credential: Credential;
+  onChange: (proof: Credential["proof"]) => void;
+}) {
+  const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState("");
+  const proof = credential.proof;
+
+  function pick(file: File | undefined) {
+    if (!file) return;
+    if (!PROOF_TYPES.includes(file.type)) return setError("Upload a PDF, JPG or PNG.");
+    if (file.size > PROOF_MAX) return setError("That file is over 5 MB. Try a smaller scan or photo.");
+    setError("");
+    onChange({ name: file.name, size: file.size, type: file.type, uploadedAt: new Date().toISOString() });
+  }
+
+  return (
+    <div className="mt-4 border-t border-line pt-4">
+      <input
+        ref={input}
+        id={id}
+        type="file"
+        accept=".pdf,image/jpeg,image/png"
+        className="sr-only"
+        onChange={(e) => {
+          pick(e.target.files?.[0]);
+          e.target.value = "";
+        }}
+      />
+      {proof ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface px-3.5 py-3">
+          <span className="flex min-w-0 items-center gap-2.5">
+            <FileCheck2 aria-hidden className="size-5 shrink-0 text-success" />
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-medium text-fg">{proof.name}</span>
+              <span className="block text-[13px] text-mute">
+                {fileSize(proof.size)} · {credential.verified ? "Checked by the Job Rotator team" : "Waiting for a check"}
+              </span>
+            </span>
+          </span>
+          <span className="flex gap-1">
+            <button type="button" onClick={() => input.current?.click()} className="rounded-lg px-2.5 py-1.5 text-[14px] font-medium text-ink hover:bg-paper">
+              Replace
+            </button>
+            <button type="button" onClick={() => onChange(null)} className="rounded-lg px-2.5 py-1.5 text-[14px] font-medium text-ink-soft hover:bg-paper">
+              Remove
+            </button>
+          </span>
+        </div>
+      ) : (
+        <label
+          htmlFor={id}
+          className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-line-strong px-3.5 py-3 transition-colors hover:border-ink hover:bg-surface"
+        >
+          <Upload aria-hidden className="size-5 shrink-0 text-ink" />
+          <span>
+            <span className="block text-[15px] font-medium text-fg">Upload proof</span>
+            <span className="block text-[13px] text-mute">A PDF or a clear photo of your certificate, up to 5 MB</span>
+          </span>
+        </label>
+      )}
+      {error && <p className="mt-2 text-[14px] font-medium text-danger">{error}</p>}
     </div>
   );
 }

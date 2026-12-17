@@ -31,15 +31,15 @@ export function OpeningCard({
   const panelId = `opening-${opening.id}`;
 
   return (
-    <article className={cn("rounded-[1.5rem] border bg-paper transition-colors", open ? "border-line-strong" : "border-line")}>
+    <article className={cn("rounded-[1rem] border bg-paper transition-colors", open ? "border-line-strong" : "border-line")}>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-start gap-4 rounded-[1.5rem] p-5 text-left sm:p-6"
+        className="flex w-full items-start gap-4 rounded-[1rem] p-5 text-left sm:p-6"
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-surface text-fg">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-fg">
           <CategoryIcon category={opening.field} className="size-5" />
         </span>
         <span className="min-w-0 flex-1">

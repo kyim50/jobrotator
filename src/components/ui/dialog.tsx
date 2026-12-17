@@ -86,7 +86,7 @@ export function Modal({ open, onClose, title, description, children, className }
       onCancel={onCancel}
       onClick={onClick}
       className={cn(
-        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1.5rem] bg-paper p-0 text-fg shadow-pop open:animate-rise",
+        "m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,38rem)] max-w-none overflow-hidden rounded-[1rem] bg-paper p-0 text-fg shadow-pop open:animate-rise",
         className,
       )}
     >

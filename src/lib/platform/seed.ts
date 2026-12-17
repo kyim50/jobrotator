@@ -6,7 +6,7 @@
 import { advance, buildQueue, respond } from "./rotation";
 import type { Credential, Employer, Member, Opening, PlatformState, Skill } from "./types";
 
-export const STATE_VERSION = 4;
+export const STATE_VERSION = 5;
 /** Every sample account uses this password in the demo. */
 export const DEMO_PASSWORD = "demo1234";
 export const ADMIN_EMAIL = "admin@jobrotator.demo";
@@ -28,7 +28,22 @@ export function seedState(now = new Date()): PlatformState {
     issuer: string,
     year: string,
     extra: Partial<Credential> = {},
-  ): Credential => ({ id: `c-${++credentialCount}`, kind, name, issuer, year, expires: null, verified: true, ...extra });
+  ): Credential => {
+    const verified = extra.verified ?? true;
+    const file = `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.pdf`;
+    return {
+      id: `c-${++credentialCount}`,
+      kind,
+      name,
+      issuer,
+      year,
+      expires: null,
+      verified,
+      // Checked credentials always have proof; some unchecked ones are still waiting for it.
+      proof: verified || credentialCount % 2 === 0 ? { name: file, size: 180_000 + credentialCount * 9_000, type: "application/pdf", uploadedAt: stamp(-30) } : null,
+      ...extra,
+    };
+  };
 
   const member = (m: Partial<Member> & Pick<Member, "id" | "name" | "location" | "skills">): Member => ({
     email: `${m.name.split(" ")[0].toLowerCase()}@example.com`,

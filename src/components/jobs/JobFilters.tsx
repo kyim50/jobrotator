@@ -50,7 +50,7 @@ function Toggle({
 
 function InlineSelect({ icon, caption, children }: { icon: React.ReactNode; caption: string; children: React.ReactNode }) {
   return (
-    <div className="hidden items-center gap-3 rounded-[1.3rem] px-4 py-2 transition-colors hover:bg-surface lg:flex lg:border-l lg:border-line lg:rounded-l-none">
+    <div className="hidden items-center gap-3 rounded-[0.875rem] px-4 py-2 transition-colors hover:bg-surface lg:flex lg:border-l lg:border-line lg:rounded-l-none">
       <span className="text-ink">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span aria-hidden className="text-[12px] font-medium text-mute">
@@ -79,7 +79,7 @@ export function SmallToggle({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors",
+        "inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors",
         pressed ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-ink",
       )}
     >
@@ -118,7 +118,7 @@ export function JobFilters({ query, update, savedCount, resultCount }: Props) {
     <div
       role="search"
       aria-label="Filter jobs"
-      className="rounded-[1.75rem] border border-line bg-paper p-2 shadow-soft"
+      className="rounded-[1.125rem] border border-line bg-paper p-2 shadow-soft"
     >
       {/* Search, with location and job type inline on desktop. */}
       <div className="grid gap-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] lg:items-center">
@@ -139,7 +139,7 @@ export function JobFilters({ query, update, savedCount, resultCount }: Props) {
               }
             }}
             placeholder="Job title, company or keyword"
-            className="h-14 w-full rounded-[1.3rem] bg-surface pr-12 pl-13 text-base font-medium text-fg placeholder:font-normal placeholder:text-ink-soft transition-[background-color,box-shadow] hover:bg-tint focus-visible:bg-paper focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="h-14 w-full rounded-[0.875rem] bg-surface pr-12 pl-13 text-base font-medium text-fg placeholder:font-normal placeholder:text-ink-soft transition-[background-color,box-shadow] hover:bg-tint focus-visible:bg-paper focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {text && (
             <button

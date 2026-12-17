@@ -104,7 +104,7 @@ export function JobBoard() {
                   { value: "newest", label: "Newest first" },
                   { value: "salary", label: "Highest pay" },
                 ]}
-                className="h-10! rounded-full! text-[14px]"
+                className="h-10! rounded-xl! text-[14px]"
               />
             </div>
           </div>
@@ -128,7 +128,7 @@ export function JobBoard() {
             <aside
               ref={asideRef}
               aria-label="Job details"
-              className="sticky top-24 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-[1.5rem] border border-line bg-paper"
+              className="sticky top-24 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-[1rem] border border-line bg-paper"
             >
               {detail(selected)}
             </aside>

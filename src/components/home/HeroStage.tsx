@@ -12,7 +12,7 @@ import { RotationDial } from "./RotationDial";
 export function HeroStage() {
   return (
     <div className="grid animate-rise grid-cols-1 gap-3 [animation-delay:300ms] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-    <div className="relative isolate flex min-h-[430px] flex-col overflow-hidden rounded-[1.75rem] bg-taupe text-paper sm:min-h-[520px] sm:rounded-[2rem] lg:min-h-[600px]">
+    <div className="relative isolate flex min-h-[430px] flex-col overflow-hidden rounded-[1.125rem] bg-taupe text-paper sm:min-h-[520px] sm:rounded-[0.875rem] lg:min-h-[600px]">
       <div className="absolute inset-0 -z-10 animate-hero-zoom [animation-delay:300ms]">
         <Image
           src={interview}
@@ -76,7 +76,7 @@ export function HeroStage() {
     </div>
 
     {/* Desktop: the rotation dial */}
-    <div className="relative hidden overflow-hidden rounded-[2rem] bg-ink lg:block">
+    <div className="relative hidden overflow-hidden rounded-[0.875rem] bg-ink lg:block">
       <RotationDial />
     </div>
     </div>

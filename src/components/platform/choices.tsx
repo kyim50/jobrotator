@@ -62,7 +62,7 @@ export function ChoiceCards<T extends string>({
             <label
               key={c.value}
               className={cn(
-                "relative flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3.5 transition-[border-color,background-color] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
+                "relative flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3.5 transition-[border-color,background-color] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
                 on ? "border-ink bg-surface" : "border-line bg-paper hover:border-line-strong",
               )}
             >

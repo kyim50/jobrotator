@@ -13,7 +13,7 @@ import { ActivityFeed } from "./ActivityFeed";
 import { OpeningCard } from "./OpeningCard";
 import { OpeningForm } from "./OpeningForm";
 import { PlatformShell } from "./PlatformShell";
-import { Chip, DashboardHero, EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
+import { Chip, DashboardHero, EmptyPanel, Panel, PanelTitle, StatTile, Tabs, type HeroFocus } from "./ui";
 
 type Tab = "overview" | "openings" | "members" | "employers" | "buyouts" | "post";
 
@@ -31,6 +31,33 @@ function Dashboard({ state }: { state: PlatformState }) {
   const revenue = state.members
     .filter((m) => m.status !== "paused")
     .reduce((sum, m) => sum + getMembership(m.plan).price, 0);
+
+  function adminFocus(): HeroFocus {
+    const toPay = state.buyouts.filter((b) => b.status === "accepted");
+    if (toPay.length)
+      return {
+        label: "Needs you",
+        icon: DollarSign,
+        title: `${toPay.length} ${toPay.length === 1 ? "buyout" : "buyouts"} to pay out`,
+        meta: `$${toPay.reduce((n, b) => n + b.amount, 0).toLocaleString("en-CA")} of startup money owed to members`,
+        action: { label: "Open buyouts", onClick: () => setTab("buyouts") },
+      };
+    const empty = open.filter((o) => o.queue.every((e) => e.state !== "waiting" && e.state !== "offered"));
+    if (empty.length)
+      return {
+        label: "Needs you",
+        icon: Users,
+        title: `${empty.length} ${empty.length === 1 ? "opening has" : "openings have"} nobody in line`,
+        meta: "Find members with these skills, or check the requirements.",
+        action: { label: "See openings", onClick: () => setTab("openings") },
+      };
+    return {
+      label: "All moving",
+      icon: CircleCheck,
+      title: `${offers} offers out across ${open.length} openings`,
+      meta: "Nothing needs you right now.",
+    };
+  }
 
   return (
     <div className="mt-8">
@@ -51,6 +78,7 @@ function Dashboard({ state }: { state: PlatformState }) {
             </Button>
           </>
         }
+        focus={adminFocus()}
         stats={[
           { label: "Memberships / mo", value: `$${revenue}`, hint: "sample", icon: DollarSign },
           { label: "Members", value: state.members.length, hint: `${state.members.filter((m) => m.status === "available").length} available`, icon: Users },
@@ -256,7 +284,7 @@ function OpeningsList({
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
             className={cn(
-              "h-9 rounded-full border px-3.5 text-[14px] font-medium transition-colors",
+              "h-9 rounded-xl border px-3.5 text-[14px] font-medium transition-colors",
               filter === f.id ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:border-ink hover:text-fg",
             )}
           >
@@ -286,7 +314,7 @@ function MembersTable({ members }: { members: Member[] }) {
   );
   return (
     <div className="flex flex-col gap-3">
-      <label className="flex h-12 items-center gap-3 rounded-full border border-line bg-paper px-4 focus-within:border-ink">
+      <label className="flex h-12 items-center gap-3 rounded-xl border border-line bg-paper px-4 focus-within:border-ink">
         <Search aria-hidden className="size-4 text-ink-soft" />
         <span className="sr-only">Search members</span>
         <input
@@ -338,9 +366,18 @@ function MembersTable({ members }: { members: Member[] }) {
                     <ul className="flex flex-col gap-1.5">
                       {m.credentials.map((c) => (
                         <li key={c.id} className="flex flex-wrap items-center gap-2">
-                          <span className="text-fg">{c.name}</span>
+                          <span className="text-fg">
+                            {c.name}
+                            {c.proof && (
+                              <span className="block text-[12px] text-mute">
+                                Proof: {c.proof.name}
+                              </span>
+                            )}
+                          </span>
                           {c.expires && c.expires < today ? (
                             <Chip tone="danger">Expired</Chip>
+                          ) : !c.proof ? (
+                            <Chip tone="outline">No proof yet</Chip>
                           ) : (
                             <button
                               type="button"

@@ -95,7 +95,7 @@ export function JoinWizard() {
   const props = { value: draft, onChange: (p: Partial<MemberDraft>) => setDraft((d) => ({ ...d, ...p })), errors };
 
   return (
-    <div className="rounded-[1.75rem] border border-line bg-paper p-5 sm:p-8">
+    <div className="rounded-[1.125rem] border border-line bg-paper p-5 sm:p-8">
       <ol aria-label="Steps" className="grid grid-cols-5 gap-2">
         {STEPS.map((s, i) => (
           <li key={s.title} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">

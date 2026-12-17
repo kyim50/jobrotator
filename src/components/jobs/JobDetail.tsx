@@ -86,7 +86,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
       </ViewTransition>
       <p className="mt-1.5 text-ink-soft">{job.company}</p>
 
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
         {facts.map((f) => (
           <div key={f.label} className="bg-surface p-4">
             <dt className="text-xs font-semibold text-mute">{f.label}</dt>
@@ -104,7 +104,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
         <button
           type="button"
           onClick={copyLink}
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-base font-medium text-ink-soft transition-colors hover:border-ink hover:text-fg"
+          className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-paper px-4 text-base font-medium text-ink-soft transition-colors hover:border-ink hover:text-fg"
         >
           {copied ? <Check aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}
           <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
@@ -132,7 +132,7 @@ export function JobDetail({ job, saved, onToggleSave, onApply, hrefFor }: Props)
                   href={hrefFor(s.id)}
                   replace
                   scroll={false}
-                  className="group flex items-center gap-3 rounded-2xl bg-surface p-3 pr-4 transition-colors hover:bg-tint"
+                  className="group flex items-center gap-3 rounded-xl bg-surface p-3 pr-4 transition-colors hover:bg-tint"
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-paper">
                     <CategoryIcon category={s.category} className="size-4" />

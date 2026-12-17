@@ -301,7 +301,7 @@ export function RotationDial() {
           </button>
           <Link
             href={`/jobs?id=${job.id}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-paper px-4 text-[14px] font-medium text-fg transition-colors hover:bg-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-paper px-4 text-[14px] font-medium text-fg transition-colors hover:bg-white"
           >
             View role
             <ArrowUpRight aria-hidden className="size-3.5" />

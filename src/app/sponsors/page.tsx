@@ -54,7 +54,7 @@ export default function SponsorsPage() {
 
             <ul className="mt-10 flex flex-col gap-3">
               {OPTIONS.map((o) => (
-                <li key={o.title} className="rounded-[1.5rem] border border-line bg-paper p-5 shadow-soft sm:p-6">
+                <li key={o.title} className="rounded-[1rem] border border-line bg-paper p-5 shadow-soft sm:p-6">
                   <div className="flex items-start gap-4">
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-paper">
                       <o.icon aria-hidden className="size-5" />
@@ -88,7 +88,7 @@ export default function SponsorsPage() {
                 </div>
                 <div>
                   <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On the home page</p>
-                  <div className="flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[1.4rem] border border-line bg-paper p-5">
+                  <div className="flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[1rem] border border-line bg-paper p-5">
                     {PARTNERS.map((p) => (
                       <PartnerLogo key={p.id} partner={p} size="sm" mono />
                     ))}
@@ -96,7 +96,7 @@ export default function SponsorsPage() {
                 </div>
                 <div>
                   <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On a programme</p>
-                  <div className="rounded-[1.4rem] border border-line bg-surface p-5">
+                  <div className="rounded-[1rem] border border-line bg-surface p-5">
                     <p className="font-display text-lg font-medium tracking-[-0.02em]">Students and new graduates</p>
                     <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-[13px] text-mute">
                       Programme supported by
@@ -109,7 +109,7 @@ export default function SponsorsPage() {
           </div>
 
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-soft">
+            <div className="overflow-hidden rounded-[1.125rem] border border-line bg-paper shadow-soft">
               <div className="relative aspect-[16/7]">
                 <Image src={handshake} alt="" placeholder="blur" sizes="(min-width: 1024px) 560px, 100vw" className="absolute inset-0 size-full object-cover object-[60%_50%]" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />

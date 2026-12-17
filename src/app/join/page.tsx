@@ -38,7 +38,7 @@ function LinePreview() {
   return (
     <figure
       aria-label="Example: you are second in line for a banquet server role"
-      className="mt-10 hidden rounded-[1.5rem] border border-line bg-paper p-5 shadow-soft lg:block"
+      className="mt-10 hidden rounded-[1rem] border border-line bg-paper p-5 shadow-soft lg:block"
     >
       <figcaption className="flex items-center justify-between gap-3">
         <span>
@@ -55,10 +55,10 @@ function LinePreview() {
             key={r.n}
             className={
               r.state === "you"
-                ? "flex items-center gap-3 rounded-2xl border-2 border-ink bg-surface px-3 py-2.5"
+                ? "flex items-center gap-3 rounded-xl border-2 border-ink bg-surface px-3 py-2.5"
                 : r.state === "offer"
-                  ? "flex items-center gap-3 rounded-2xl border border-accent bg-accent-soft/50 px-3 py-2.5"
-                  : "flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5"
+                  ? "flex items-center gap-3 rounded-xl border border-accent bg-accent-soft/50 px-3 py-2.5"
+                  : "flex items-center gap-3 rounded-xl border border-line px-3 py-2.5"
             }
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-medium text-paper">

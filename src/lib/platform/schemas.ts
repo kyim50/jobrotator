@@ -44,6 +44,7 @@ export const credentialSchema = z.object({
   year: z.string().trim().regex(/^(19|20)\d{2}$|^$/, "Use a four-digit year, such as 2021."),
   expires: z.iso.date().nullable(),
   verified: z.boolean(),
+  proof: z.object({ name: z.string(), size: z.number(), type: z.string(), uploadedAt: z.string() }).nullable(),
 });
 
 export const memberCredentialsSchema = z.object({

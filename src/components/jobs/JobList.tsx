@@ -43,7 +43,7 @@ export function JobList({
                 aria-current={selected ? "true" : undefined}
                 data-spotlight
                 className={cn(
-                  "flex gap-4 rounded-[1.4rem] border bg-paper p-5 pr-16 transition-[border-color,box-shadow,background-color] duration-200",
+                  "flex gap-4 rounded-[1rem] border bg-paper p-5 pr-16 transition-[border-color,box-shadow,background-color] duration-200",
                   selected
                     ? "border-ink"
                     : "border-line hover:border-line-strong",
@@ -51,7 +51,7 @@ export function JobList({
               >
                 <span
                   className={cn(
-                    "grid size-11 shrink-0 place-items-center rounded-2xl transition-colors",
+                    "grid size-11 shrink-0 place-items-center rounded-xl transition-colors",
                     selected ? "bg-ink text-paper" : "bg-surface text-fg",
                   )}
                 >

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/fields";
 import { buyoutSchema, issues } from "@/lib/platform/schemas";
 import { platform, usePlatform } from "@/lib/platform/store";
-import type { Member, Opening } from "@/lib/platform/types";
+import type { Member } from "@/lib/platform/types";
 import { Chip } from "./ui";
 
 const STATUS_COPY = {
@@ -21,7 +21,19 @@ const STATUS_COPY = {
  * contract and hire them permanently. The buyout goes to the member as
  * startup money for the new job.
  */
-export function BuyoutControl({ member, opening }: { member: Member; opening: Opening }) {
+export function BuyoutControl({
+  member,
+  employerId,
+  openingId,
+  role,
+  label = "Hire permanently",
+}: {
+  member: Member;
+  employerId: string;
+  openingId: string | null;
+  role: string;
+  label?: string;
+}) {
   const state = usePlatform();
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState("1500");
@@ -29,8 +41,7 @@ export function BuyoutControl({ member, opening }: { member: Member; opening: Op
   const [errors, setErrors] = useState<Record<string, string>>({});
   if (!state) return null;
 
-  const existing = state.buyouts.find((b) => b.memberId === member.id && b.employerId === opening.employerId && b.status !== "declined")
-    ?? state.buyouts.find((b) => b.memberId === member.id && b.employerId === opening.employerId);
+  const existing = state.buyouts.find((b) => b.memberId === member.id && b.employerId === employerId && b.status !== "declined");
   if (existing && existing.status !== "declined") {
     const [label, tone] = STATUS_COPY[existing.status];
     return <Chip tone={tone}>{label}</Chip>;
@@ -43,9 +54,9 @@ export function BuyoutControl({ member, opening }: { member: Member; opening: Op
     if (!parsed.success) return setErrors(issues(parsed.error));
     platform.offerBuyout({
       memberId: member.id,
-      employerId: opening.employerId,
-      openingId: opening.id,
-      role: opening.title.replace(/\s*\(.*\)$/, ""),
+      employerId,
+      openingId,
+      role: role.replace(/\s*\(.*\)$/, ""),
       amount: parsed.data.amount,
       message: parsed.data.message,
     });
@@ -56,12 +67,12 @@ export function BuyoutControl({ member, opening }: { member: Member; opening: Op
     return (
       <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
         <Handshake aria-hidden className="size-3.5" />
-        Hire permanently
+        {label}
       </Button>
     );
 
   return (
-    <form onSubmit={submit} noValidate className="mt-3 w-full animate-rise rounded-2xl bg-surface p-4">
+    <form onSubmit={submit} noValidate className="mt-3 w-full animate-rise rounded-xl bg-surface p-4">
       <p className="font-medium text-fg">Hire {member.name.split(" ")[0]} permanently</p>
       <p className="mt-1 text-[14px] text-ink-soft">
         Buy out their contract with Job Rotator. Every dollar is paid to them as startup money for the new job.

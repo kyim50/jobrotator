@@ -70,6 +70,11 @@ so every flow can be tried before the backend exists.
   rotate. An employer who wants to keep someone offers a buyout from that
   person's row in the line; the member accepts or stays in the rotation; the
   admin marks it paid. The buyout goes to the member as startup money.
+- **Proof of qualifications**: each degree or certificate takes a PDF or photo
+  upload (up to 5 MB). The admin can only mark a credential checked once proof
+  is uploaded. The demo keeps the file's details; the backend will store files.
+- **Your people (employers)**: everyone who has worked for the employer, with
+  a Request buyout action and its status.
 - **Sample partners**: invented brands (`src/data/partners.ts`) show how a
   partner logo strip, a sponsored job board card and programme credits look.
   Every placement is labelled as a sample.

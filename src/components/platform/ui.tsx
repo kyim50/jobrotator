@@ -1,10 +1,10 @@
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/format";
 import { WORK_KIND_LABELS, type OpeningStatus, type QueueState, type WorkKind } from "@/lib/platform/types";
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("rounded-[1.5rem] border border-line bg-paper p-5 sm:p-7", className)}>{children}</div>;
+  return <div className={cn("rounded-[1rem] border border-line bg-paper p-5 sm:p-7", className)}>{children}</div>;
 }
 
 export function PanelTitle({ children, action, id }: { children: ReactNode; action?: ReactNode; id?: string }) {
@@ -34,7 +34,7 @@ export function StatTile({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-[1.25rem] p-5",
+        "flex flex-col gap-3 rounded-[0.875rem] p-5",
         tone === "ink" ? "on-ink bg-ink text-paper" : "bg-surface text-fg",
       )}
     >
@@ -110,7 +110,7 @@ export function OpeningStatusChip({ status }: { status: OpeningStatus }) {
 
 export function EmptyPanel({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-[1.5rem] border border-dashed border-line-strong px-6 py-12 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-[1rem] border border-dashed border-line-strong px-6 py-12 text-center">
       <span className="grid size-12 place-items-center rounded-full bg-surface text-fg">
         <Icon aria-hidden className="size-5" />
       </span>
@@ -136,7 +136,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-line bg-surface/80 p-1 [scrollbar-width:none] sm:inline-flex [&::-webkit-scrollbar]:hidden"
+      className="flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-line bg-surface/80 p-1 [scrollbar-width:none] sm:inline-flex [&::-webkit-scrollbar]:hidden"
       onKeyDown={(e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         const i = tabs.findIndex((t) => t.id === value);
@@ -157,7 +157,7 @@ export function Tabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.id)}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium transition-[background-color,color,box-shadow] duration-200",
+              "inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-[background-color,color,box-shadow] duration-200",
               active ? "bg-paper text-ink shadow-soft" : "text-fg/75 hover:bg-paper/70 hover:text-fg",
             )}
           >
@@ -181,9 +181,17 @@ export function Tabs<T extends string>({
 
 export type HeroStat = { label: string; value: ReactNode; hint?: string; icon?: LucideIcon };
 
+export type HeroFocus = {
+  label: string;
+  title: string;
+  meta?: string;
+  icon: LucideIcon;
+  action?: { label: string; onClick: () => void };
+};
+
 /**
- * The royal blue header every dashboard opens with: who you are, your status,
- * your main actions and your key numbers, all in one card.
+ * The header every dashboard opens with. Left: who you are and your status.
+ * Right: the one thing worth doing next. Bottom: the key numbers in one strip.
  */
 export function DashboardHero({
   initials,
@@ -192,6 +200,7 @@ export function DashboardHero({
   subtitle,
   actions,
   stats,
+  focus,
   children,
 }: {
   initials: string;
@@ -200,47 +209,88 @@ export function DashboardHero({
   subtitle?: ReactNode;
   actions?: ReactNode;
   stats: HeroStat[];
+  focus?: HeroFocus | null;
   /** Extra controls under the subtitle, such as a status switch. */
   children?: ReactNode;
 }) {
   return (
-    <section className="on-ink relative overflow-hidden rounded-[2rem] bg-ink p-6 text-paper sm:p-8">
-      <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 size-80 rounded-full border-[28px] border-white/[0.05]" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full border-[22px] border-white/[0.04]" />
-      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex items-start gap-4">
-          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/15 font-display text-xl font-medium tracking-[-0.03em] ring-1 ring-white/20 sm:size-16 sm:text-2xl">
+    <section className="on-ink relative overflow-hidden rounded-[1.25rem] bg-[linear-gradient(135deg,var(--color-ink)_0%,var(--color-ink-2)_55%,var(--color-ink-3)_100%)] text-paper">
+      {/* A faint dot texture, fading out towards the stats. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1.4px)] [background-size:20px_20px] [mask-image:linear-gradient(to_bottom_left,#000,transparent_60%)]"
+      />
+      <div className="relative grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-10">
+        <div className="flex items-start gap-4 sm:gap-5">
+          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-paper font-display text-xl font-semibold tracking-[-0.03em] text-ink ring-4 ring-accent/80 sm:size-[4.5rem] sm:text-2xl">
             {initials}
           </span>
-          <div className="min-w-0">
-            <p className="text-[15px] text-white/75">{eyebrow}</p>
-            <h1 className="mt-0.5 font-display text-[clamp(1.9rem,4vw,2.75rem)] leading-[1.02] font-medium tracking-[-0.045em]">
-              {title}
-            </h1>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[15px] text-white/70">{eyebrow}</p>
+                <h1 className="mt-0.5 font-display text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.04] font-medium tracking-[-0.045em]">
+                  {title}
+                </h1>
+              </div>
+              {actions && <div className="flex flex-wrap gap-2 lg:hidden">{actions}</div>}
+            </div>
             {subtitle && <p className="mt-2 max-w-xl text-white/80">{subtitle}</p>}
             {children && <div className="mt-4">{children}</div>}
           </div>
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+
+        <div className="flex flex-col gap-3">
+          {actions && <div className="hidden justify-end gap-2 lg:flex">{actions}</div>}
+          {focus && (
+            <div className="rounded-[0.875rem] bg-paper p-4 text-fg shadow-pop sm:p-5">
+              <p className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[0.06em] text-ink uppercase">
+                <focus.icon aria-hidden className="size-3.5" />
+                {focus.label}
+              </p>
+              <p className="mt-1.5 font-display text-lg leading-snug font-medium tracking-[-0.02em]">{focus.title}</p>
+              {focus.meta && <p className="mt-0.5 text-[14px] text-ink-soft">{focus.meta}</p>}
+              {focus.action && (
+                <button
+                  type="button"
+                  onClick={focus.action.onClick}
+                  className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-[14px] font-medium text-paper transition-colors hover:bg-ink-3"
+                >
+                  {focus.action.label}
+                  <ArrowRight aria-hidden className="size-4" />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       </div>
+
       <dl
         className={cn(
-          "relative mt-6 grid gap-2 sm:mt-7 sm:gap-2.5",
-          stats.length >= 4 && "max-sm:[&>*:last-child:nth-child(odd)]:col-span-2",
+          "relative grid border-t border-white/15 bg-black/10",
           stats.length === 3 && "grid-cols-3",
-          stats.length === 4 && "grid-cols-2 lg:grid-cols-4",
-          stats.length >= 5 && "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
+          stats.length === 4 && "grid-cols-2 sm:grid-cols-4",
+          stats.length >= 5 && "grid-cols-2 sm:grid-cols-5",
         )}
       >
-        {stats.map((st) => (
-          <div key={st.label} className="min-w-0 rounded-2xl bg-white/[0.09] px-3 py-3 ring-1 ring-white/10 sm:px-4 sm:py-3.5">
-            <dt className="flex min-h-[2lh] items-start justify-between gap-2 text-[13px] leading-tight text-white/75 sm:min-h-0 sm:items-center sm:text-[14px]">
-              <span className="sm:truncate">{st.label}</span>
-              {st.icon && <st.icon aria-hidden className="hidden size-4 shrink-0 text-white/60 sm:block" />}
+        {stats.map((st, i) => (
+          <div
+            key={st.label}
+            className={cn(
+              "min-w-0 px-5 py-4 sm:px-8 sm:py-5",
+              i > 0 && "sm:border-l sm:border-white/15",
+              stats.length >= 4 && i % 2 === 1 && "max-sm:border-l max-sm:border-white/15",
+              stats.length >= 4 && i >= 2 && "max-sm:border-t max-sm:border-white/15",
+              stats.length === 3 && i > 0 && "border-l border-white/15",
+            )}
+          >
+            <dt className="flex items-center gap-1.5 text-[13px] text-white/70 sm:text-[14px]">
+              {st.icon && <st.icon aria-hidden className="hidden size-4 shrink-0 sm:block" />}
+              <span className="leading-tight sm:truncate">{st.label}</span>
             </dt>
-            <dd className="mt-1.5 flex items-baseline gap-2">
-              <span className="font-display text-2xl font-medium tracking-[-0.04em] tabular-nums sm:text-3xl">{st.value}</span>
-              {st.hint && <span className="hidden truncate text-[13px] text-white/65 sm:inline">{st.hint}</span>}
+            <dd className="mt-1 flex items-baseline gap-2">
+              <span className="font-display text-2xl font-medium tracking-[-0.04em] tabular-nums sm:text-[2rem]">{st.value}</span>
+              {st.hint && <span className="hidden truncate text-[13px] text-white/60 sm:inline">{st.hint}</span>}
             </dd>
           </div>
         ))}

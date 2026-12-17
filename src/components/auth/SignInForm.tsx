@@ -97,7 +97,7 @@ export function SignInForm() {
         </Link>
       </p>
 
-      <div className="mt-8 rounded-[1.25rem] border border-dashed border-line-strong p-4">
+      <div className="mt-8 rounded-[0.875rem] border border-dashed border-line-strong p-4">
         <p className="text-[14px] font-medium text-fg">Trying the demo?</p>
         <p className="text-[14px] text-mute">Tap a sample account to fill it in. The password is {DEMO_PASSWORD}.</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-3">

@@ -21,10 +21,10 @@ export function Contact() {
           intro="Questions about a role, a partnership or our services? Send us a note and the right person will get back to you."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-          <div className="rounded-[1.75rem] bg-surface p-6 sm:p-10">
+          <div className="rounded-[1.125rem] bg-surface p-6 sm:p-10">
             <ContactForm />
           </div>
-          <div className="on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[1.75rem] bg-ink p-6 text-paper sm:p-10">
+          <div className="on-ink relative flex flex-col justify-between gap-10 overflow-hidden rounded-[1.125rem] bg-ink p-6 text-paper sm:p-10">
             <div className="relative">
               <Eyebrow tone="dark">Job alerts</Eyebrow>
               <h3 className="mt-5 font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-[1.05] font-medium tracking-[-0.03em] text-balance">
@@ -38,7 +38,7 @@ export function Contact() {
             <SubscribeForm />
           </div>
         </div>
-        <div className="mt-4 flex flex-col gap-4 rounded-[1.75rem] border border-line bg-paper p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div className="mt-4 flex flex-col gap-4 rounded-[1.125rem] border border-line bg-paper p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div className="flex items-start gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-paper">
               <Megaphone aria-hidden className="size-5" />

@@ -308,7 +308,7 @@ function Group({ title, action, children }: { title: string; action?: ReactNode;
 
 function Item({ children, onRemove, label }: { children: ReactNode; onRemove?: () => void; label: string }) {
   return (
-    <div className="relative flex flex-col gap-4 rounded-[1.25rem] bg-surface p-4 sm:p-5">
+    <div className="relative flex flex-col gap-4 rounded-[0.875rem] bg-surface p-4 sm:p-5">
       {children}
       {onRemove && (
         <button

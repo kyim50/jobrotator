@@ -179,7 +179,7 @@ export function HowItWorks() {
 
         <div className="mt-12 grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           {/* Photo for each path; they crossfade when the tab changes. */}
-          <div className="relative isolate min-h-[320px] overflow-hidden rounded-[1.5rem] bg-taupe sm:min-h-[420px]">
+          <div className="relative isolate min-h-[320px] overflow-hidden rounded-[1rem] bg-taupe sm:min-h-[420px]">
             {TABS.map((t, i) => (
               <Image
                 key={t.id}
@@ -213,7 +213,7 @@ export function HowItWorks() {
             role="tabpanel"
             aria-labelledby={`tab-${tab.id}`}
             tabIndex={0}
-            className="rounded-[1.5rem]"
+            className="rounded-[1rem]"
           >
             <ol className="flex h-full flex-col gap-3">
               {tab.steps.map((step, i) => (
@@ -221,9 +221,9 @@ export function HowItWorks() {
                   key={step.title}
                   data-spotlight
                   style={{ animationDelay: `${i * 80}ms` }}
-                  className="flex flex-1 animate-rise gap-5 rounded-[1.5rem] bg-surface p-5 sm:p-6"
+                  className="flex flex-1 animate-rise gap-5 rounded-[1rem] bg-surface p-5 sm:p-6"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-paper text-fg">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-paper text-fg">
                     <step.icon aria-hidden className="size-5" />
                   </span>
                   <div className="min-w-0">

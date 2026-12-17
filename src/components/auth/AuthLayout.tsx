@@ -53,7 +53,7 @@ export function AuthLayout({
         <div className="mx-auto w-full max-w-md">{children}</div>
       </div>
 
-      <aside className="relative hidden min-h-[36rem] animate-rise overflow-hidden rounded-[2rem] bg-ink [animation-delay:80ms] lg:block">
+      <aside className="relative hidden min-h-[36rem] animate-rise overflow-hidden rounded-[0.875rem] bg-ink [animation-delay:80ms] lg:block">
         {/* The wall: columns slide past each other, alternating direction. */}
         <div aria-hidden className="absolute -inset-y-8 inset-x-0 grid grid-cols-3 gap-2.5 px-2.5">
           {COLUMNS.map((col, c) => (
@@ -63,7 +63,7 @@ export function AuthLayout({
                 style={{ animationDuration: `${[46, 54, 50][c]}s` }}
               >
                 {[...col, ...col].map((t, i) => (
-                  <div key={i} className="relative mb-2.5 aspect-[3/4] overflow-hidden rounded-[1.25rem]">
+                  <div key={i} className="relative mb-2.5 aspect-[3/4] overflow-hidden rounded-[0.875rem]">
                     <Image src={t.src} alt="" placeholder="blur" sizes="240px" className="absolute inset-0 size-full object-cover" />
                   </div>
                 ))}

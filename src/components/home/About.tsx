@@ -44,7 +44,7 @@ export function About() {
             </p>
           </div>
           </div>
-          <div className="relative isolate min-h-[300px] overflow-hidden rounded-[1.5rem] bg-taupe sm:min-h-[440px]">
+          <div className="relative isolate min-h-[300px] overflow-hidden rounded-[1rem] bg-taupe sm:min-h-[440px]">
             <Image
               src={team}
               alt="A group of smiling professionals standing together in a bright office"
@@ -66,8 +66,8 @@ export function About() {
               data-spotlight={i === 0 ? "dark" : ""}
               className={
                 i === 0
-                  ? "on-ink relative overflow-hidden rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
-                  : "rounded-[1.5rem] bg-surface p-6 sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
+                  ? "on-ink relative overflow-hidden rounded-[1rem] bg-ink p-6 text-paper sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
+                  : "rounded-[1rem] bg-surface p-6 sm:p-7 w-[82%] shrink-0 snap-start sm:w-auto"
               }
             >
               <v.icon aria-hidden className={i === 0 ? "size-6 text-paper" : "size-6 text-fg"} />
@@ -79,7 +79,7 @@ export function About() {
           ))}
         </ul>
 
-        <figure className="mt-3 grid grid-cols-1 items-center gap-8 rounded-[1.5rem] bg-taupe p-6 sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12">
+        <figure className="mt-3 grid grid-cols-1 items-center gap-8 rounded-[1rem] bg-taupe p-6 sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12">
           <div className="flex items-center gap-4 md:flex-col md:items-start">
             {/* A monogram stands in for a portrait. */}
             <span

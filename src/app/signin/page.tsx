@@ -17,7 +17,7 @@ export default function SignInPage() {
       <AuthLayout>
         <Suspense
           fallback={
-            <div className="h-[34rem] skeleton rounded-[1.5rem]" />
+            <div className="h-[34rem] skeleton rounded-[1rem]" />
           }
         >
           <SignInForm />

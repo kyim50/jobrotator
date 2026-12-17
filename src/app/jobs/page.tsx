@@ -22,18 +22,18 @@ export const metadata: Metadata = {
 function BoardSkeleton() {
   return (
     <div aria-hidden className="flex flex-col gap-3">
-      <div className="h-14 skeleton rounded-2xl" />
+      <div className="h-14 skeleton rounded-xl" />
       <div className="h-12 skeleton rounded-xl" />
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.25fr]">
         <div className="flex flex-col gap-3">
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-32 skeleton rounded-[1.4rem]"
+              className="h-32 skeleton rounded-[1rem]"
             />
           ))}
         </div>
-        <div className="hidden h-[32rem] skeleton rounded-[1.5rem] lg:block" />
+        <div className="hidden h-[32rem] skeleton rounded-[1rem] lg:block" />
       </div>
     </div>
   );

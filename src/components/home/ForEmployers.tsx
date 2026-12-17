@@ -76,7 +76,7 @@ export function ForEmployers() {
           </div>
 
           {/* Right: request talent */}
-          <div id="employers-form" className="flex scroll-mt-24 flex-col rounded-[1.75rem] bg-taupe p-3 sm:rounded-[2rem]">
+          <div id="employers-form" className="flex scroll-mt-24 flex-col rounded-[1.125rem] bg-taupe p-3 sm:rounded-[0.875rem]">
             <div className="flex flex-wrap items-start justify-between gap-4 p-4 sm:p-6">
               <div>
                 <h3 className="font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-tight font-medium tracking-[-0.035em]">
@@ -94,7 +94,7 @@ export function ForEmployers() {
                 </li>
               ))}
             </ol>
-            <div className="mt-auto rounded-[1.4rem] bg-paper p-5 sm:p-7">
+            <div className="mt-auto rounded-[1rem] bg-paper p-5 sm:p-7">
               <TalentRequestForm />
             </div>
           </div>
@@ -108,7 +108,7 @@ function ServiceCard({ service }: { service: Service }) {
   const { photo } = service;
   if (!photo) {
     return (
-      <article data-spotlight className="flex min-h-56 flex-col rounded-[1.5rem] bg-surface p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
+      <article data-spotlight className="flex min-h-56 flex-col rounded-[1rem] bg-surface p-5 sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto">
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-line-strong px-3 py-1 text-[13px] font-medium">{service.tag}</span>
           <span className="grid size-9 place-items-center rounded-full bg-paper">
@@ -124,7 +124,7 @@ function ServiceCard({ service }: { service: Service }) {
     <Link
       href={service.href}
       data-spotlight="dark"
-      className="group relative isolate flex min-h-56 flex-col overflow-hidden rounded-[1.5rem] bg-ink p-5 text-white sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto"
+      className="group relative isolate flex min-h-56 flex-col overflow-hidden rounded-[1rem] bg-ink p-5 text-white sm:min-h-60 w-[82%] shrink-0 snap-start sm:w-auto"
     >
       <Image
         src={photo.src}

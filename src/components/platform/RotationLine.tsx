@@ -36,7 +36,7 @@ export function RotationLine({
 
   if (queue.length === 0) {
     return (
-      <p className="rounded-2xl bg-surface px-4 py-5 text-ink-soft">
+      <p className="rounded-xl bg-surface px-4 py-5 text-ink-soft">
         Nobody matches this opening yet. New members who fit join the line automatically.
       </p>
     );
@@ -53,7 +53,7 @@ export function RotationLine({
             <li
               key={entry.memberId}
               className={cn(
-                "flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border px-4 py-3 transition-colors",
+                "flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-3 transition-colors",
                 entry.state === "offered" && "border-accent bg-accent-soft/50",
                 entry.state === "accepted" && "border-success/30 bg-[#e6f4ec]/60",
                 entry.state === "waiting" && "border-line",
@@ -111,7 +111,7 @@ export function RotationLine({
                 )}
                 {entry.state === "accepted" && m && view === "employer" && (
                   <div className="mt-3">
-                    <BuyoutControl member={m} opening={opening} />
+                    <BuyoutControl member={m} employerId={opening.employerId} openingId={opening.id} role={opening.title} />
                   </div>
                 )}
               </div>

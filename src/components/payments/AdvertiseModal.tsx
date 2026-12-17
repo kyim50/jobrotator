@@ -61,7 +61,7 @@ function Checkout() {
               <label
                 key={p.id}
                 className={cn(
-                  "relative flex cursor-pointer flex-col rounded-2xl border p-4 transition-[border-color,background-color] duration-200 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
+                  "relative flex cursor-pointer flex-col rounded-xl border p-4 transition-[border-color,background-color] duration-200 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ink/10",
                   picked ? "border-ink bg-tint" : "border-line hover:border-line-strong",
                 )}
               >
@@ -131,7 +131,7 @@ function Checkout() {
         )}
       </div>
 
-      <div className="flex gap-3 rounded-2xl bg-surface p-4 text-[14px] leading-relaxed text-ink-soft">
+      <div className="flex gap-3 rounded-xl bg-surface p-4 text-[14px] leading-relaxed text-ink-soft">
         <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-fg" />
         <p>
           <strong className="font-medium text-fg">Test mode.</strong> For card, use{" "}

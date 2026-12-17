@@ -65,6 +65,8 @@ export type Credential = {
   expires: string | null;
   /** Checked by the Job Rotator team. */
   verified: boolean;
+  /** The uploaded proof (a PDF or photo). The demo keeps its details only. */
+  proof: { name: string; size: number; type: string; uploadedAt: string } | null;
 };
 
 /**

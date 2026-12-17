@@ -79,9 +79,9 @@ export function EveryoneWelcome() {
             <li
               key={g.title}
               data-spotlight=""
-              className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-surface p-2"
+              className="group relative flex flex-col overflow-hidden rounded-[1rem] bg-surface p-2"
             >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[1.15rem]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[0.75rem]">
                 <Image
                   src={g.photo}
                   alt={g.alt}

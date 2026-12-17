@@ -75,9 +75,9 @@ function HeroSearch() {
       action="/jobs"
       role="search"
       aria-label="Search jobs"
-      className="mt-8 grid w-full max-w-2xl animate-rise gap-1 rounded-[1.75rem] border border-line bg-paper p-1.5 text-left [animation-delay:240ms] sm:grid-cols-[1.3fr_1fr_auto] sm:rounded-full"
+      className="mt-8 grid w-full max-w-2xl animate-rise gap-1 rounded-[1.125rem] border border-line bg-paper p-1.5 text-left [animation-delay:240ms] sm:grid-cols-[1.3fr_1fr_auto]"
     >
-      <label className="flex items-center gap-3 rounded-full px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
+      <label className="flex items-center gap-3 rounded-xl px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
         <Search aria-hidden className="size-4 shrink-0 text-ink-soft" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[12px] font-medium text-mute">Search</span>
@@ -89,7 +89,7 @@ function HeroSearch() {
           />
         </span>
       </label>
-      <div className="flex items-center gap-3 rounded-full px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
+      <div className="flex items-center gap-3 rounded-xl px-4 py-2 transition-colors focus-within:bg-surface hover:bg-surface">
         <MapPin aria-hidden className="size-4 shrink-0 text-ink-soft" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span aria-hidden className="text-[12px] font-medium text-mute">Location</span>
@@ -106,7 +106,7 @@ function HeroSearch() {
       </div>
       <button
         type="submit"
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-[background-color,transform] hover:bg-ink-3 active:scale-[0.97] sm:size-12 sm:px-0"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-5 text-sm font-medium text-paper transition-[background-color,transform] hover:bg-ink-3 active:scale-[0.97] sm:size-12 sm:px-0"
       >
         <Search aria-hidden className="size-4" />
         <span className="sm:sr-only">Search jobs</span>

@@ -41,7 +41,7 @@ export function Header() {
         <Logo intro />
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
-          <ul className="flex items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1">
+          <ul className="flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const active = link.href === pathname;
               return (
@@ -50,13 +50,19 @@ export function Header() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "block rounded-full px-4 py-1.5 text-[14px] font-medium transition-[background-color,color,box-shadow] duration-200",
-                      active
-                        ? "bg-paper text-ink shadow-soft"
-                        : "text-fg/80 hover:bg-paper/70 hover:text-fg",
+                      "group relative block rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-200",
+                      active ? "text-ink" : "text-fg/75 hover:bg-surface hover:text-fg",
                     )}
                   >
                     {link.label}
+                    {/* A short royal blue bar marks the current page. */}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-center rounded-full bg-ink transition-transform duration-300",
+                        active ? "scale-x-100" : "scale-x-0",
+                      )}
+                    />
                   </Link>
                 </li>
               );
@@ -94,7 +100,7 @@ export function Header() {
             onClick={() => setMenuOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-fg transition-colors hover:border-ink lg:hidden"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-line px-4 text-sm font-medium text-fg transition-colors hover:border-ink lg:hidden"
           >
             Menu
             <Menu aria-hidden className="size-4" />
@@ -103,7 +109,7 @@ export function Header() {
             <Link
               href={account.href}
               aria-current={pathname === account.href ? "page" : undefined}
-              className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-xl bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
             >
               <CircleUserRound aria-hidden className="size-4" />
               {account.label}
@@ -113,14 +119,14 @@ export function Header() {
               <Link
                 href="/signin"
                 aria-current={pathname === "/signin" ? "page" : undefined}
-                className="hidden h-10 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap text-fg transition-colors hover:bg-surface sm:inline-flex"
+                className="hidden h-10 items-center rounded-xl px-3 text-sm font-medium whitespace-nowrap text-fg transition-colors hover:bg-surface sm:inline-flex"
               >
                 Sign in
               </Link>
               <Link
                 href="/signup"
                 aria-current={pathname === "/signup" ? "page" : undefined}
-                className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
+                className="hidden h-10 items-center gap-1.5 rounded-xl bg-ink px-4 text-sm font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-3 sm:inline-flex"
               >
                 Join free
                 <ArrowUpRight aria-hidden className="size-3.5" />

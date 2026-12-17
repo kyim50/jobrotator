@@ -48,7 +48,7 @@ import {
   type MemberDraft,
 } from "./MemberFields";
 import { PlatformShell } from "./PlatformShell";
-import { Chip, DashboardHero, EmptyPanel, initialsOf, KindChip, Panel, PanelTitle, StatTile, Tabs } from "./ui";
+import { Chip, DashboardHero, EmptyPanel, initialsOf, type HeroFocus, KindChip, Panel, PanelTitle, StatTile, Tabs } from "./ui";
 
 type Tab = "overview" | "profile" | "record" | "membership";
 
@@ -80,10 +80,58 @@ function Dashboard({ state }: { state: PlatformState }) {
         .map((o) => ({ opening: o, missing: missingCredentials(member, o) }))
     : [];
 
+  function jump(id: string, toTab: Tab = "overview") {
+    setTab(toTab);
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+  }
+
+  // The one thing most worth doing next, shown in the header.
+  function memberFocus(): HeroFocus | null {
+    const buyout = state.buyouts.find((b) => b.memberId === member!.id && b.status === "offered");
+    if (buyout)
+      return {
+        label: "Next step",
+        icon: PartyPopper,
+        title: `${employerName(state, buyout.employerId)} wants to hire you permanently`,
+        meta: `$${buyout.amount.toLocaleString("en-CA")} startup money if you say yes`,
+        action: { label: "Review the offer", onClick: () => jump("buyout-offer") },
+      };
+    const soonest = [...offers].sort((a, b) => {
+      const by = (o: Opening) => o.queue.find((e) => e.memberId === member!.id)?.respondBy ?? "";
+      return by(a).localeCompare(by(b));
+    })[0];
+    if (soonest) {
+      const due = soonest.queue.find((e) => e.memberId === member!.id)?.respondBy;
+      return {
+        label: "Next step",
+        icon: BellRing,
+        title: `Answer the ${soonest.title} offer`,
+        meta: `${employerName(state, soonest.employerId)}${due ? ` · answer ${timeLeft(due)}` : ""}`,
+        action: { label: "Answer now", onClick: () => jump("offers-title") },
+      };
+    }
+    if (inLine[0])
+      return {
+        label: "Closest to your turn",
+        icon: Users,
+        title: `You are ${ordinal(inLine[0].place)} in line for ${inLine[0].opening.title}`,
+        meta: employerName(state, inLine[0].opening.employerId),
+        action: { label: "See your lines", onClick: () => jump("line-title") },
+      };
+    if (member!.skills.length < 3)
+      return {
+        label: "Open more doors",
+        icon: Sparkles,
+        title: "Add another skill to join more lines",
+        action: { label: "Edit profile", onClick: () => setTab("profile") },
+      };
+    return null;
+  }
+
   return (
     <div className="mt-8">
       {params.get("welcome") && (
-        <div className="mb-6 flex animate-rise items-start gap-3 rounded-[1.25rem] bg-ink p-5 text-paper">
+        <div className="mb-6 flex animate-rise items-start gap-3 rounded-[0.875rem] bg-ink p-5 text-paper">
           <PartyPopper aria-hidden className="mt-0.5 size-5 shrink-0 text-paper" />
           <p>
             <strong className="font-semibold">Welcome to Job Rotator, {member.name.split(" ")[0]}.</strong>{" "}
@@ -112,6 +160,7 @@ function Dashboard({ state }: { state: PlatformState }) {
             Sign out
           </Button>
         }
+        focus={memberFocus()}
         stats={[
           { label: "Offers to answer", value: offers.length, hint: offers.length ? "answer soon" : undefined, icon: BellRing },
           { label: "In line for", value: inLine.length, hint: inLine.length === 1 ? "opening" : "openings", icon: Users },
@@ -145,7 +194,7 @@ function Dashboard({ state }: { state: PlatformState }) {
             ))}
             {offers.length > 0 && (
               <section aria-labelledby="offers-title">
-                <h2 id="offers-title" className="mb-3 font-display text-2xl font-medium tracking-[-0.03em]">
+                <h2 id="offers-title" className="mb-3 scroll-mt-24 font-display text-2xl font-medium tracking-[-0.03em]">
                   {offers.length === 1 ? "This one is yours to accept" : "These are yours to accept"}
                 </h2>
                 <div className="flex flex-col gap-3">
@@ -183,7 +232,7 @@ function Dashboard({ state }: { state: PlatformState }) {
                   {unlock.map(({ opening, missing }) => {
                     const renew = member.credentials.some((c) => missing.some((m) => m.toLowerCase() === c.name.toLowerCase()));
                     return (
-                      <li key={opening.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-surface p-4">
+                      <li key={opening.id} className="flex flex-wrap items-center gap-4 rounded-xl bg-surface p-4">
                         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-fg">
                           <KeyRound aria-hidden className="size-4" />
                         </span>
@@ -232,7 +281,7 @@ function initials(name: string) {
 function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void }) {
   const plan = getMembership(member.plan);
   return (
-    <div className="overflow-hidden rounded-[1.5rem] border border-line bg-paper">
+    <div className="overflow-hidden rounded-[1rem] border border-line bg-paper">
       <div className="on-ink relative bg-ink px-6 pt-6 pb-14 text-paper">
         <p className="text-[14px] text-white/75">{plan.name} member</p>
         <p className="mt-0.5 font-display text-xl font-medium tracking-[-0.03em]">{member.name}</p>
@@ -250,7 +299,7 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
         <h3 className="mt-5 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">Your three skills</h3>
         <ol className="mt-2.5 flex flex-col gap-2">
           {member.skills.map((sk, i) => (
-            <li key={i} className="flex items-center gap-3 rounded-2xl bg-surface px-3 py-2.5">
+            <li key={i} className="flex items-center gap-3 rounded-xl bg-surface px-3 py-2.5">
               <span
                 className={cn(
                   "grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-semibold",
@@ -272,7 +321,7 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
               <button
                 type="button"
                 onClick={onEdit}
-                className="flex w-full items-center gap-3 rounded-2xl border border-dashed border-line-strong px-3 py-2.5 text-left text-[15px] font-medium text-ink transition-colors hover:border-ink"
+                className="flex w-full items-center gap-3 rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-left text-[15px] font-medium text-ink transition-colors hover:border-ink"
               >
                 <span className="grid size-7 place-items-center rounded-full bg-surface">+</span>
                 Add a {member.skills.length === 1 ? "second" : "third"} skill to join more lines
@@ -297,7 +346,7 @@ function ProfileCard({ member, onEdit }: { member: Member; onEdit: () => void })
                     <span className="block font-medium text-fg">{c.name}</span>
                     <span className="block text-[13px] text-mute">
                       {[c.issuer, c.year].filter(Boolean).join(", ")}
-                      {expired ? " · Expired" : c.verified ? " · Checked" : " · Waiting for a check"}
+                      {expired ? " · Expired" : c.verified ? " · Checked" : c.proof ? " · Waiting for a check" : " · Upload proof"}
                     </span>
                   </span>
                 </li>
@@ -327,7 +376,7 @@ function HowTheLineWorks() {
     ["Hired for good?", "If an employer keeps you, they buy out your contract and that money is paid to you to start your new job."],
   ];
   return (
-    <div className="rounded-[1.5rem] bg-surface p-6">
+    <div className="rounded-[1rem] bg-surface p-6">
       <h3 className="font-display text-lg font-medium tracking-[-0.02em]">How your line works</h3>
       <ol className="mt-4 flex flex-col gap-4">
         {steps.map(([t, b], i) => (
@@ -401,7 +450,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
   const entry = opening.queue.find((e) => e.memberId === member.id)!;
   const [confirmPass, setConfirmPass] = useState(false);
   return (
-    <article className="overflow-hidden rounded-[1.5rem] border-2 border-accent bg-paper">
+    <article className="overflow-hidden rounded-[1rem] border-2 border-accent bg-paper">
       <div className="flex flex-wrap items-center justify-between gap-2 bg-accent-soft px-5 py-3 sm:px-6">
         <p className="flex items-center gap-2 font-medium text-fg">
           <Clock aria-hidden className="size-4 text-accent-deep" />
@@ -411,7 +460,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
       </div>
       <div className="p-5 sm:p-6">
         <div className="flex items-start gap-4">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink text-paper">
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-paper">
             <CategoryIcon category={opening.field} className="size-5" />
           </span>
           <div className="min-w-0">
@@ -458,7 +507,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
             Yes, I will take it
           </Button>
           {confirmPass ? (
-            <div className="flex flex-col gap-2 rounded-2xl bg-surface p-3 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-2 rounded-xl bg-surface p-3 sm:flex-row sm:items-center">
               <p className="text-[15px] text-fg">Pass this to the next person in line?</p>
               <div className="flex gap-2">
                 <Button size="sm" variant="primary" onClick={() => platform.respondToOffer(opening.id, member.id, false)}>
@@ -485,7 +534,7 @@ function OfferCard({ opening, member, state }: { opening: Opening; member: Membe
 
 function Fact({ icon: Icon, label, value }: { icon: typeof Clock; label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-surface px-3.5 py-3">
+    <div className="rounded-xl bg-surface px-3.5 py-3">
       <dt className="flex items-center gap-1.5 text-[13px] text-mute">
         <Icon aria-hidden className="size-3.5" />
         {label}
@@ -500,7 +549,7 @@ function LineRow({ opening, place, member, state }: { opening: Opening; place: n
   const ahead = place - 1;
   return (
     <li className="flex flex-wrap items-center gap-4 py-4 first:pt-0 last:pb-0">
-      <div className="flex w-16 shrink-0 flex-col items-center rounded-2xl bg-surface py-2">
+      <div className="flex w-16 shrink-0 flex-col items-center rounded-xl bg-surface py-2">
         <span className="font-display text-2xl leading-none font-medium tabular-nums">{ordinal(place)}</span>
         <span className="mt-1 text-[12px] text-mute">in line</span>
       </div>
@@ -629,7 +678,7 @@ function Membership({ member }: { member: Member }) {
   const plan = getMembership(member.plan);
   return (
     <div className="flex flex-col gap-4">
-      <div className="on-ink flex flex-col gap-1 rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7">
+      <div className="on-ink flex flex-col gap-1 rounded-[1rem] bg-ink p-6 text-paper sm:p-7">
         <p className="text-white/75">Current plan</p>
         <p className="font-display text-3xl font-medium tracking-[-0.04em]">
           {plan.name} · {plan.price === 0 ? "Free" : `$${plan.price}/month`}
@@ -678,7 +727,7 @@ function BuyoutCard({ buyout, state }: { buyout: Buyout; state: PlatformState })
   const amount = `$${buyout.amount.toLocaleString("en-CA")}`;
   if (buyout.status !== "offered") {
     return (
-      <div className="on-ink flex items-start gap-4 rounded-[1.5rem] bg-ink p-6 text-paper">
+      <div className="on-ink flex items-start gap-4 rounded-[1rem] bg-ink p-6 text-paper">
         <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/15">
           <PartyPopper aria-hidden className="size-5" />
         </span>
@@ -696,7 +745,7 @@ function BuyoutCard({ buyout, state }: { buyout: Buyout; state: PlatformState })
     );
   }
   return (
-    <article className="overflow-hidden rounded-[1.5rem] border-2 border-ink bg-paper">
+    <article id="buyout-offer" className="scroll-mt-24 overflow-hidden rounded-[1rem] border-2 border-ink bg-paper">
       <div className="on-ink flex flex-wrap items-center justify-between gap-2 bg-ink px-5 py-3 text-paper sm:px-6">
         <p className="flex items-center gap-2 font-medium">
           <PartyPopper aria-hidden className="size-4" />
@@ -709,8 +758,8 @@ function BuyoutCard({ buyout, state }: { buyout: Buyout; state: PlatformState })
           {employer} wants to hire you permanently
         </h3>
         <p className="mt-1 text-ink-soft">As {buyout.role}</p>
-        {buyout.message && <p className="mt-4 rounded-2xl bg-surface px-4 py-3 text-fg">&ldquo;{buyout.message}&rdquo;</p>}
-        <div className="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-line p-4">
+        {buyout.message && <p className="mt-4 rounded-xl bg-surface px-4 py-3 text-fg">&ldquo;{buyout.message}&rdquo;</p>}
+        <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-line p-4">
           <span className="font-display text-3xl font-medium tracking-[-0.04em] text-ink tabular-nums">{amount}</span>
           <span className="max-w-sm text-[15px] text-ink-soft">
             They buy out your contract with Job Rotator, and every dollar is paid to you as startup money for your

@@ -37,7 +37,7 @@ const COLUMNS = [
 export function Footer() {
   return (
     <footer className="px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="relative isolate mx-auto w-full max-w-[1400px] overflow-hidden rounded-[1.75rem] bg-surface sm:rounded-[2.25rem]">
+      <div className="relative isolate mx-auto w-full max-w-[1400px] overflow-hidden rounded-[1.125rem] bg-surface sm:rounded-[1rem]">
         <div
           aria-hidden
           className="dot-field inset-0 -z-10 [mask-image:radial-gradient(ellipse_55%_60%_at_100%_0%,#000_5%,transparent_70%)]"

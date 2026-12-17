@@ -11,7 +11,7 @@ export function SponsoredCard({ partner = SPONSORED_PARTNER }: { partner?: Partn
   return (
     <aside
       aria-label={`Sponsored by ${partner.name}`}
-      className="relative overflow-hidden rounded-[1.4rem] border border-line p-5"
+      className="relative overflow-hidden rounded-[1rem] border border-line p-5"
       style={{ background: `color-mix(in srgb, ${partner.color} 7%, white)` }}
     >
       <div className="flex items-center justify-between gap-3">

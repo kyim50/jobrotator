@@ -71,7 +71,7 @@ export function PlatformShell({
 export function SignInCard({ role }: { role: Role }) {
   const copy = ROLE_COPY[role];
   return (
-    <div className="mx-auto mt-10 max-w-lg animate-rise rounded-[1.75rem] border border-line bg-paper p-7 text-center sm:p-10">
+    <div className="mx-auto mt-10 max-w-lg animate-rise rounded-[1.125rem] border border-line bg-paper p-7 text-center sm:p-10">
       <span className="mx-auto grid size-14 place-items-center rounded-full bg-ink text-paper">
         <LogIn aria-hidden className="size-6" />
       </span>
@@ -109,7 +109,7 @@ export function DashboardSkeleton({ role }: { role: Role }) {
       <Skeleton className="mt-3 h-12 w-2/3 max-w-md" />
       <div className="mt-6 flex gap-2">
         {[0, 1, 2, 3].map((i) => (
-          <Skeleton key={i} className="h-10 w-28 rounded-full" />
+          <Skeleton key={i} className="h-10 w-28 rounded-xl" />
         ))}
       </div>
       {role === "member" && <Skeleton className="mt-6 h-20 w-full" />}
@@ -140,7 +140,7 @@ export function DashboardSkeleton({ role }: { role: Role }) {
 
 function DemoNotice() {
   return (
-    <div className="flex flex-col gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-[14px] text-fg sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2 rounded-xl bg-accent-soft px-4 py-3 text-[14px] text-fg sm:flex-row sm:items-center sm:justify-between">
       <p className="flex items-start gap-2">
         <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-deep" />
         <span>
