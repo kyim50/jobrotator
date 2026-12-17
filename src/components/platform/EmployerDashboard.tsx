@@ -78,7 +78,7 @@ function Dashboard({ state }: { state: PlatformState }) {
   }
 
   return (
-    <div className="mt-8">
+    <div className="mt-5">
       <DashboardHero
         initials={initialsOf(employer.name)}
         eyebrow="Hiring dashboard"

@@ -17,9 +17,9 @@
   --color-line-strong: #cdd1d9;
   /* Royal blue (ink) and white are the brand colours. One warm gold accent, taken from the hero photo. Fill with ink text on top;
      use accent-deep when the accent itself is text on white. */
-  --color-accent: #e9b43c;
-  --color-accent-soft: #f7ead0;
-  --color-accent-deep: #8a5a00;
+  --color-accent: #d9a832;
+  --color-accent-soft: #f7eed8;
+  --color-accent-deep: #7a5200;
   --color-danger: #b42318;
   --color-success: #1f7a4d;
 
@@ -442,4 +442,15 @@ a:hover > .lucide-chevron-right {
   .rotate-col {
     animation: none;
   }
+}
+
+/* Number fields use our own up and down buttons (see Input in fields.tsx). */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }

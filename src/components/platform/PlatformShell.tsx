@@ -95,7 +95,7 @@ export function SignInCard({ role }: { role: Role }) {
 export function PlatformSkeleton({ role }: { role: Role }) {
   return (
     <Container className="pt-6 pb-12 sm:pt-10">
-      <Skeleton className="h-14 w-full" />
+      <Skeleton className="h-5 w-80 max-w-full rounded-md" />
       <DashboardSkeleton role={role} />
     </Container>
   );
@@ -140,24 +140,22 @@ export function DashboardSkeleton({ role }: { role: Role }) {
 
 function DemoNotice() {
   return (
-    <div className="flex flex-col gap-2 rounded-xl bg-accent-soft px-4 py-3 text-[14px] text-fg sm:flex-row sm:items-center sm:justify-between">
-      <p className="flex items-start gap-2">
-        <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-deep" />
-        <span>
-          <strong className="font-semibold">Demo.</strong> Sample people and companies. Everything you do is
-          saved in this browser only.
-        </span>
-      </p>
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
+      <span className="inline-flex items-center gap-1.5 rounded-md bg-accent-soft px-2 py-0.5 font-medium text-accent-deep">
+        <FlaskConical aria-hidden className="size-3.5" />
+        Demo
+      </span>
+      Sample people and companies, saved in this browser only.
       <button
         type="button"
         onClick={() => {
           if (window.confirm("Reset the demo? Your changes in this browser will be cleared.")) platform.resetDemo();
         }}
-        className="inline-flex items-center gap-1.5 self-start rounded-full px-2 py-1 font-medium text-accent-deep underline-offset-4 hover:underline sm:self-auto"
+        className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline"
       >
         <RotateCcw aria-hidden className="size-3.5" />
-        Reset demo
+        Reset
       </button>
-    </div>
+    </p>
   );
 }

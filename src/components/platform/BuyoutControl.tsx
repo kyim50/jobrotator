@@ -78,7 +78,7 @@ export function BuyoutControl({
         Buy out their contract with Job Rotator. Every dollar is paid to them as startup money for the new job.
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-[10rem_1fr]">
-        <Input label="Buyout (CAD)" type="number" min={0} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} error={errors.amount} />
+        <Input label="Buyout (CAD)" type="number" min={0} step={50} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} error={errors.amount} />
         <Textarea label="A note to them" optional rows={2} value={message} onChange={(e) => setMessage(e.target.value)} className="min-h-12" />
       </div>
       <div className="mt-3 flex gap-2">

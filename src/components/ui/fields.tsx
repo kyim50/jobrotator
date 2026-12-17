@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, CircleAlert, FileUp, FileCheck2 } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, CircleAlert, FileUp, FileCheck2 } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -92,15 +92,62 @@ export function Input({
   ...props
 }: Shared & InputHTMLAttributes<HTMLInputElement>) {
   const id = useId();
+  const ref = useRef<HTMLInputElement>(null);
+  const isNumber = props.type === "number";
+
+  /** Step the number up or down and tell React, as if the person typed it. */
+  function step(dir: 1 | -1) {
+    const el = ref.current;
+    if (!el || el.disabled) return;
+    if (el.value === "") el.value = el.min || "0";
+    else if (dir === 1) el.stepUp();
+    else el.stepDown();
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.focus();
+  }
+
+  const input = (
+    <input
+      ref={ref}
+      id={id}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy(id, error, hint)}
+      className={cn(controlClass(tone, error), "h-12 px-4", isNumber && "pr-11", className)}
+      {...props}
+    />
+  );
+
   return (
     <Field id={id} label={label} error={error} hint={hint} optional={optional} tone={tone} className={fieldClassName}>
-      <input
-        id={id}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(id, error, hint)}
-        className={cn(controlClass(tone, error), "h-12 px-4", className)}
-        {...props}
-      />
+      {isNumber ? (
+        <div className="relative">
+          {input}
+          {/* Custom up and down buttons; the browser's own spinners are hidden in globals.css. */}
+          <div className="absolute inset-y-1.5 right-1.5 flex w-8 flex-col overflow-hidden rounded-lg border border-line bg-surface">
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label={`Increase ${label}`}
+              onClick={() => step(1)}
+              className="grid flex-1 place-items-center text-ink-soft transition-colors hover:bg-tint hover:text-ink"
+            >
+              <ChevronUp aria-hidden className="size-3.5" />
+            </button>
+            <span aria-hidden className="h-px bg-line" />
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label={`Decrease ${label}`}
+              onClick={() => step(-1)}
+              className="grid flex-1 place-items-center text-ink-soft transition-colors hover:bg-tint hover:text-ink"
+            >
+              <ChevronDown aria-hidden className="size-3.5" />
+            </button>
+          </div>
+        </div>
+      ) : (
+        input
+      )}
     </Field>
   );
 }
@@ -123,7 +170,7 @@ export function Textarea({
         rows={4}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={cn(controlClass(tone, error), "min-h-28 resize-y px-4 py-3 leading-relaxed", className)}
+        className={cn(controlClass(tone, error), "min-h-28 resize-none px-4 py-3 leading-relaxed", className)}
         {...props}
       />
     </Field>

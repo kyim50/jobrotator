@@ -51,7 +51,7 @@ export function Header() {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "group relative block rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-200",
-                      active ? "text-ink" : "text-fg/75 hover:bg-surface hover:text-fg",
+                      active ? "text-ink" : "text-fg/75 hover:text-fg",
                     )}
                   >
                     {link.label}
@@ -60,7 +60,7 @@ export function Header() {
                       aria-hidden
                       className={cn(
                         "absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-center rounded-full bg-ink transition-transform duration-300",
-                        active ? "scale-x-100" : "scale-x-0",
+                        active ? "scale-x-100" : "scale-x-0 bg-fg/40 group-hover:scale-x-100",
                       )}
                     />
                   </Link>

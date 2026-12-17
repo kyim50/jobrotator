@@ -129,7 +129,7 @@ function Dashboard({ state }: { state: PlatformState }) {
   }
 
   return (
-    <div className="mt-8">
+    <div className="mt-5">
       {params.get("welcome") && (
         <div className="mb-6 flex animate-rise items-start gap-3 rounded-[0.875rem] bg-ink p-5 text-paper">
           <PartyPopper aria-hidden className="mt-0.5 size-5 shrink-0 text-paper" />
