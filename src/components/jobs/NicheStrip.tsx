@@ -23,7 +23,7 @@ export function NicheStrip({
   className?: string;
 }) {
   return (
-    <div role="group" aria-label="Filter by field" className={cn("flex gap-1.5", className)}>
+    <div role="group" aria-label="Filter by field" className={cn("relative flex gap-1.5", className)}>
       <Chip label="All" count={jobs.length} pressed={!active} onClick={() => onPick(null)}>
         <LayoutGrid aria-hidden className="size-4" />
       </Chip>
@@ -55,7 +55,7 @@ function Chip({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border pr-4 pl-3 text-[14px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200",
+        "relative inline-flex h-10 shrink-0 items-center gap-2 rounded-full border pr-4 pl-3 text-[14px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200",
         pressed ? "border-ink bg-ink text-paper" : "border-line bg-paper text-fg hover:border-ink hover:text-ink",
       )}
     >
