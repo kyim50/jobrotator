@@ -2,7 +2,10 @@ import { BadgeCheck, Handshake, Megaphone, Sparkles, Users, type LucideIcon } fr
 import type { Metadata } from "next";
 import Image from "next/image";
 import handshake from "@/assets/welcome-handshake.jpg";
+import { PartnerLogo } from "@/components/partners/PartnerLogo";
+import { SponsoredCard } from "@/components/partners/SponsoredCard";
 import { SponsorForm } from "@/components/sponsors/SponsorForm";
+import { PARTNERS } from "@/data/partners";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { Container, Eyebrow } from "@/components/ui/SectionHeading";
 
@@ -73,24 +76,36 @@ export default function SponsorsPage() {
               ))}
             </ul>
 
-            <figure className="mt-10">
-              <figcaption className="text-[14px] font-medium text-mute">How a sponsored placement could look</figcaption>
-              <div aria-hidden className="mt-3 flex items-center gap-4 rounded-[1.25rem] border border-dashed border-line-strong bg-surface p-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-paper font-display text-lg font-medium text-ink shadow-soft">
-                  YB
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="font-medium text-fg">Your brand</span>
-                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[12px] font-medium text-accent-deep">Sponsored</span>
-                  </span>
-                  <span className="block text-[15px] text-ink-soft">Proud to support people getting back to work.</span>
-                </span>
-                <span className="hidden rounded-full border border-line-strong bg-paper px-3.5 py-1.5 text-[14px] font-medium text-ink sm:inline">
-                  Learn more
-                </span>
+            <section aria-labelledby="looks-title" className="mt-12">
+              <h2 id="looks-title" className="font-display text-2xl font-medium tracking-[-0.03em]">
+                How partners appear
+              </h2>
+              <p className="mt-1.5 text-[15px] text-mute">Shown with sample partners. Every placement is clearly labelled.</p>
+              <div className="mt-5 flex flex-col gap-4">
+                <div>
+                  <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On the job board</p>
+                  <SponsoredCard />
+                </div>
+                <div>
+                  <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On the home page</p>
+                  <div className="flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[1.4rem] border border-line bg-paper p-5">
+                    {PARTNERS.map((p) => (
+                      <PartnerLogo key={p.id} partner={p} size="sm" mono />
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-mute uppercase">On a programme</p>
+                  <div className="rounded-[1.4rem] border border-line bg-surface p-5">
+                    <p className="font-display text-lg font-medium tracking-[-0.02em]">Students and new graduates</p>
+                    <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-[13px] text-mute">
+                      Programme supported by
+                      <PartnerLogo partner={PARTNERS[4]} size="sm" />
+                    </p>
+                  </div>
+                </div>
               </div>
-            </figure>
+            </section>
           </div>
 
           <div className="lg:sticky lg:top-28 lg:self-start">

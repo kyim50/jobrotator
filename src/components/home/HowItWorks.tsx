@@ -80,7 +80,7 @@ const TABS: Tab[] = [
       {
         icon: Handshake,
         title: "Plug in, plug out",
-        body: "Your cover starts on time and leaves when your person returns. Nobody loses their job for taking a break.",
+        body: "Cover starts on time and leaves when your person returns. Want to keep someone? Buy out their contract and the buyout is paid to them as startup money.",
       },
     ],
   },

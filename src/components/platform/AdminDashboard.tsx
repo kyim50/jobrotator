@@ -15,7 +15,7 @@ import { OpeningForm } from "./OpeningForm";
 import { PlatformShell } from "./PlatformShell";
 import { Chip, EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
 
-type Tab = "overview" | "openings" | "members" | "employers" | "post";
+type Tab = "overview" | "openings" | "members" | "employers" | "buyouts" | "post";
 
 export function AdminDashboard() {
   return <PlatformShell role="admin">{(state) => <Dashboard state={state} />}</PlatformShell>;
@@ -63,6 +63,7 @@ function Dashboard({ state }: { state: PlatformState }) {
             { id: "openings", label: "Openings", count: state.openings.length },
             { id: "members", label: "Members", count: state.members.length },
             { id: "employers", label: "Employers", count: state.employers.length },
+            { id: "buyouts", label: "Buyouts", count: state.buyouts.filter((b) => b.status === "accepted").length || undefined },
             { id: "post", label: "Add an opening" },
           ]}
         />
@@ -77,7 +78,7 @@ function Dashboard({ state }: { state: PlatformState }) {
               <StatTile icon={Building2} label="Employers" value={state.employers.length} />
               <StatTile icon={RefreshCw} label="Openings rotating" value={open.length} />
               <StatTile icon={BellRing} label="Offers out" value={offers} hint="Waiting on an answer" />
-              <StatTile icon={CircleCheck} label="Filled" value={state.openings.filter((o) => o.status === "filled").length} />
+              <StatTile icon={CircleCheck} label="Filled" value={state.openings.filter((o) => o.status === "filled").length} hint={`${state.buyouts.filter((b) => b.status === "accepted" || b.status === "paid").length} hired permanently`} />
             </div>
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem]">
               <div className="flex min-w-0 flex-col gap-4">
@@ -151,6 +152,7 @@ function Dashboard({ state }: { state: PlatformState }) {
 
         {tab === "openings" && <OpeningsList state={state} members={members} employerNames={employerNames} />}
         {tab === "members" && <MembersTable members={state.members} />}
+        {tab === "buyouts" && <BuyoutsTable state={state} />}
         {tab === "employers" && (
           <Panel className="overflow-x-auto p-0 sm:p-0">
             <table className="w-full min-w-[40rem] text-left text-[15px]">
@@ -316,6 +318,9 @@ function MembersTable({ members }: { members: Member[] }) {
                     {m.location}
                     {m.anyLocation && ", will travel"}
                   </span>
+                  {m.referredBy && (
+                    <span className="mt-1 block text-[13px] font-normal text-ink-soft">Referred by {m.referredBy}</span>
+                  )}
                 </th>
                 <td className="px-5 py-3.5 text-ink-soft">
                   <ol className="flex flex-col gap-0.5">
@@ -361,8 +366,8 @@ function MembersTable({ members }: { members: Member[] }) {
                 </td>
                 <td className="px-5 py-3.5 text-ink-soft">{getMembership(m.plan).name}</td>
                 <td className="px-5 py-3.5">
-                  <Chip tone={m.status === "available" ? "success" : m.status === "placed" ? "ink" : "outline"}>
-                    {m.status === "available" ? "Available" : m.status === "placed" ? "Placed" : "Paused"}
+                  <Chip tone={m.status === "available" || m.status === "hired" ? "success" : m.status === "placed" ? "ink" : "outline"}>
+                    {{ available: "Available", placed: "Placed", paused: "Paused", hired: "Hired permanently" }[m.status]}
                   </Chip>
                 </td>
                 <td className="px-5 py-3.5 text-ink-soft tabular-nums">{m.placements.length}</td>
@@ -374,6 +379,69 @@ function MembersTable({ members }: { members: Member[] }) {
           </tbody>
         </table>
       </Panel>
+    </div>
+  );
+}
+
+function BuyoutsTable({ state }: { state: PlatformState }) {
+  const names = new Map(state.members.map((m) => [m.id, m.name]));
+  const employers = new Map(state.employers.map((e) => [e.id, e.name]));
+  const paid = state.buyouts.filter((b) => b.status === "paid").reduce((n, b) => n + b.amount, 0);
+  const owed = state.buyouts.filter((b) => b.status === "accepted").reduce((n, b) => n + b.amount, 0);
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <StatTile tone="ink" icon={DollarSign} label="Startup money paid to members" value={`$${paid.toLocaleString("en-CA")}`} />
+        <StatTile icon={DollarSign} label="Waiting to be paid out" value={`$${owed.toLocaleString("en-CA")}`} hint="Accepted buyouts" />
+      </div>
+      <p className="text-[15px] text-ink-soft">
+        When an employer buys out a member&apos;s contract to hire them permanently, the buyout is paid to the member as
+        startup money for their new job.
+      </p>
+      {state.buyouts.length === 0 ? (
+        <EmptyPanel icon={DollarSign} title="No buyouts yet" />
+      ) : (
+        <Panel className="overflow-x-auto p-0 sm:p-0">
+          <table className="w-full min-w-[52rem] text-left text-[15px]">
+            <thead className="border-b border-line text-[13px] text-mute">
+              <tr>
+                {["Member", "Employer and role", "Buyout", "Status", ""].map((h, i) => (
+                  <th key={i} scope="col" className="px-5 py-3 font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {state.buyouts.map((b) => (
+                <tr key={b.id}>
+                  <th scope="row" className="px-5 py-3.5 font-medium text-fg">
+                    {names.get(b.memberId) ?? "Member"}
+                  </th>
+                  <td className="px-5 py-3.5 text-ink-soft">
+                    {employers.get(b.employerId)}
+                    <span className="block text-[13px] text-mute">{b.role}</span>
+                  </td>
+                  <td className="px-5 py-3.5 font-medium text-fg tabular-nums">${b.amount.toLocaleString("en-CA")}</td>
+                  <td className="px-5 py-3.5">
+                    <Chip tone={b.status === "offered" ? "accent" : b.status === "declined" ? "outline" : "success"}>
+                      {{ offered: "Offered", accepted: "Accepted, pay out", declined: "Declined", paid: "Paid to member" }[b.status]}
+                    </Chip>
+                    {b.paidAt && <span className="mt-1 block text-[13px] text-mute">Paid {shortDate(b.paidAt, true)}</span>}
+                  </td>
+                  <td className="px-5 py-3.5 text-right">
+                    {b.status === "accepted" && (
+                      <Button size="sm" onClick={() => platform.markBuyoutPaid(b.id)}>
+                        Mark paid to member
+                      </Button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+      )}
     </div>
   );
 }

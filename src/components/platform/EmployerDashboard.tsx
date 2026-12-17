@@ -11,7 +11,7 @@ import { ActivityFeed } from "./ActivityFeed";
 import { OpeningCard } from "./OpeningCard";
 import { OpeningForm } from "./OpeningForm";
 import { PlatformShell } from "./PlatformShell";
-import { EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
+import { Chip, EmptyPanel, Panel, PanelTitle, StatTile, Tabs } from "./ui";
 
 type Tab = "openings" | "post";
 
@@ -32,6 +32,7 @@ function Dashboard({ state }: { state: PlatformState }) {
   if (!employer) return null;
 
   const mine = state.openings.filter((o) => o.employerId === employer.id);
+  const myBuyouts = state.buyouts.filter((b) => b.employerId === employer.id);
   const live = mine.filter((o) => o.status === "open" || o.status === "paused");
   const past = mine.filter((o) => o.status === "filled" || o.status === "closed");
   const totals = live.reduce(
@@ -164,6 +165,30 @@ function Dashboard({ state }: { state: PlatformState }) {
               Need cover today
             </Button>
           </div>
+          <Panel className="p-5 sm:p-6">
+            <h2 className="font-display text-lg font-medium tracking-[-0.02em]">Hiring permanently</h2>
+            <p className="mt-1 text-[14px] text-ink-soft">
+              Want to keep someone who covered for you? Buy out their contract from their row in the line. The buyout
+              is paid to them as startup money.
+            </p>
+            {myBuyouts.length > 0 && (
+              <ul className="mt-4 flex flex-col gap-2">
+                {myBuyouts.map((b) => (
+                  <li key={b.id} className="flex items-center justify-between gap-3 rounded-xl bg-surface px-3 py-2.5 text-[14px]">
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium text-fg">{members.get(b.memberId)?.name ?? "Member"}</span>
+                      <span className="block text-mute">
+                        {b.role} · ${b.amount.toLocaleString("en-CA")}
+                      </span>
+                    </span>
+                    <Chip tone={b.status === "offered" ? "accent" : b.status === "declined" ? "outline" : "success"}>
+                      {b.status === "offered" ? "Waiting" : b.status === "declined" ? "Declined" : b.status === "paid" ? "Paid" : "Hired"}
+                    </Chip>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
           <Panel className="p-5 sm:p-6">
             <h2 className="mb-5 font-display text-lg font-medium tracking-[-0.02em]">Recent activity</h2>
             <ActivityFeed state={state} openings={mine} view="employer" limit={7} />

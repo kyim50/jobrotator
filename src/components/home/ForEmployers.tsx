@@ -2,7 +2,7 @@ import { ArrowUpRight, BadgeCheck, FileSearch, RefreshCw, Search, type LucideIco
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import handshake from "@/assets/handshake.jpg";
-import hospitality from "@/assets/hospitality.jpg";
+import shiftCrew from "@/assets/shift-crew.jpg";
 import planning from "@/assets/planning.jpg";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { AdvertiseButton } from "@/components/payments/AdvertiseButton";
@@ -47,7 +47,7 @@ const SERVICES: Service[] = [
     title: "Workforce rotation and temporary staffing",
     body: "Flexible crews for seasonal peaks, projects and cover, rotated as your needs change.",
     href: "/hire",
-    photo: { src: hospitality, position: "object-[66%_78%]" },
+    photo: { src: shiftCrew, position: "object-[50%_12%]" },
   },
 ];
 

@@ -1,14 +1,10 @@
-import { ViewTransition, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 /**
- * Wraps a page so navigating to it fades the old page out quickly and lets
- * the new one rise in. Lives in each page, not the layout, because layouts
- * persist across navigations and never enter or exit.
+ * A quick fade as each page arrives. Deliberately a plain CSS animation, not
+ * a view transition: the new page shows the moment it is ready, with nothing
+ * frozen or delayed while the old page animates out.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
-  return (
-    <ViewTransition enter="page-enter" exit="page-exit" default="none">
-      <div>{children}</div>
-    </ViewTransition>
-  );
+  return <div className="page-in">{children}</div>;
 }

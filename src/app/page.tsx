@@ -8,6 +8,7 @@ import { FeaturedRoles } from "@/components/home/FeaturedRoles";
 import { ForEmployers } from "@/components/home/ForEmployers";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { PartnerStrip } from "@/components/partners/PartnerStrip";
 import { PageTransition } from "@/components/ui/PageTransition";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function HomePage() {
     <PageTransition>
       <>
         <Hero />
+        <PartnerStrip />
         <HowItWorks />
         <FeaturedRoles />
         <EveryoneWelcome />

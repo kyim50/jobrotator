@@ -4,7 +4,7 @@ import { BadgeCheck, Check, Plus, Siren } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/fields";
-import { CATEGORIES, LOCATIONS, type Category, type Location } from "@/data/jobs";
+import { CATEGORIES, LOCATIONS, PAY_PERIODS, PAY_PERIOD_LABELS, type Category, type Location, type PayPeriod } from "@/data/jobs";
 import { issues, openingSchema } from "@/lib/platform/schemas";
 import type { NewOpening } from "@/lib/platform/store";
 import { COMMON_CERTIFICATES, COVER_REASONS, WORK_KINDS, WORK_KIND_LABELS, type CoverReason, type Employer, type WorkKind } from "@/lib/platform/types";
@@ -23,7 +23,7 @@ type Draft = {
   end: string;
   paid: "paid" | "volunteer";
   amount: string;
-  period: "hour" | "year";
+  period: PayPeriod;
   summary: string;
   requirements: string;
   requiredCredentials: string[];
@@ -235,7 +235,7 @@ export function OpeningForm({
         <div className="grid gap-4 sm:grid-cols-2">
           <div data-field="pay.amount">
             <Input
-              label={d.period === "hour" ? "Pay per hour (CAD)" : "Pay per year (CAD)"}
+              label={d.period === "placement" ? "Total for the placement (CAD)" : `Pay ${PAY_PERIOD_LABELS[d.period].unit.replace(/^an? /, "per ")} (CAD)`}
               type="number"
               min={0}
               inputMode="decimal"
@@ -248,10 +248,7 @@ export function OpeningForm({
             label="Paid by"
             value={d.period}
             onChange={(e) => set("period", e.target.value as Draft["period"])}
-            options={[
-              { value: "hour", label: "The hour" },
-              { value: "year", label: "The year" },
-            ]}
+            options={PAY_PERIODS.map((p) => ({ value: p, label: PAY_PERIOD_LABELS[p].option }))}
           />
         </div>
       )}

@@ -30,7 +30,24 @@ export type Category = (typeof CATEGORIES)[number];
 export type Location = (typeof LOCATIONS)[number];
 export type JobType = (typeof JOB_TYPES)[number];
 
-export type Salary = { min: number; max: number; period: "year" | "hour" };
+/** How pay is quoted. "placement" is a flat fee for the whole placement. */
+export const PAY_PERIODS = ["hour", "shift", "day", "week", "month", "year", "placement"] as const;
+export type PayPeriod = (typeof PAY_PERIODS)[number];
+
+export const PAY_PERIOD_LABELS: Record<PayPeriod, { option: string; unit: string; short: string }> = {
+  hour: { option: "The hour", unit: "an hour", short: "/hr" },
+  shift: { option: "The shift", unit: "a shift", short: "/shift" },
+  day: { option: "The day", unit: "a day", short: "/day" },
+  week: { option: "The week", unit: "a week", short: "/wk" },
+  month: { option: "The month", unit: "a month", short: "/mo" },
+  year: { option: "The year", unit: "a year", short: "/yr" },
+  placement: { option: "The whole placement (flat fee)", unit: "for the placement", short: " flat" },
+};
+
+/** Rough number of each period in a working year, to compare pay fairly. */
+const PER_YEAR: Record<PayPeriod, number> = { hour: 2080, shift: 260, day: 260, week: 52, month: 12, year: 1, placement: 1 };
+
+export type Salary = { min: number; max: number; period: PayPeriod };
 
 export type Job = {
   id: string;
@@ -451,7 +468,7 @@ export const jobs: Job[] = [
 export function annualSalary(job: Job) {
   if (!job.salary) return 0;
   const mid = (job.salary.min + job.salary.max) / 2;
-  return job.salary.period === "hour" ? mid * 2080 : mid;
+  return mid * PER_YEAR[job.salary.period];
 }
 
 export const FEATURED_JOB_IDS = [

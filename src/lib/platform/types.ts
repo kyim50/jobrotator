@@ -6,7 +6,7 @@
  * through `PlatformApi` (store.ts), so swapping the demo store for real API
  * calls does not touch any screen.
  */
-import type { Category, Location } from "@/data/jobs";
+import type { Category, Location, PayPeriod } from "@/data/jobs";
 
 export type Role = "member" | "employer" | "admin";
 
@@ -93,9 +93,11 @@ export type Placement = {
   start: string;
   end: string | null;
   reference: boolean;
+  /** The employer bought out the contract and hired them permanently. */
+  hired?: boolean;
 };
 
-export type MemberStatus = "available" | "placed" | "paused";
+export type MemberStatus = "available" | "placed" | "paused" | "hired";
 
 export type Member = {
   id: string;
@@ -114,6 +116,8 @@ export type Member = {
   hours: "full" | "part" | "either";
   availableFrom: string;
   groups: Group[];
+  /** Optional: a social worker, school placement office, friend or organisation. */
+  referredBy: string;
   plan: MembershipId;
   status: MemberStatus;
   joined: string;
@@ -170,7 +174,7 @@ export type Opening = {
   hours: "full" | "part";
   start: string;
   end: string | null;
-  pay: { amount: number; period: "hour" | "year" } | null;
+  pay: { amount: number; period: PayPeriod } | null;
   summary: string;
   requirements: string[];
   /** Certificates or licences someone must hold to join the line. */
@@ -181,6 +185,28 @@ export type Opening = {
   /** "posted" openings were added through the site and also show on the job board. */
   origin: "seed" | "posted";
   queue: QueueEntry[];
+};
+
+/**
+ * Members are contracted to Job Rotator while they rotate. An employer who
+ * wants to keep someone buys out that contract, and the buyout is paid to
+ * the member as startup money for the new job.
+ */
+export type BuyoutStatus = "offered" | "accepted" | "declined" | "paid";
+
+export type Buyout = {
+  id: string;
+  memberId: string;
+  employerId: string;
+  /** The opening they worked, if any. */
+  openingId: string | null;
+  role: string;
+  amount: number;
+  message: string;
+  status: BuyoutStatus;
+  createdAt: string;
+  respondedAt: string | null;
+  paidAt: string | null;
 };
 
 export type MembershipId = "student" | "standard" | "senior" | "volunteer";
@@ -207,5 +233,6 @@ export type PlatformState = {
   members: Member[];
   employers: Employer[];
   openings: Opening[];
+  buyouts: Buyout[];
   session: Session;
 };

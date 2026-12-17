@@ -45,6 +45,7 @@ export function emptyDraft(): MemberDraft {
     about: "",
     skills: [{ field: "", title: "", years: "" }],
     credentials: [],
+    referredBy: "",
     kinds: ["cover", "temporary"],
     hours: "either",
     // Empty means "from today"; filled in when the form is submitted.
@@ -92,6 +93,14 @@ export function BasicsSection({ value, onChange, errors }: SectionProps) {
         label="I can travel to work in other cities too"
         checked={value.anyLocation}
         onChange={(e) => onChange({ anyLocation: e.target.checked })}
+      />
+      <Input
+        fieldClassName="sm:col-span-2"
+        label="Who referred you?"
+        optional
+        hint="A social worker, school placement office, friend or organisation. It helps us thank them."
+        value={value.referredBy}
+        onChange={(e) => onChange({ referredBy: e.target.value })}
       />
       <Input
         fieldClassName="sm:col-span-2"

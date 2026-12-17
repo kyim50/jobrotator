@@ -3,7 +3,7 @@
  * backend's API input, so the rules live in one place.
  */
 import { z } from "zod";
-import { CATEGORIES, LOCATIONS } from "@/data/jobs";
+import { CATEGORIES, LOCATIONS, PAY_PERIODS } from "@/data/jobs";
 import { COVER_REASONS, CREDENTIAL_KINDS, GROUPS, WORK_KINDS } from "./types";
 
 const text = (max: number) => z.string().trim().max(max);
@@ -23,6 +23,7 @@ export const memberBasicsSchema = z.object({
   anyLocation: z.boolean(),
   headline: text(100),
   about: text(800),
+  referredBy: text(120),
 });
 
 export const memberSkillsSchema = z.object({
@@ -90,7 +91,7 @@ export const openingSchema = z
     hours: z.enum(["full", "part"]),
     start: z.iso.date({ error: "Choose a start date." }),
     end: z.iso.date().nullable(),
-    pay: z.object({ amount: z.number().positive("Pay must be above zero."), period: z.enum(["hour", "year"]) }).nullable(),
+    pay: z.object({ amount: z.number().positive("Pay must be above zero."), period: z.enum(PAY_PERIODS) }).nullable(),
     summary: required("Describe the work in a sentence or two.", 600),
     requirements: z.array(text(140)).max(8),
     requiredCredentials: z.array(text(100)).max(6),
@@ -115,3 +116,8 @@ export function issues(error: z.ZodError) {
   }
   return out;
 }
+
+export const buyoutSchema = z.object({
+  amount: z.number({ error: "Enter an amount." }).min(0, "The amount cannot be negative.").max(1_000_000),
+  message: text(500),
+});

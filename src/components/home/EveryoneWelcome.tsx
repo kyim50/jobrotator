@@ -15,7 +15,9 @@ import graduate from "@/assets/welcome-graduate.jpg";
 import handshake from "@/assets/welcome-handshake.jpg";
 import senior from "@/assets/welcome-senior.jpg";
 import volunteer from "@/assets/welcome-volunteer.jpg";
+import { PartnerLogo } from "@/components/partners/PartnerLogo";
 import { Button } from "@/components/ui/Button";
+import { programmeSponsor, type Partner } from "@/data/partners";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 
 const GROUPS: { icon: LucideIcon; title: string; body: string; photo: StaticImageData; alt: string; position?: string }[] = [
@@ -94,11 +96,30 @@ export function EveryoneWelcome() {
                 </span>
                 <h3 className="mt-3 font-display text-xl font-medium tracking-[-0.03em]">{g.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{g.body}</p>
+                <ProgrammeCredit title={g.title} />
               </div>
             </li>
           ))}
         </ul>
       </Container>
     </section>
+  );
+}
+
+const PROGRAMMES: Record<string, Partner["programme"]> = {
+  "Students and new graduates": "Students and new graduates",
+  "Seniors and retirees": "Seniors and retirees",
+  Volunteers: "Volunteers",
+};
+
+/** "Programme supported by" credit for sponsored programmes (sample partners). */
+function ProgrammeCredit({ title }: { title: string }) {
+  const sponsor = programmeSponsor(PROGRAMMES[title]);
+  if (!sponsor) return null;
+  return (
+    <p className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4 text-[13px] text-mute">
+      Programme supported by
+      <PartnerLogo partner={sponsor} size="sm" />
+    </p>
   );
 }

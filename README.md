@@ -66,6 +66,14 @@ so every flow can be tried before the backend exists.
   staff, plus an enquiry form (`/api/sponsor`, same validation, honeypot and
   email delivery as the other forms).
 
+- **Contract buyouts**: members are contracted to Job Rotator while they
+  rotate. An employer who wants to keep someone offers a buyout from that
+  person's row in the line; the member accepts or stays in the rotation; the
+  admin marks it paid. The buyout goes to the member as startup money.
+- **Sample partners**: invented brands (`src/data/partners.ts`) show how a
+  partner logo strip, a sponsored job board card and programme credits look.
+  Every placement is labelled as a sample.
+
 ### How the rotation works (`src/lib/platform/rotation.ts`)
 
 Pure functions, ready to run on the server unchanged. The line for an opening

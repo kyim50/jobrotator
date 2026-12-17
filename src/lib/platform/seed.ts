@@ -6,7 +6,7 @@
 import { advance, buildQueue, respond } from "./rotation";
 import type { Credential, Employer, Member, Opening, PlatformState, Skill } from "./types";
 
-export const STATE_VERSION = 3;
+export const STATE_VERSION = 4;
 /** Every sample account uses this password in the demo. */
 export const DEMO_PASSWORD = "demo1234";
 export const ADMIN_EMAIL = "admin@jobrotator.demo";
@@ -41,6 +41,7 @@ export function seedState(now = new Date()): PlatformState {
     hours: "either",
     availableFrom: date(-30),
     groups: [],
+    referredBy: "",
     plan: "standard",
     status: "available",
     joined: stamp(-120),
@@ -69,7 +70,7 @@ export function seedState(now = new Date()): PlatformState {
       ],
     }),
     member({ id: "m-priya", credentials: [cred("degree", "BSc Computer Science", "Toronto Metropolitan University", "2026", { verified: false })], name: "Priya Nair", location: "Toronto", skills: [sk("Tech", "Front-end developer", 2), sk("Administrative", "Office coordinator", 1), sk("Customer Service", "Live chat support", 1)], plan: "student", groups: ["student"], joined: stamp(-60) }),
-    member({ id: "m-marcus", credentials: [cred("certificate", "Working at Heights", "IHSA", "2025", { expires: date(700) }), cred("certificate", "WHMIS", "IHSA", "2025")], name: "Marcus Reid", location: "Hamilton", anyLocation: true, skills: [sk("Construction", "Site labourer", 8), sk("Culinary", "Prep cook", 2)], groups: ["fair-chance"], joined: stamp(-90) }),
+    member({ id: "m-marcus", referredBy: "Community social worker", credentials: [cred("certificate", "Working at Heights", "IHSA", "2025", { expires: date(700) }), cred("certificate", "WHMIS", "IHSA", "2025")], name: "Marcus Reid", location: "Hamilton", anyLocation: true, skills: [sk("Construction", "Site labourer", 8), sk("Culinary", "Prep cook", 2)], groups: ["fair-chance"], joined: stamp(-90) }),
     member({ id: "m-helen", credentials: [cred("diploma", "Office Administration", "Algonquin College", "1994"), cred("certificate", "Certified Bookkeeper", "Canadian Bookkeepers Association", "2008")], name: "Helen Szabo", location: "Ottawa", hours: "part", kinds: ["cover", "temporary"], skills: [sk("Administrative", "Executive assistant", 30), sk("Finance", "Bookkeeping", 15)], plan: "senior", groups: ["senior"], joined: stamp(-45) }),
     member({ id: "m-daniel", credentials: [cred("degree", "Bachelor of Commerce", "University of Toronto", "2019")], name: "Daniel Okafor", location: "Mississauga", skills: [sk("Finance", "Accounts payable", 5), sk("Administrative", "Payroll", 3), sk("Customer Service", "Call centre", 2)], joined: stamp(-150), lastPlaced: stamp(-75) }),
     member({ id: "m-sofia", credentials: [cred("certificate", "Smart Serve", "Smart Serve Ontario", "2022")], name: "Sofia Martins", location: "Toronto", skills: [sk("Hospitality", "Guest services", 3), sk("Customer Service", "Front of house", 3), sk("Culinary", "Barista", 2)], joined: stamp(-210), lastPlaced: stamp(-30) }),
@@ -279,5 +280,34 @@ export function seedState(now = new Date()): PlatformState {
     { role: "admin", email: ADMIN_EMAIL, passwordHash: SAMPLE_HASH },
   ];
 
-  return { version: STATE_VERSION, accounts, members: withHistory, employers, openings, session: null };
+  const buyouts: PlatformState["buyouts"] = [
+    {
+      id: "b-alex",
+      memberId: DEMO_MEMBER_ID,
+      employerId: DEMO_EMPLOYER_ID,
+      openingId: null,
+      role: "Banquet Server",
+      amount: 1500,
+      message: "Alex was a great fit on our banquet team. We would love to bring Alex on permanently.",
+      status: "offered",
+      createdAt: stamp(-1),
+      respondedAt: null,
+      paidAt: null,
+    },
+    {
+      id: "b-grace",
+      memberId: "m-grace",
+      employerId: "e-riverbend",
+      openingId: null,
+      role: "Registered Practical Nurse",
+      amount: 2000,
+      message: "Grace has been wonderful with our clients.",
+      status: "paid",
+      createdAt: stamp(-52),
+      respondedAt: stamp(-51),
+      paidAt: stamp(-48),
+    },
+  ];
+
+  return { version: STATE_VERSION, accounts, members: withHistory, employers, openings, buyouts, session: null };
 }

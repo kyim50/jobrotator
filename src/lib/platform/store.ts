@@ -308,6 +308,76 @@ export const platform = {
     );
   },
 
+  /** Employer: offer to buy out a member's contract and hire them permanently. */
+  offerBuyout(input: { memberId: string; employerId: string; openingId: string | null; role: string; amount: number; message: string }) {
+    update((s) => ({
+      ...s,
+      buyouts: [
+        {
+          ...input,
+          id: newId("b"),
+          status: "offered" as const,
+          createdAt: new Date().toISOString(),
+          respondedAt: null,
+          paidAt: null,
+        },
+        ...s.buyouts,
+      ],
+    }));
+  },
+
+  /**
+   * Member: accept or decline a buyout. Accepting means they are hired
+   * permanently: they leave every line and any open offers pass on.
+   */
+  respondToBuyout(id: string, accept: boolean) {
+    update((s) => {
+      const now = new Date();
+      const buyout = s.buyouts.find((b) => b.id === id);
+      if (!buyout || buyout.status !== "offered") return s;
+      const buyouts = s.buyouts.map((b) =>
+        b.id === id ? { ...b, status: accept ? ("accepted" as const) : ("declined" as const), respondedAt: now.toISOString() } : b,
+      );
+      if (!accept) return { ...s, buyouts };
+      const employer = s.employers.find((e) => e.id === buyout.employerId);
+      const members = s.members.map((m) => {
+        if (m.id !== buyout.memberId) return m;
+        const placements = [...m.placements];
+        const last = placements.at(-1);
+        if (last && last.employer === employer?.name) placements[placements.length - 1] = { ...last, hired: true };
+        else
+          placements.push({
+            id: newId("p"),
+            openingId: buyout.openingId ?? "permanent",
+            title: buyout.role,
+            employer: employer?.name ?? "Employer",
+            start: now.toISOString().slice(0, 10),
+            end: null,
+            reference: false,
+            hired: true,
+          });
+        return { ...m, status: "hired" as const, placements };
+      });
+      // Their outstanding offers go to the next person in line.
+      const openings = s.openings.map((o) =>
+        o.queue.some((e) => e.memberId === buyout.memberId && e.state === "offered")
+          ? respond(o, buyout.memberId, false, now)
+          : o,
+      );
+      return rerun({ ...s, buyouts, members, openings }, now);
+    });
+  },
+
+  /** Admin: the buyout has been paid out to the member as startup money. */
+  markBuyoutPaid(id: string) {
+    update((s) => ({
+      ...s,
+      buyouts: s.buyouts.map((b) =>
+        b.id === id && b.status === "accepted" ? { ...b, status: "paid" as const, paidAt: new Date().toISOString() } : b,
+      ),
+    }));
+  },
+
   resetDemo() {
     commit(seedState());
   },

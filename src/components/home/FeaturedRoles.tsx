@@ -3,8 +3,8 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import chef from "@/assets/chef.jpg";
-import hotelLobby from "@/assets/hotel-lobby.jpg";
-import siteWork from "@/assets/site-work.jpg";
+import frontDesk from "@/assets/front-desk.jpg";
+import siteCrew from "@/assets/site-crew.jpg";
 import teamLaptops from "@/assets/team-laptops.jpg";
 import { CategoryIcon } from "@/components/jobs/CategoryIcon";
 import { Button } from "@/components/ui/Button";
@@ -16,8 +16,8 @@ import { formatSalary } from "@/lib/format";
 const PHOTOS: Record<string, { src: StaticImageData; position: string }> = {
   "frontend-developer-northpoint": { src: teamLaptops, position: "object-[55%_40%]" },
   "line-cook-rotational-lumen-pine": { src: chef, position: "object-[42%_40%]" },
-  "site-supervisor-rotational-keystone": { src: siteWork, position: "object-[50%_60%]" },
-  "front-desk-agent-lumen-pine": { src: hotelLobby, position: "object-[42%_60%]" },
+  "site-supervisor-rotational-keystone": { src: siteCrew, position: "object-[55%_40%]" },
+  "front-desk-agent-lumen-pine": { src: frontDesk, position: "object-[25%_40%]" },
 };
 
 const featured = FEATURED_JOB_IDS.map((id) => jobs.find((j) => j.id === id)).filter(

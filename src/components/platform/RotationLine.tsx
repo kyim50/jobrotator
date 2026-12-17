@@ -5,6 +5,7 @@ import { useState } from "react";
 import { cn } from "@/lib/format";
 import { TIER_LABELS, timeLeft } from "@/lib/platform/format";
 import type { Member, Opening } from "@/lib/platform/types";
+import { BuyoutControl } from "./BuyoutControl";
 import { QueueStateChip } from "./ui";
 
 const SHOWN = 6;
@@ -107,6 +108,11 @@ export function RotationLine({
                       </a>
                     )}
                   </p>
+                )}
+                {entry.state === "accepted" && m && view === "employer" && (
+                  <div className="mt-3">
+                    <BuyoutControl member={m} opening={opening} />
+                  </div>
                 )}
               </div>
               <QueueStateChip state={entry.state} />

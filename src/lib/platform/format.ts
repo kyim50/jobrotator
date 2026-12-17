@@ -1,3 +1,4 @@
+import { PAY_PERIOD_LABELS } from "@/data/jobs";
 import type { Opening } from "./types";
 
 const dateFmt = new Intl.DateTimeFormat("en-CA", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -27,9 +28,9 @@ export function duration(start: string, end: string | null) {
 
 export function formatPay(pay: Opening["pay"]) {
   if (!pay) return "Volunteer";
-  return pay.period === "hour"
-    ? `$${pay.amount.toLocaleString("en-CA")}/hr`
-    : `$${Math.round(pay.amount / 1000)}k/yr`;
+  const amount =
+    pay.period === "year" ? `$${Math.round(pay.amount / 1000)}k` : `$${pay.amount.toLocaleString("en-CA")}`;
+  return amount + PAY_PERIOD_LABELS[pay.period].short;
 }
 
 /** "in 47 hours", "in 2 days", "now". */

@@ -36,7 +36,7 @@ import {
   memberSkillsSchema,
 } from "@/lib/platform/schemas";
 import { currentMember, employerName, platform } from "@/lib/platform/store";
-import type { Member, Opening, PlatformState } from "@/lib/platform/types";
+import type { Buyout, Member, Opening, PlatformState } from "@/lib/platform/types";
 import {
   AvailabilitySection,
   BasicsSection,
@@ -69,6 +69,10 @@ function Dashboard({ state }: { state: PlatformState }) {
     .filter((x): x is { opening: Opening; place: number } => x.place !== null && !offers.includes(x.opening))
     .sort((a, b) => a.place - b.place);
   const references = member.placements.filter((p) => p.reference).length;
+  // Buyout offers waiting for an answer, and the latest accepted or paid one.
+  const myBuyouts = state.buyouts.filter(
+    (b) => b.memberId === member.id && (b.status === "offered" || ((b.status === "accepted" || b.status === "paid") && member.status === "hired")),
+  );
   // Openings that fit except for a certificate: show which one would open the door.
   const unlock = member.status === "available"
     ? open
@@ -128,6 +132,9 @@ function Dashboard({ state }: { state: PlatformState }) {
 
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
             <div className="flex min-w-0 flex-col gap-6">
+            {myBuyouts.map((b) => (
+              <BuyoutCard key={b.id} buyout={b} state={state} />
+            ))}
             {offers.length > 0 && (
               <section aria-labelledby="offers-title">
                 <h2 id="offers-title" className="mb-3 font-display text-2xl font-medium tracking-[-0.03em]">
@@ -309,6 +316,7 @@ function HowTheLineWorks() {
     ["An opening matches a skill", "You join its line in order: skill match, city, then longest wait."],
     ["Your turn comes", "You get the offer and a set time to answer."],
     ["Yes or pass", "Say yes to start, or pass it on with no penalty."],
+    ["Hired for good?", "If an employer keeps you, they buy out your contract and that money is paid to you to start your new job."],
   ];
   return (
     <div className="rounded-[1.5rem] bg-surface p-6">
@@ -335,6 +343,7 @@ function StatusBar({ member }: { member: Member }) {
     available: { label: "Available for offers", body: "You are in line for every opening that fits.", icon: CircleCheck },
     placed: { label: "On a placement", body: "You are out of the lines until it ends. Good luck!", icon: Briefcase },
     paused: { label: "Paused", body: "You are out of every line, and nobody is offered anything for you.", icon: Pause },
+    hired: { label: "Hired permanently", body: "Congratulations! You are out of the lines. Come back any time.", icon: PartyPopper },
   }[member.status];
   return (
     <div className="flex flex-col gap-4 rounded-[1.25rem] border border-line p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -342,7 +351,7 @@ function StatusBar({ member }: { member: Member }) {
         <span
           className={cn(
             "grid size-10 shrink-0 place-items-center rounded-full",
-            member.status === "available" ? "bg-[#e6f4ec] text-success" : "bg-surface text-fg",
+            member.status === "available" || member.status === "hired" ? "bg-[#e6f4ec] text-success" : "bg-surface text-fg",
           )}
         >
           <copy.icon aria-hidden className="size-5" />
@@ -358,9 +367,12 @@ function StatusBar({ member }: { member: Member }) {
           Pause for now
         </Button>
       ) : (
-        <Button onClick={() => platform.setMemberStatus(member.id, "available")}>
+        <Button
+          variant={member.status === "hired" ? "outline" : "primary"}
+          onClick={() => platform.setMemberStatus(member.id, "available")}
+        >
           <Play aria-hidden className="size-4" />
-          I am available again
+          {member.status === "hired" ? "I am looking again" : "I am available again"}
         </Button>
       )}
     </div>
@@ -581,6 +593,7 @@ function Record({ member }: { member: Member }) {
                   {p.employer} · {p.start === p.end ? shortDate(p.start, true) : `${shortDate(p.start, true)} to ${p.end ? shortDate(p.end, true) : "now"}`}
                 </p>
                 <p className="mt-1.5">
+                  {p.hired && <Chip tone="ink" className="mr-1.5">Hired permanently</Chip>}
                   {p.reference ? <Chip tone="success">Reference given</Chip> : <Chip>Reference pending</Chip>}
                 </p>
               </li>
@@ -639,5 +652,64 @@ function Membership({ member }: { member: Member }) {
         </p>
       </Panel>
     </div>
+  );
+}
+
+function BuyoutCard({ buyout, state }: { buyout: Buyout; state: PlatformState }) {
+  const employer = employerName(state, buyout.employerId);
+  const amount = `$${buyout.amount.toLocaleString("en-CA")}`;
+  if (buyout.status !== "offered") {
+    return (
+      <div className="on-ink flex items-start gap-4 rounded-[1.5rem] bg-ink p-6 text-paper">
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/15">
+          <PartyPopper aria-hidden className="size-5" />
+        </span>
+        <div>
+          <p className="font-display text-xl font-medium tracking-[-0.03em]">
+            You were hired permanently by {employer}.
+          </p>
+          <p className="mt-1 text-white/80">
+            {buyout.status === "paid"
+              ? `Your ${amount} startup money has been paid to you. Go and get set for your new job.`
+              : `Your ${amount} startup money is on its way, for your outfit, travel and lunches in your first weeks.`}
+          </p>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <article className="overflow-hidden rounded-[1.5rem] border-2 border-ink bg-paper">
+      <div className="on-ink flex flex-wrap items-center justify-between gap-2 bg-ink px-5 py-3 text-paper sm:px-6">
+        <p className="flex items-center gap-2 font-medium">
+          <PartyPopper aria-hidden className="size-4" />
+          A permanent job offer
+        </p>
+        <span className="text-[14px] text-white/75">Contract buyout</span>
+      </div>
+      <div className="p-5 sm:p-6">
+        <h3 className="font-display text-2xl leading-tight font-medium tracking-[-0.03em]">
+          {employer} wants to hire you permanently
+        </h3>
+        <p className="mt-1 text-ink-soft">As {buyout.role}</p>
+        {buyout.message && <p className="mt-4 rounded-2xl bg-surface px-4 py-3 text-fg">&ldquo;{buyout.message}&rdquo;</p>}
+        <div className="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-line p-4">
+          <span className="font-display text-3xl font-medium tracking-[-0.04em] text-ink tabular-nums">{amount}</span>
+          <span className="max-w-sm text-[15px] text-ink-soft">
+            They buy out your contract with Job Rotator, and every dollar is paid to you as startup money for your
+            new job.
+          </span>
+        </div>
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+          <Button size="lg" onClick={() => platform.respondToBuyout(buyout.id, true)}>
+            <CircleCheck aria-hidden className="size-4" />
+            Accept the permanent job
+          </Button>
+          <Button size="lg" variant="outline" onClick={() => platform.respondToBuyout(buyout.id, false)}>
+            Stay in the rotation
+          </Button>
+        </div>
+        <p className="mt-3 text-[14px] text-mute">Saying no keeps your place in every line.</p>
+      </div>
+    </article>
   );
 }
