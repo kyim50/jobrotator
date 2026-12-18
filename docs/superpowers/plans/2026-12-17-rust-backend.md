@@ -183,7 +183,7 @@ Each test body asserts the stated outcome with `assert_eq!`/`assert!`.
 - [ ] **Step 2: Run** `cargo test rotation::eligibility` — Expected: FAIL.
 - [ ] **Step 3: Implement** the four functions.
 - [ ] **Step 4: Run** `cargo test rotation::eligibility` — Expected: 11 passed.
-- [ ] **Step 5: Commit** `git commit -am "api: rotation eligibility rules" && git add api/src/rotation && git commit --amend --no-edit`
+- [ ] **Step 5: Commit** `git add api/src/rotation && git commit -m "api: rotation eligibility rules"`
 
 ---
 
@@ -213,7 +213,7 @@ Each test body asserts the stated outcome with `assert_eq!`/`assert!`.
 #[test] fn window_is_half_the_time_left() // start tomorrow 08:00 Toronto, now today 08:00 Toronto → 12
 #[test] fn window_uses_toronto_not_utc() // now = 2026-12-17T13:00Z (08:00 Toronto), start 2026-12-18 → 12, not 9.5→9
 #[test] fn order_is_tier_then_city_then_wait_then_joined()
-#[test] fn plan_never_changes_order() // two identical members, Standard vs Volunteer-free... use Student vs Standard; order by joined only
+#[test] fn plan_never_changes_order() // identical members on Student and Standard plans → ordered by joined only
 #[test] fn settled_entries_keep_their_place_and_new_matches_join_behind()
 #[test] fn deleted_members_drop_from_settled()
 #[test] fn advance_offers_up_to_spots() // spots 2, 5 waiting → 2 offered
@@ -238,6 +238,7 @@ Each test body asserts the stated outcome with `assert_eq!`/`assert!`.
 
 Tables exactly as in the spec's Data model, plus:
 - `queue_entries.reminded_at timestamptz` (Task 18) and `position int not null` (order inside the line).
+- `openings.featured_until timestamptz` (set by an advert payment, Task 17; featured listings sort first in Task 15).
 - `audit_log (id uuid pk, actor_clerk_id text, action text, target text, at timestamptz default now())`.
 - `stripe_events (id text pk, received_at timestamptz default now())` for webhook idempotency.
 - Postgres enums named after the Rust enums (`member_status`, `queue_state`, ...) with identical values.
@@ -536,7 +537,7 @@ Every engine function takes the opening/member locks it needs before reading. `r
 - Create: `api/src/routes/public.rs`, `api/tests/public.rs`
 
 **Interfaces:**
-- Produces: `GET /v1/jobs` → `[JobListing]` and `GET /v1/jobs/:id`, where `JobListing` mirrors `Job` in `src/data/jobs.ts` (built like `openingToJob` in `src/lib/platform/postedJobs.ts`: type from kind/hours, salary from pay, requirements = required credentials with " (required)" then requirements). Only `origin = posted` and `status = open`. `Cache-Control: public, max-age=60`.
+- Produces: `GET /v1/jobs` → `[JobListing]` and `GET /v1/jobs/:id`, where `JobListing` mirrors `Job` in `src/data/jobs.ts` (built like `openingToJob` in `src/lib/platform/postedJobs.ts`: type from kind/hours, salary from pay, requirements = required credentials with " (required)" then requirements). Only `origin = posted` and `status = open`, featured (`featured_until > now`) first, then newest. `Cache-Control: public, max-age=60`.
 
 - [ ] **Step 1: Write the failing tests:**
 
@@ -562,6 +563,7 @@ Every engine function takes the opening/member locks it needs before reading. `r
   - Routes, each validating with the same rules as `src/lib/schemas.ts` (contact, subscribe, talent request, sponsor, startup) and the honeypot `jr_hp` (filled → 200 with the success message, nothing saved):
     `POST /v1/forms/contact|subscribe|talent|sponsor|startup` → save `submissions` row first, then email the team, then set `email_sent`.
     `POST /v1/applications` multipart: fields from `applySchema`, plus `cvSource = upload|builder`; upload → sniffed PDF or DOCX (DOCX = zip magic `PK\x03\x04` and `.docx` name), ≤ 5 MB, stored at `cv/{uuid}`, attached to the team email; builder → `builtCv` JSON saved in `applications.built_cv`.
+  - Admin: `GET /v1/admin/submissions?kind=`, `GET /v1/admin/applications`, `GET /v1/admin/applications/:id/cv` → signed 5-min URL, writes audit_log `("cv.read", application_id)`.
   - Success messages copied verbatim from the current Next.js routes in `src/app/api/*/route.ts`.
 
 - [ ] **Step 1: Write the failing tests:**
@@ -572,6 +574,7 @@ Every engine function takes the opening/member locks it needs before reading. `r
 #[sqlx::test] async fn honeypot_saves_nothing(db: PgPool)
 #[sqlx::test] async fn application_with_renamed_exe_is_422(db: PgPool) // Review Focus 4
 #[sqlx::test] async fn application_cv_is_private(db: PgPool) // no public route returns cv key
+#[sqlx::test] async fn cv_read_is_logged(db: PgPool) // admin GET .../cv → audit_log row
 ```
 
 - [ ] **Step 2–4:** `cargo test --test forms` FAIL → implement → PASS.
@@ -589,7 +592,8 @@ Every engine function takes the opening/member locks it needs before reading. `r
   - `pub fn verify_signature(payload: &[u8], header: &str, secret: &str, now: i64) -> Result<(), ()>` — Stripe scheme `t=...,v1=...`, HMAC-SHA256 of `"{t}.{payload}"`, constant-time compare, 300 s tolerance.
   - `POST /v1/checkout/advert` `{ planId: "standard" | "featured" }` (prices 9900 / 24900 cents from `src/lib/plans.ts`, `tax_code txcd_10000000`) → `{ ok, url }`; optional EmployerUser links the payment.
   - `POST /v1/me/subscription/checkout` (MemberUser) → mode `subscription`, CAD monthly at the member plan's price from `src/lib/platform/membership.ts` (student 500, standard 1000, senior 500); volunteer → 422 "The volunteer plan is free."
-  - `POST /v1/webhooks/stripe` → verify; skip if `stripe_events` has the id; handle `checkout.session.completed` (payments row), `customer.subscription.created|updated|deleted` (subscriptions row). Never touches lines.
+  - `POST /v1/webhooks/stripe` → verify; skip if `stripe_events` has the id; handle `checkout.session.completed` (payments row; when metadata has `openingId`, set that opening's `featured_until = now + 30 days` for `featured`), `customer.subscription.created|updated|deleted` (subscriptions row). Never touches lines.
+  - `GET /v1/admin/payments`.
   - Stripe is called over REST with `reqwest` form encoding; no Stripe SDK crate.
 
 - [ ] **Step 1: Write the failing tests:**
