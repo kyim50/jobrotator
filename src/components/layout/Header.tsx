@@ -37,7 +37,7 @@ export function Header() {
       >
         Skip to content
       </a>
-      <div className="mx-auto grid h-[72px] w-full max-w-[1320px] grid-cols-[1fr_auto] items-center gap-6 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-[72px] w-full max-w-[1320px] grid-cols-[1fr_auto] items-center gap-4 px-5 xl:gap-6 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         <Logo intro />
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
@@ -50,7 +50,7 @@ export function Header() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative block rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200",
+                      "group relative block rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 xl:px-3.5",
                       active ? "text-ink" : "text-fg/75 hover:text-fg",
                     )}
                   >
@@ -59,7 +59,7 @@ export function Header() {
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-center rounded-full bg-ink transition-transform duration-300",
+                        "absolute inset-x-2.5 -bottom-0.5 xl:inset-x-3.5 h-0.5 origin-center rounded-full bg-ink transition-transform duration-300",
                         active ? "scale-x-100" : "scale-x-0 bg-fg/40 group-hover:scale-x-100",
                       )}
                     />

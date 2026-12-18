@@ -58,7 +58,7 @@ export function Logo({
       <span className={cn("inline-flex", intro && "animate-spin-once")}>
         <LogoMark className="size-10 sm:size-12" />
       </span>
-      <span className="font-display text-[1.55rem] leading-none font-medium tracking-[-0.03em] sm:text-[1.8rem]">
+      <span className="font-display text-[1.55rem] leading-none font-medium tracking-[-0.03em] whitespace-nowrap sm:text-[1.8rem] lg:text-[1.55rem] xl:text-[1.8rem]">
         Job Rotator
       </span>
     </Link>

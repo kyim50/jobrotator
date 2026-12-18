@@ -2,7 +2,7 @@ import { jobs } from "@/data/jobs";
 import { formatSalary } from "@/lib/format";
 import { loadOgFonts, og, ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Job Rotator job board: find your next role";
+export const alt = "Job Rotator job board: everybody gets a turn";
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ export default function Image() {
   return renderOg({
     fonts,
     eyebrow: "Job board",
-    headline: "Find your next role.",
+    headline: "Everybody gets a turn.",
     subline: "Search roles, save the ones you like and apply in a few minutes.",
     cta: "Browse jobs",
     visual: (

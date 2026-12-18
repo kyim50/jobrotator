@@ -11,6 +11,7 @@ const COLUMNS = [
     links: [
       { href: "/jobs", label: "Job board" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/entrepreneurs", label: "Start a business" },
       { href: "/faq", label: "Questions and answers" },
       { href: "/#about", label: "About us" },
       { href: "/signin", label: "Sign in" },
@@ -114,7 +115,7 @@ export function Footer() {
               <LogoMark className="size-5" />
               Job Rotator
             </span>
-            <span className="text-mute">Multiple talents. Multiple opportunities.</span>
+            <span className="text-mute">Sub in, sub out. Where everyone gets a turn.</span>
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>&copy; 2026 Job Rotator</p>

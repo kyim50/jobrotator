@@ -32,7 +32,7 @@ export function About() {
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div className="flex flex-col justify-between gap-8">
-          <SectionHeading id="about-title" eyebrow="About Job Rotator" index="05" title="Work that moves people forward." />
+          <SectionHeading id="about-title" eyebrow="About Job Rotator" index="05" title="Everyone should get a turn." />
           <div className="space-y-4 text-lg leading-relaxed text-pretty text-ink-soft">
             <p>
               Job Rotator exists to connect talent with opportunity. We work alongside candidates and

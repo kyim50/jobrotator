@@ -69,6 +69,31 @@ export const sponsorSchema = z.object({
   [HONEYPOT_FIELD]: honeypot,
 });
 
+export const STARTUP_STAGES = [
+  "Just an idea",
+  "Getting started",
+  "Already trading",
+] as const;
+
+export const STARTUP_NEEDS = [
+  "Registering and setting up",
+  "A business plan",
+  "Funding and grants",
+  "Finding staff",
+  "Branding and a website",
+  "Not sure yet",
+] as const;
+
+export const startupSchema = z.object({
+  name,
+  email,
+  business: z.string().trim().max(120, "Please keep this under 120 characters.").optional(),
+  stage: z.enum(STARTUP_STAGES, { error: "Choose where you are now." }),
+  need: z.enum(STARTUP_NEEDS, { error: "Choose what you need help with." }),
+  message: z.string().trim().max(2000, "Please keep this under 2000 characters.").optional(),
+  [HONEYPOT_FIELD]: honeypot,
+});
+
 export const applySchema = z.object({
   jobId: z.string().min(1),
   name,

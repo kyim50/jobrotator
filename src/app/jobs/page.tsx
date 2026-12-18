@@ -51,7 +51,7 @@ export default function JobsPage() {
           <div>
             <Eyebrow>Job board</Eyebrow>
             <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em]">
-              Find your next role.
+              Everybody gets a turn.
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
               Search roles, save the ones you like and apply in a few minutes.
