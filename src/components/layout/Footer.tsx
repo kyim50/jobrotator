@@ -8,6 +8,7 @@ import {
   Phone,
 } from "lucide-react";
 import Link from "next/link";
+import { BriefcaseHand } from "@/components/illustrations/BriefcaseHand";
 import { Button } from "@/components/ui/Button";
 import { LOCATIONS } from "@/data/jobs";
 import { CONTACT } from "@/lib/site";
@@ -77,7 +78,7 @@ export function Footer() {
           aria-hidden
           className="dot-field inset-0 -z-10 [mask-image:radial-gradient(ellipse_55%_60%_at_100%_0%,#000_5%,transparent_70%)]"
         />
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="inline-flex rounded-full border border-line-strong px-3 py-1 text-xs font-medium">
               Your next move
@@ -89,16 +90,17 @@ export function Footer() {
               Whether you are looking for work or looking for people, we are
               here to make the connection.
             </p>
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              <Button href="/join">
+                Create your profile
+                <ArrowUpRight aria-hidden className="size-4" />
+              </Button>
+              <Button href="/register" variant="outline">
+                Post an opening
+              </Button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            <Button href="/join">
-              Create your profile
-              <ArrowUpRight aria-hidden className="size-4" />
-            </Button>
-            <Button href="/register" variant="outline">
-              Post an opening
-            </Button>
-          </div>
+          <BriefcaseHand className="hidden w-52 shrink-0 sm:block lg:mr-8 lg:w-72" />
         </div>
       </div>
 
