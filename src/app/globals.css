@@ -260,6 +260,10 @@
   inset: 0;
   background-size: 22px 22px;
 }
+/* With a mouse the canvas draws the grid instead (see HeroField). */
+.hero-field.is-live .hero-field__dots {
+  display: none;
+}
 .hero-field__dots {
   background-image: radial-gradient(rgb(18 26 51 / 0.14) 1.1px, transparent 1.4px);
 }
