@@ -1,7 +1,7 @@
 # Job Rotator backend (Rust) design
 
 Date: 2026-12-17
-Status: draft, waiting for Kimani's approval
+Status: approved by Kimani 2026-12-17
 
 ## Intent
 
@@ -242,8 +242,8 @@ The builder may rename paths; the rules (who can call what, what each returns) a
 
 - Advertising packages: Stripe Checkout (one-off) created by the API; `checkout.session.completed` webhook
   records a `payments` row and marks the employer's listing as featured/standard for 30 days.
-- Member plans: Stripe subscription (monthly, CAD). Webhook updates `subscriptions`. A lapsed paid plan
-  does **not** move or remove someone from a line (see open question 1).
+- Member plans: Stripe subscription (monthly, CAD). Webhook updates `subscriptions`. Kimani decided no paid plan is
+  needed to receive offers: subscription status only affects billing, never the line.
 - Test mode keys only until Sandra's Stripe account is live; switching is env vars only.
 
 ### Email
@@ -278,10 +278,9 @@ text + simple HTML, sent from the worker and actions.
 - No Claude credit in commits on this repo.
 - Stripe production waits on Sandra's company signup; Clerk production instance needs a real domain.
 
-## Open questions for Kimani
+## Answered
 
-1. Does a member have to be on a paid plan to receive offers? (Today plans are chosen but nothing is
-   charged.) This decides whether a lapsed subscription pauses them.
+- No paid plan is needed to receive offers (Kimani, 2026-12-17). Billing never touches the rotation.
 
 ## Left to the builder
 
