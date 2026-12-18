@@ -65,15 +65,15 @@ export function Logo({
       )}
     >
       <span className={cn("inline-flex", intro && "animate-spin-once")}>
-        <LogoMark className="size-10 sm:size-12" />
+        <LogoMark className="size-9 sm:size-10" />
       </span>
       <span
         aria-hidden={collapsed}
         className={cn(
-          "overflow-hidden font-display text-[1.55rem] leading-none font-bold tracking-[-0.03em] whitespace-nowrap transition-[max-width,opacity,margin] duration-300 ease-out sm:text-[1.8rem] lg:text-[1.55rem] xl:text-[1.8rem]",
+          "overflow-hidden font-display text-[1.3rem] leading-none font-semibold tracking-[-0.025em] whitespace-nowrap transition-[max-width,opacity,margin] duration-300 ease-out sm:text-[1.45rem]",
           collapsed
             ? "ml-0 max-w-0 opacity-0"
-            : "ml-3 max-w-[14rem] opacity-100",
+            : "ml-2.5 max-w-[14rem] opacity-100",
         )}
       >
         Job Rotator
