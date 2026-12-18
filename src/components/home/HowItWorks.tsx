@@ -198,7 +198,7 @@ export function HowItWorks() {
             ))}
             <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(20_18_16/0.6)_0%,transparent_45%)]" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
-              <p key={tab.id} className="max-w-xs animate-rise font-display text-xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-2xl">
+              <p key={tab.id} className="max-w-xs animate-rise font-display text-xl leading-tight font-bold tracking-[-0.03em] text-balance sm:text-2xl">
                 {tab.caption}
               </p>
               <span className="rounded-full border border-white/50 px-3 py-1 text-xs font-medium whitespace-nowrap">
@@ -227,10 +227,10 @@ export function HowItWorks() {
                     <step.icon aria-hidden className="size-5" />
                   </span>
                   <div className="min-w-0">
-                    <span className="font-display text-sm font-medium text-accent-deep">
+                    <span className="font-display text-sm font-bold text-accent-deep">
                       Step {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-1 font-display text-xl font-medium tracking-[-0.03em] sm:text-2xl">{step.title}</h3>
+                    <h3 className="mt-1 font-display text-xl font-bold tracking-[-0.03em] sm:text-2xl">{step.title}</h3>
                     <p className="mt-2 leading-relaxed text-ink-soft">{step.body}</p>
                   </div>
                 </li>

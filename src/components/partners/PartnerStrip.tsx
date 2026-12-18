@@ -18,7 +18,7 @@ export function PartnerStrip() {
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <h2
             id="partners-title"
-            className="font-display text-xl font-medium tracking-[-0.02em] sm:text-2xl"
+            className="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl"
           >
             Supported by partners who believe in fair work
           </h2>
@@ -42,7 +42,7 @@ export function PartnerStrip() {
               href="/sponsors"
               className="group flex flex-col items-center gap-1 text-center text-ink"
             >
-              <span className="inline-flex items-center gap-1 font-display text-lg font-medium">
+              <span className="inline-flex items-center gap-1 font-display text-lg font-bold">
                 Your company here
                 <ArrowUpRight
                   aria-hidden

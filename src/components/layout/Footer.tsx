@@ -82,7 +82,7 @@ export function Footer() {
             <p className="inline-flex rounded-full border border-line-strong px-3 py-1 text-xs font-medium">
               Your next move
             </p>
-            <h2 className="mt-5 max-w-md font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.04em] text-balance">
+            <h2 className="mt-5 max-w-md font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.02] font-bold tracking-[-0.04em] text-balance">
               Ready for what comes next?
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">

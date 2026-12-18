@@ -161,7 +161,8 @@ export function Header() {
             Menu
             <Menu aria-hidden className="size-4" />
           </button>
-          <HeaderSearch dark={scrolled} />
+          {/* The job board has its own search box, so the header one stays away there. */}
+          {!pathname.startsWith("/jobs") && <HeaderSearch dark={scrolled} />}
           {session ? (
             <Link
               href={account.href}
@@ -226,7 +227,7 @@ export function Header() {
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   aria-current={link.href === pathname ? "page" : undefined}
-                  className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
+                  className="flex items-center justify-between py-4 font-display text-2xl font-bold tracking-[-0.03em]"
                 >
                   {link.label}
                   <ArrowUpRight aria-hidden className="size-5 text-mute" />
@@ -242,7 +243,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between gap-3 py-4 font-display text-2xl font-medium tracking-[-0.03em]"
+                  className="flex items-center justify-between gap-3 py-4 font-display text-2xl font-bold tracking-[-0.03em]"
                 >
                   {item.label}
                   <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 font-sans text-xs font-medium text-ink-soft">
@@ -259,7 +260,7 @@ export function Header() {
                 <Link
                   href={tool.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
+                  className="flex items-center justify-between py-4 font-display text-2xl font-bold tracking-[-0.03em]"
                 >
                   {tool.label}
                   <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-sans text-xs font-medium text-fg">
@@ -272,7 +273,7 @@ export function Header() {
               <Link
                 href="/jobs?saved=1"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-between py-4 font-display text-2xl font-medium tracking-[-0.03em]"
+                className="flex items-center justify-between py-4 font-display text-2xl font-bold tracking-[-0.03em]"
               >
                 Saved jobs
                 <span className="rounded-full bg-surface px-2.5 py-0.5 font-sans text-sm text-ink-soft tabular-nums">
