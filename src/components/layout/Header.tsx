@@ -1,14 +1,18 @@
 "use client";
 
-import { ArrowUpRight, Bookmark, CircleUserRound, Menu } from "lucide-react";
+import { ArrowUpRight, Bookmark, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/dialog";
 import { cn } from "@/lib/format";
 import { useSavedJobs } from "@/lib/hooks";
-import { usePlatform } from "@/lib/platform/store";
+import {
+  currentEmployer,
+  currentMember,
+  usePlatform,
+} from "@/lib/platform/store";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "./nav";
 
@@ -35,7 +39,13 @@ export function Header() {
     };
   }, []);
   const { saved } = useSavedJobs();
-  const session = usePlatform()?.session ?? null;
+  const platform = usePlatform();
+  const session = platform?.session ?? null;
+  const accountName = platform
+    ? (currentMember(platform)?.name ??
+      currentEmployer(platform)?.name ??
+      (session?.role === "admin" ? "Admin" : ""))
+    : "";
   const account = session
     ? {
         href:
@@ -151,19 +161,21 @@ export function Header() {
             Menu
             <Menu aria-hidden className="size-4" />
           </button>
+          <HeaderSearch dark={scrolled} />
           {session ? (
             <Link
               href={account.href}
+              aria-label="My dashboard"
+              title="My dashboard"
               aria-current={pathname === account.href ? "page" : undefined}
               className={cn(
-                "hidden h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-medium whitespace-nowrap transition-colors sm:inline-flex",
+                "hidden size-10 place-items-center rounded-full text-sm font-semibold tracking-wide transition-[background-color,color,box-shadow] sm:grid",
                 scrolled
-                  ? "bg-paper text-ink hover:bg-tint"
-                  : "bg-ink text-paper hover:bg-ink-3",
+                  ? "bg-paper text-ink hover:ring-4 hover:ring-paper/25"
+                  : "bg-ink text-paper hover:ring-4 hover:ring-ink/15",
               )}
             >
-              <CircleUserRound aria-hidden className="size-4" />
-              {account.label}
+              {initials(accountName)}
             </Link>
           ) : (
             <>
@@ -281,5 +293,94 @@ export function Header() {
         </nav>
       </Sheet>
     </header>
+  );
+}
+
+/** Up to two initials for the round account button: "Ana Brown" is AB. */
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "Me";
+  return (
+    parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")
+  ).toUpperCase();
+}
+
+/**
+ * Round search button: opens a small box that searches the job board. Escape
+ * or a click elsewhere closes it.
+ */
+function HeaderSearch({ dark }: { dark: boolean }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node))
+        setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={box} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-label={open ? "Close search" : "Search jobs"}
+        aria-expanded={open}
+        className={cn(
+          "grid size-10 place-items-center rounded-full border transition-colors",
+          dark
+            ? "border-paper/30 text-paper hover:border-paper"
+            : "border-line text-fg hover:border-ink",
+        )}
+      >
+        {open ? (
+          <X aria-hidden className="size-4" />
+        ) : (
+          <Search aria-hidden className="size-4" />
+        )}
+      </button>
+      {open && (
+        <form
+          action="/jobs"
+          role="search"
+          onSubmit={(e) => {
+            // Navigate first, then close: closing removes the form, which
+            // would cancel a native submit.
+            e.preventDefault();
+            const q = String(
+              new FormData(e.currentTarget).get("q") ?? "",
+            ).trim();
+            router.push(q ? `/jobs?q=${encodeURIComponent(q)}` : "/jobs");
+            setOpen(false);
+          }}
+          className="absolute top-full right-0 mt-2 flex w-[min(22rem,calc(100vw-2.5rem))] animate-rise items-center gap-2 rounded-2xl border border-line bg-paper p-2 shadow-pop"
+        >
+          <Search aria-hidden className="ml-2 size-4 shrink-0 text-mute" />
+          <input
+            name="q"
+            type="search"
+            autoFocus
+            aria-label="Search jobs"
+            placeholder="Job title, company or keyword"
+            className="min-w-0 flex-1 bg-transparent py-2 text-base text-fg placeholder:text-mute focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="h-10 shrink-0 rounded-xl bg-ink px-4 text-sm font-medium text-paper transition-colors hover:bg-ink-3"
+          >
+            Search
+          </button>
+        </form>
+      )}
+    </div>
   );
 }

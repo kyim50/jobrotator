@@ -8,6 +8,7 @@ import {
   Phone,
 } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import { LOCATIONS } from "@/data/jobs";
 import { CONTACT } from "@/lib/site";
 import { Logo } from "./Logo";
@@ -69,7 +70,38 @@ const ACCOUNT_LINKS = [
  */
 export function Footer() {
   return (
-    <footer className="px-3 pb-3 sm:px-4 sm:pb-4">
+    <footer className="space-y-3 px-3 pb-3 sm:space-y-4 sm:px-4 sm:pb-4">
+      {/* Closing call to action, on its own light panel above the footer. */}
+      <div className="relative isolate mx-auto w-full max-w-[1400px] overflow-hidden rounded-[1.125rem] bg-surface px-6 py-12 sm:rounded-[1rem] sm:px-10 sm:py-16 lg:px-14">
+        <div
+          aria-hidden
+          className="dot-field inset-0 -z-10 [mask-image:radial-gradient(ellipse_55%_60%_at_100%_0%,#000_5%,transparent_70%)]"
+        />
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="inline-flex rounded-full border border-line-strong px-3 py-1 text-xs font-medium">
+              Your next move
+            </p>
+            <h2 className="mt-5 max-w-md font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.04em] text-balance">
+              Ready for what comes next?
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">
+              Whether you are looking for work or looking for people, we are
+              here to make the connection.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Button href="/join">
+              Create your profile
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Button>
+            <Button href="/register" variant="outline">
+              Post an opening
+            </Button>
+          </div>
+        </div>
+      </div>
+
       <div className="mx-auto w-full max-w-[1400px] rounded-[1.125rem] bg-ink px-6 pt-14 pb-8 text-paper sm:rounded-[1rem] sm:px-10 sm:pt-20 lg:px-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div>
@@ -125,8 +157,7 @@ export function Footer() {
                 Everyone should get a turn.
               </h2>
               <p className="mt-2 max-w-md text-base text-paper/70">
-                Sub in, sub out. Whether you are looking for work or looking for
-                people, we are here to make the connection.
+                Sub in, sub out. Where everyone gets a turn.
               </p>
             </div>
             <div>
